@@ -1480,6 +1480,14 @@
   .acct-info b{display:block; font-size:15.500px; font-weight:900; color:#1b2330; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .acct-info small{display:block; margin-top:2px; font-size:12px; font-weight:600; color:#7a879b}
   #acctLogout{flex:none; height:36px; padding:0 14px; font-size:13.500px}
+  .cloud-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:-4px 0 14px; padding:10px 12px; border-radius:15px; background:rgba(140,160,210,.1); border:1px solid rgba(255,255,255,.85); font-size:12.5px; font-weight:700; color:#4a5872}
+  .cloud-dot{flex:none; width:9px; height:9px; border-radius:50%; background:#9aa6bb}
+  .cloud-dot.on{background:#1bb673; box-shadow:0 0 0 3px rgba(27,182,115,.16)}
+  .cloud-dot.wait{background:#e8a317; box-shadow:0 0 0 3px rgba(232,163,23,.16)}
+  .cloud-dot.err{background:#e05673; box-shadow:0 0 0 3px rgba(224,86,115,.16)}
+  .cloud-row .cloud-text{flex:1; min-width:150px; line-height:1.5}
+  .cloud-row .btn{flex:none; height:30px; padding:0 10px; font-size:11.500px}
+  .cloud-row .btn[hidden]{display:none}
 
   /* =========================================================
      登录 / 注册（本机账号 · 客户端式登录页）
@@ -2910,7 +2918,7 @@
     <button type="button" class="login-btn" id="loginSubmit"><span id="loginSubmitTxt">登 录</span></button>
     <div class="login-or"><i></i><span>或</span><i></i></div>
     <button type="button" class="login-guest" id="loginGuest">游客模式直接进入</button>
-    <p class="login-note">账号和数据只保存在这台设备上，换设备请用主界面「账号与同步」里的同步码迁移。<br>注册时会自动带上本机现有的 <b id="loginCarry">0</b> 名同学。</p>
+    <p class="login-note">注册后账号会加密保存到云端，手机、电脑登录同一账号即可同步数据（需联网）。<br>注册时会自动带上本机现有的 <b id="loginCarry">0</b> 名同学。</p>
   </div>
 </div>
 
@@ -3767,7 +3775,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.500h10.500a3.800 3.800 0 00.700-7.530A5.800 5.800 0 007 9.300 4.100 4.100 0 007 18.500z"/><path d="M9.500 13.500h5M12 11v5"/></svg>
       数据同步
     </h2>
-    <p class="sub">登录后数据保存在你的账号里；用同步码还能把整份班级数据搬到另一台设备。</p>
+    <p class="sub">登录账号后，数据会加密自动同步到云端；同一账号在手机、电脑上登录即可互通，也仍然可以用同步码手动迁移。</p>
     <div class="acct-bar" id="acctBar">
       <div class="acct-av" id="acctAv">游</div>
       <div class="acct-info">
@@ -3775,6 +3783,12 @@
         <small id="acctDesc">数据只保存在本机</small>
       </div>
       <button type="button" class="btn sm ghost" id="acctLogout">退出登录</button>
+    </div>
+    <div class="cloud-row" id="cloudRow">
+      <i class="cloud-dot" id="cloudDot"></i>
+      <span class="cloud-text" id="cloudText">游客模式不参与云端同步，注册账号后即可跨设备同步数据。</span>
+      <button type="button" class="btn sm ghost" id="cloudNow" hidden>立即同步</button>
+      <button type="button" class="btn sm ghost" id="cloudPull" hidden>从云端刷新</button>
     </div>
     <div class="sync-tabs" id="syncTabs">
       <button type="button" class="on" data-tab="out">① 生成同步码（本机 → 其他设备）</button>
@@ -9727,10 +9741,10 @@ $('#gradNext').addEventListener('click', () => {
 })();
 
 /* =========================================================
-   本机账号系统（登录 / 注册 · 客户端式登录页）
-   - 账号与密码保存在本机浏览器（带盐哈希，不存明文）
-   - 每个账号一份数据快照，登录 / 退出时自动切换
-   - 换设备迁移仍用「同步码」
+   账号系统（登录 / 注册 · 客户端式登录页 · 云端同步）
+   - 账号会加密保存到云端（Bmob 后端），同一账号可在手机/电脑登录同步
+   - 数据在本机用 AES-GCM 加密后上传，云端只保存密文；密码不保存明文
+   - 仍保留「同步码」作为手动迁移备份
    ========================================================= */
 const ACCT_KEY = 'yourteacher_accounts_v1';
 const SESS_KEY = 'yourteacher_session_v1';
@@ -9798,34 +9812,418 @@ function restoreWorkingData(data){
   put('yourteacher_shop_v1', data.mall);
 }
 
-function registerAccount(name, pwd){
+/* =========================================================
+   云端账号同步（密文存储 + 自动同步）
+   - 后端：Bmob 云数据库 REST API（无需用户自己注册后端）
+   - ckey = SHA-256(账号名) → 云端记录查询键
+   - 数据密钥 DK 随机生成；DK 用密码派生的密钥加密后保存在 keywrap
+   - 班级数据用 DK 做 AES-GCM 加密（pako 压缩）后保存在 payload
+   - 新设备输入正确密码 → 解开 keywrap 得到 DK → 解密 payload
+   ========================================================= */
+const CLOUD_BM_APP = '3bfc70f46b36e0d28e7594effbe3392c';
+const CLOUD_BM_REST = '3cd32e0ec2a3ca5fe8ffd6a6aa4bf41a';
+const CLOUD_BM_BASE = 'https://api.codenow.cn';
+const CLOUD_BM_CLASS = 'YourTeacherCloudV1';
+const CLOUD_CFG_KEY = 'yourteacher_cloud_cfg_v1';
+const CLOUD_META_PREFIX = 'yourteacher_cloud_meta_';
+const CLOUD_DK_PREFIX = 'yourteacher_cloud_dk_';
+let cloudSyncBusy = false;
+let cloudSyncLastFp = '';
+let cloudSyncTimer = 0;
+let cloudRetryAt = 0;
+let cloudState = { kind: 'idle', text: '' };
+let cloudAuthBusy = false;
+
+function cloudCfg(){
+  try{
+    const c = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY));
+    if(c && c.app && c.key && c.base) return c;
+  }catch(e){}
+  return { app: CLOUD_BM_APP, key: CLOUD_BM_REST, base: CLOUD_BM_BASE, cls: CLOUD_BM_CLASS };
+}
+function cloudMetaKey(name){ return CLOUD_META_PREFIX + encodeURIComponent(name); }
+function cloudMeta(name){ try{ const o = JSON.parse(localStorage.getItem(cloudMetaKey(name))); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
+function cloudSetMeta(name, patch){
+  const m = Object.assign(cloudMeta(name), patch || {});
+  try{ localStorage.setItem(cloudMetaKey(name), JSON.stringify(m)); }catch(e){}
+  return m;
+}
+function cloudDkKey(name){ return CLOUD_DK_PREFIX + encodeURIComponent(name); }
+function cloudGetDK(name){
+  try{ const s = localStorage.getItem(cloudDkKey(name)); return s ? cloudB64ToBuf(s) : null; }catch(e){ return null; }
+}
+async function cloudSetDK(name, bytes){
+  try{ localStorage.setItem(cloudDkKey(name), cloudBufToB64(bytes)); }catch(e){}
+}
+function cloudFingerprint(){ try{ return JSON.stringify(collectCurrentData()); }catch(e){ return ''; } }
+function cloudIsCloudUser(){
+  const s = curSession(); const acc = curAccount();
+  return !!(s && s !== GUEST_ID && acc && !acc.guest && acc.cloud);
+}
+function cloudBufToB64(u8){
+  let s = ''; const CH = 0x8000;
+  for(let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+  return btoa(s);
+}
+function cloudB64ToBuf(str){
+  const bin = atob(str); const u8 = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+async function cloudAccountKey(name){
+  const data = new TextEncoder().encode('yourteacher-account-v1:' + name);
+  const d = await crypto.subtle.digest('SHA-256', data);
+  return 'yt_' + Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
+}
+async function cloudApi(method, path, body){
+  const cfg = cloudCfg();
+  const headers = { 'X-Bmob-Application-Id': cfg.app, 'X-Bmob-REST-API-Key': cfg.key };
+  if(body !== undefined) headers['Content-Type'] = 'application/json';
+  let res;
+  try{
+    res = await fetch(cfg.base.replace(/\/+$/, '') + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+  }catch(e){
+    throw new Error('无法连接云端，请检查网络后重试');
+  }
+  const txt = await res.text();
+  let js = null; try{ js = JSON.parse(txt); }catch(e){}
+  if(!res.ok){
+    const err = new Error((js && (js.error || js.message)) || ('云端请求失败（' + res.status + '）'));
+    err.bmobCode = js && js.code;
+    err.httpStatus = res.status;
+    throw err;
+  }
+  return js || {};
+}
+async function cloudFind(name){
+  const ckey = await cloudAccountKey(name);
+  const cfg = cloudCfg();
+  const q = encodeURIComponent(JSON.stringify({ ckey }));
+  let js;
+  try{
+    js = await cloudApi('GET', `/1/classes/${cfg.cls || CLOUD_BM_CLASS}?where=${q}&limit=1`);
+  }catch(e){
+    if(e.bmobCode === 101) return null;   // 表还没创建过，视为没有记录
+    throw e;
+  }
+  return (js.results && js.results[0]) || null;
+}
+async function cloudCreate(name, payload, keywrap){
+  const ckey = await cloudAccountKey(name);
+  const cfg = cloudCfg();
+  return cloudApi('POST', `/1/classes/${cfg.cls || CLOUD_BM_CLASS}`, { ckey, payload, keywrap, v: 1, at: Date.now() });
+}
+async function cloudUpdate(rec, payload){
+  const cfg = cloudCfg();
+  return cloudApi('PUT', `/1/classes/${cfg.cls || CLOUD_BM_CLASS}/${encodeURIComponent(rec.objectId)}`, { payload, v: Math.max(1, (rec.v|0) || 1) + 1, at: Date.now() });
+}
+async function cloudDeriveKEK(password, salt){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function cloudWrapKey(dkBytes, password){
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const kek = await cloudDeriveKEK(password, salt);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, kek, dkBytes);
+  return 'YTW1.' + cloudBufToB64(salt) + '.' + cloudBufToB64(iv) + '.' + cloudBufToB64(new Uint8Array(ct));
+}
+async function cloudUnwrapKey(keywrap, password){
+  const p = String(keywrap || '').split('.');
+  if(p.length !== 4 || p[0] !== 'YTW1') throw new Error('云端密钥格式异常');
+  try{
+    const salt = cloudB64ToBuf(p[1]), iv = cloudB64ToBuf(p[2]), ct = cloudB64ToBuf(p[3]);
+    const kek = await cloudDeriveKEK(password, salt);
+    const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, kek, ct);
+    return new Uint8Array(raw);
+  }catch(e){
+    throw new Error('密码不正确，请重新输入');
+  }
+}
+async function cloudImportDK(dkBytes){
+  return crypto.subtle.importKey('raw', dkBytes, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+async function cloudEncryptData(dkBytes, obj){
+  const key = await cloudImportDK(dkBytes);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const json = new TextEncoder().encode(JSON.stringify(obj));
+  let z = 0, bytes = json;
+  if(window.pako && pako.gzip){ try{ bytes = pako.gzip(json); z = 1; }catch(e){ bytes = json; z = 0; } }
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+  return 'YTC1.' + z + '.' + cloudBufToB64(iv) + '.' + cloudBufToB64(new Uint8Array(ct));
+}
+async function cloudDecryptData(dkBytes, payload){
+  const p = String(payload || '').split('.');
+  if(p.length !== 4 || p[0] !== 'YTC1') throw new Error('云端数据格式异常');
+  const key = await cloudImportDK(dkBytes);
+  let raw;
+  try{
+    raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: cloudB64ToBuf(p[2]) }, key, cloudB64ToBuf(p[3]));
+  }catch(e){
+    throw new Error('云端数据解密失败');
+  }
+  let bytes = new Uint8Array(raw);
+  if(p[1] === '1'){
+    if(!(window.pako && pako.ungzip)) throw new Error('解压组件未加载，请联网刷新页面');
+    bytes = pako.ungzip(bytes);
+  }
+  const obj = JSON.parse(new TextDecoder().decode(bytes));
+  if(!obj || obj.app !== 'yourteacher' || !obj.data) throw new Error('云端数据格式不正确');
+  return obj;
+}
+function cloudSetState(kind, text){
+  cloudState = { kind: kind || 'idle', text: text || '' };
+  renderAcctBar();
+}
+function cloudHm(ts){
+  const d = new Date(ts || Date.now()), p = n => (n < 10 ? '0' : '') + n;
+  return p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function cloudSchedulePush(delay){
+  if(!cloudIsCloudUser()) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(() => { cloudPushNow(); }, delay === undefined ? 1500 : delay);
+}
+async function cloudPushNow(){
+  const name = curSession();
+  if(!cloudIsCloudUser()){
+    toast('请先登录账号后再同步');
+    return false;
+  }
+  if(cloudSyncBusy) return false;
+  const dk = cloudGetDK(name);
+  if(!dk){
+    cloudSetState('err', '本机缺少同步密钥，请退出账号后重新登录一次');
+    return false;
+  }
+  cloudSyncBusy = true;
+  cloudSetState('wait', '正在同步到云端…');
+  try{
+    const snap = collectCurrentData();
+    const fp = JSON.stringify(snap);
+    const payload = await cloudEncryptData(dk, { app: 'yourteacher', account: name, at: Date.now(), data: snap });
+    const meta = cloudMeta(name);
+    let rec = null;
+    if(meta.oid){
+      try{
+        rec = { objectId: meta.oid, v: meta.v || 1 };
+        await cloudUpdate(rec, payload);
+      }catch(e){
+        rec = null;
+        cloudSetMeta(name, { oid: '' });
+      }
+    }
+    if(!rec){
+      rec = await cloudFind(name);
+      if(!rec) throw new Error('云端账号记录不存在，请退出后重新登录');
+      await cloudUpdate(rec, payload);
+    }
+    const now = Date.now();
+    const nextMeta = cloudSetMeta(name, { oid: rec.objectId || meta.oid || '', v: (rec.v || 1) + 1, fp, at: now, ok: true });
+    cloudSyncLastFp = fp;
+    try{ localStorage.setItem(stashKeyOf(name), JSON.stringify(snap)); }catch(e){}
+    cloudSyncBusy = false;
+    cloudRetryAt = 0;
+    cloudSetState('on', '云端已同步 · ' + cloudHm(now));
+    return true;
+  }catch(e){
+    cloudSyncBusy = false;
+    cloudRetryAt = Date.now();
+    cloudSetState('err', '同步失败（数据仍保存在本机）：' + (e && e.message ? e.message : '网络异常'));
+    return false;
+  }
+}
+async function cloudPullNow(){
+  const name = curSession();
+  if(!cloudIsCloudUser()){ toast('请先登录云端账号'); return false; }
+  const dk = cloudGetDK(name);
+  if(!dk){ toast('本机缺少同步密钥，请退出账号后重新登录一次'); return false; }
+  const cur = cloudFingerprint();
+  if(cur !== cloudSyncLastFp){
+    if(!confirm('本机有还没有同步到云端的修改。\n从云端刷新会覆盖本机当前数据，确定继续吗？')) return false;
+  }
+  cloudSyncBusy = true;
+  cloudSetState('wait', '正在从云端读取最新数据…');
+  try{
+    const rec = await cloudFind(name);
+    if(!rec) throw new Error('云端还没有这个账号的数据');
+    const obj = await cloudDecryptData(dk, rec.payload);
+    const data = obj.data;
+    const cloudFp = JSON.stringify(data);
+    if(cloudFp === cur){
+      cloudSyncLastFp = cur;
+      cloudSetMeta(name, { oid: rec.objectId, v: rec.v || 1, fp: cur, at: Number(rec.at) || Date.now(), ok: true });
+      cloudSyncBusy = false;
+      cloudSetState('on', '云端数据已经是最新 · ' + cloudHm(Number(rec.at) || Date.now()));
+      toast('云端数据已经是最新的');
+      return true;
+    }
+    restoreWorkingData(data);
+    try{ localStorage.setItem(stashKeyOf(name), JSON.stringify(data)); }catch(e){}
+    cloudSetMeta(name, { oid: rec.objectId, v: rec.v || 1, fp: cloudFingerprint(), at: Number(rec.at) || Date.now(), ok: true });
+    cloudSyncBusy = false;
+    toast('已从云端更新，正在刷新页面…');
+    setTimeout(() => location.reload(), 450);
+    return true;
+  }catch(e){
+    cloudSyncBusy = false;
+    cloudSetState('err', '读取云端失败：' + (e && e.message ? e.message : '网络异常'));
+    toast('读取云端失败：' + (e && e.message ? e.message : '网络异常'));
+    return false;
+  }
+}
+async function cloudAutoTick(){
+  if(!cloudIsCloudUser() || cloudSyncBusy) return;
+  const cur = cloudFingerprint();
+  if(cur === cloudSyncLastFp) return;
+  if(cloudRetryAt && Date.now() - cloudRetryAt < 8000) return;
+  cloudSchedulePush(1200);
+}
+function cloudBoot(){
+  if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode || invitePhoneMode || parPhoneMode || lockHashPage) return;
+  if(!cloudIsCloudUser()){ renderAcctBar(); return; }
+  const name = curSession();
+  const meta = cloudMeta(name);
+  const cur = cloudFingerprint();
+  cloudSyncLastFp = meta.fp || '';
+  if(!meta.fp){
+    cloudSyncLastFp = cur;
+    cloudSchedulePush(600);
+  } else if(cur !== meta.fp){
+    cloudSchedulePush(800);
+  }
+  if(cloudState.kind === 'idle'){
+    cloudState = { kind: 'on', text: '云端已同步 · ' + cloudHm(meta.at || Date.now()) };
+  }
+  clearInterval(window.__cloudAutoTimer);
+  window.__cloudAutoTimer = setInterval(cloudAutoTick, 4000);
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden && cloudIsCloudUser() && !cloudSyncBusy && cloudFingerprint() !== cloudSyncLastFp) cloudPushNow();
+  });
+  renderAcctBar();
+}
+
+function cloudCryptoOk(){ return !!(window.crypto && crypto.subtle && crypto.getRandomValues); }
+
+async function registerAccount(name, pwd){
+  if(!cloudCryptoOk()) throw new Error('当前浏览器不支持云端加密，请更换现代浏览器后重试');
   const accts = acctLoad();
+  if(accts[name]) throw new Error('该账号已存在，请切到「登录」');
+  let existing = null;
+  try{ existing = await cloudFind(name); }
+  catch(e){ throw new Error(e && e.message ? e.message : '无法连接云端，请检查网络后重试'); }
+  if(existing) throw new Error('该账号已在其他设备注册，请切到「登录」');
+  const snap = collectCurrentData();
+  let dk, payload, keywrap, rec;
+  try{
+    dk = crypto.getRandomValues(new Uint8Array(32));
+    payload = await cloudEncryptData(dk, { app: 'yourteacher', account: name, at: Date.now(), data: snap });
+    keywrap = await cloudWrapKey(dk, pwd);
+    rec = await cloudCreate(name, payload, keywrap);
+  }catch(e){
+    throw new Error('云端保存失败：' + (e && e.message ? e.message : '请检查网络后重试'));
+  }
+  await cloudSetDK(name, dk);
   const salt = pwdSalt();
-  accts[name] = { name, salt, hash: pwdHash(pwd, salt), createdAt: Date.now(), lastLogin: Date.now() };
-  try{ localStorage.setItem(stashKeyOf(name), JSON.stringify(collectCurrentData())); }catch(e){}
+  accts[name] = { name, salt, hash: pwdHash(pwd, salt), createdAt: Date.now(), lastLogin: Date.now(), cloud: true };
+  try{ localStorage.setItem(stashKeyOf(name), JSON.stringify(snap)); }catch(e){}
   acctSave(accts);
+  cloudSetMeta(name, { oid: rec.objectId || '', v: 1, fp: JSON.stringify(snap), at: Date.now(), ok: true });
   try{ localStorage.setItem(SESS_KEY, name); }catch(e){}
+  cloudSyncLastFp = JSON.stringify(snap);
   location.reload();
 }
-function doLogin(name, pwd){
+
+async function doLogin(name, pwd){
+  if(!cloudCryptoOk()) return '当前浏览器不支持云端加密，请更换现代浏览器后重试';
   const accts = acctLoad();
-  const a = accts[name];
-  if(!a) return '账号不存在，请先点「注册」创建';
-  if(pwdHash(pwd, a.salt) !== a.hash) return '密码不正确，请重新输入';
+  const local = accts[name];
+  let rec = null, netErr = null;
+  try{ rec = await cloudFind(name); }
+  catch(e){ netErr = e; }
+  if(rec){
+    let dk, obj;
+    try{
+      dk = await cloudUnwrapKey(rec.keywrap, pwd);
+    }catch(e){
+      return '密码不正确，请重新输入';
+    }
+    try{
+      obj = await cloudDecryptData(dk, rec.payload);
+    }catch(e){
+      return '云端数据读取失败：' + (e && e.message ? e.message : '请稍后重试');
+    }
+    const snap = obj.data;
+    if(obj.account && obj.account !== name){
+      return '账号数据异常，请联系管理员';
+    }
+    await cloudSetDK(name, dk);
+    restoreWorkingData(snap);
+    const salt = pwdSalt();
+    accts[name] = {
+      name, salt, hash: pwdHash(pwd, salt),
+      createdAt: (local && local.createdAt) || Date.now(),
+      lastLogin: Date.now(), cloud: true
+    };
+    acctSave(accts);
+    try{ localStorage.setItem(stashKeyOf(name), JSON.stringify(snap)); }catch(e){}
+    cloudSyncLastFp = cloudFingerprint();
+    cloudSetMeta(name, { oid: rec.objectId || '', v: rec.v || 1, fp: cloudSyncLastFp, at: Number(rec.at) || Date.now(), ok: true });
+    cloudState = { kind: 'on', text: '云端已同步 · ' + cloudHm(Number(rec.at) || Date.now()) };
+    try{ localStorage.setItem(SESS_KEY, name); }catch(e){}
+    location.reload();
+    return '';
+  }
+  if(netErr){
+    // 离线时允许已经在本机登录过的账号用本机缓存登录
+    if(local && pwdHash(pwd, local.salt) === local.hash){
+      let data = null;
+      try{ data = JSON.parse(localStorage.getItem(stashKeyOf(name))); }catch(e){}
+      if(data) restoreWorkingData(data);
+      local.lastLogin = Date.now(); acctSave(accts);
+      try{ localStorage.setItem(SESS_KEY, name); }catch(e){}
+      location.reload();
+      return '';
+    }
+    return '无法连接云端，请检查网络后重试';
+  }
+  // 云端还没有记录：兼容旧版本的本机账号，登录成功后自动上传到云端
+  if(!local) return '账号不存在，请先点「注册」创建';
+  if(pwdHash(pwd, local.salt) !== local.hash) return '密码不正确，请重新输入';
   let data = null;
   try{ data = JSON.parse(localStorage.getItem(stashKeyOf(name))); }catch(e){}
   if(data) restoreWorkingData(data);
-  a.lastLogin = Date.now(); acctSave(accts);
+  const snap = collectCurrentData();
+  try{
+    const dk = crypto.getRandomValues(new Uint8Array(32));
+    const payload = await cloudEncryptData(dk, { app: 'yourteacher', account: name, at: Date.now(), data: snap });
+    const keywrap = await cloudWrapKey(dk, pwd);
+    const rec = await cloudCreate(name, payload, keywrap);
+    await cloudSetDK(name, dk);
+    local.cloud = true;
+    cloudSyncLastFp = JSON.stringify(snap);
+    cloudSetMeta(name, { oid: rec.objectId || '', v: 1, fp: cloudSyncLastFp, at: Date.now(), ok: true });
+    cloudState = { kind: 'on', text: '云端已同步 · ' + cloudHm(Date.now()) };
+  }catch(e){
+    local.cloud = false;
+    cloudState = { kind: 'err', text: '自动上传云端失败，已先在本机登录' };
+  }
+  local.lastLogin = Date.now(); acctSave(accts);
   try{ localStorage.setItem(SESS_KEY, name); }catch(e){}
   location.reload();
   return '';
 }
+
 function leaveAccount(){
   const s = curSession();
   if(s && s !== GUEST_ID){
     try{ localStorage.setItem(stashKeyOf(s), JSON.stringify(collectCurrentData())); }catch(e){}
     clearWorkingData();
+    // 本机仍保留同步密钥，方便同一设备离线登录后联网自动补传；换设备登录会用密码从云端重新解封
   }
+  cloudSyncBusy = false;
+  clearTimeout(cloudSyncTimer);
+  clearInterval(window.__cloudAutoTimer);
   try{ localStorage.removeItem(SESS_KEY); localStorage.removeItem(LOCK_KEY); }catch(e){}
   location.reload();
 }
@@ -9833,23 +10231,49 @@ function leaveAccount(){
 function renderAcctBar(){
   const acc = curAccount();
   const av = $('#acctAv'), nm = $('#acctName'), ds = $('#acctDesc'), lo = $('#acctLogout');
+  const row = $('#cloudRow'), dot = $('#cloudDot'), txt = $('#cloudText'), btnNow = $('#cloudNow'), btnPull = $('#cloudPull');
   if(!acc) return;
+  const setRow = (kind, text, showBtns) => {
+    if(dot) dot.className = 'cloud-dot' + (kind ? ' ' + kind : '');
+    if(txt) txt.textContent = text;
+    if(btnNow) btnNow.hidden = !showBtns;
+    if(btnPull) btnPull.hidden = !showBtns;
+  };
   if(acc.guest){
     av.textContent = '游'; av.classList.add('guest');
     nm.textContent = '游客模式';
-    ds.textContent = '数据只保存在本机 · 可注册账号保存';
+    ds.textContent = '数据只保存在本机 · 注册账号后可跨设备同步';
     lo.textContent = '去登录';
+    setRow('', '游客模式不参与云端同步，注册账号后即可在手机、电脑登录同一账号同步数据。', false);
+    return;
+  }
+  av.textContent = acc.name.slice(0, 1).toUpperCase(); av.classList.remove('guest');
+  nm.textContent = acc.name;
+  lo.textContent = '退出登录';
+  if(acc.cloud){
+    const st = cloudState.kind || 'on';
+    const baseText = cloudState.text || '云端账号 · 已开启自动同步';
+    ds.textContent = st === 'err' ? '云端同步失败 · 数据已保存在本机' : (st === 'wait' ? '正在与云端同步…' : '云端账号 · 数据自动加密同步');
+    setRow(st === 'err' ? 'err' : (st === 'wait' ? 'wait' : 'on'), baseText, true);
   } else {
-    av.textContent = acc.name.slice(0, 1).toUpperCase(); av.classList.remove('guest');
-    nm.textContent = acc.name;
-    ds.textContent = '本机账号 · 数据已保存在此账号';
-    lo.textContent = '退出登录';
+    ds.textContent = '本机账号 · 退出后重新登录即可开启云端同步';
+    setRow('wait', '这个旧版本机账号还没有上传云端：请退出登录后再用同一账号密码登录一次，系统会自动上传并开启同步。', false);
   }
 }
 $('#acctLogout').addEventListener('click', () => {
   const acc = curAccount();
-  const msg = (acc && acc.guest) ? '返回登录页？游客数据会保留在本机。' : '退出当前账号？数据会保留在本机，下次登录可恢复。';
+  const msg = (acc && acc.guest) ? '返回登录页？游客数据会保留在本机。' : '退出当前账号？云端数据会保留，下次登录可恢复。';
   if(confirm(msg)) leaveAccount();
+});
+$('#cloudNow').addEventListener('click', async () => {
+  if(!cloudIsCloudUser()){ toast('请先登录云端账号'); return; }
+  toast('正在同步到云端…');
+  const ok = await cloudPushNow();
+  if(ok) toast('已同步到云端');
+});
+$('#cloudPull').addEventListener('click', async () => {
+  if(!cloudIsCloudUser()){ toast('请先登录云端账号'); return; }
+  await cloudPullNow();
 });
 
 function setLoginMode(mode){
@@ -9867,7 +10291,8 @@ function loginErr(msg){
   const c = $('#loginCard');
   c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
 }
-function submitLogin(){
+async function submitLogin(){
+  if(cloudAuthBusy) return;
   const mode = $('#loginCard').dataset.mode;
   const name = $('#loginName').value.trim();
   const pwd = $('#loginPwd').value;
@@ -9878,11 +10303,32 @@ function submitLogin(){
     if(pwd.length < 6){ loginErr('密码至少 6 位'); $('#loginPwd').focus(); return; }
     if(pwd !== pwd2){ loginErr('两次输入的密码不一致'); $('#loginPwd2').focus(); return; }
     if(acctLoad()[name]){ loginErr('该账号已存在，请切到「登录」'); return; }
-    registerAccount(name, pwd);
+    cloudAuthBusy = true;
+    const btn = $('#loginSubmit'), txt = $('#loginSubmitTxt');
+    btn.disabled = true; txt.textContent = '正在注册并上传云端…';
+    $('#loginErr').textContent = '';
+    try{
+      await registerAccount(name, pwd);
+    }catch(err){
+      cloudAuthBusy = false; btn.disabled = false; txt.textContent = '注册并登录';
+      loginErr((err && err.message) ? err.message : '注册失败，请稍后重试');
+    }
   } else {
     if(!pwd){ loginErr('请输入密码'); $('#loginPwd').focus(); return; }
-    const msg = doLogin(name, pwd);
-    if(msg) loginErr(msg);
+    cloudAuthBusy = true;
+    const btn = $('#loginSubmit'), txt = $('#loginSubmitTxt');
+    btn.disabled = true; txt.textContent = '正在登录并同步…';
+    $('#loginErr').textContent = '';
+    try{
+      const msg = await doLogin(name, pwd);
+      if(msg){
+        cloudAuthBusy = false; btn.disabled = false; txt.textContent = '登 录';
+        loginErr(msg);
+      }
+    }catch(err){
+      cloudAuthBusy = false; btn.disabled = false; txt.textContent = '登 录';
+      loginErr((err && err.message) ? err.message : '登录失败，请稍后重试');
+    }
   }
 }
 $('#loginTabs').addEventListener('click', e => {
@@ -11149,6 +11595,7 @@ if(shoutHashRoom){
 } else {
   initLoginScreen();
 }
+cloudBoot();
 render();
 </script>
 </body>
