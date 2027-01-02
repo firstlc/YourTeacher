@@ -439,6 +439,41 @@
   .iv-done b{display:block; margin-top:4px; font-size:19px; font-weight:900}
   .iv-done p{margin:6px 0 0; font-size:13px; font-weight:600; color:rgba(255,255,255,.72); line-height:1.6}
   .rm-btn:disabled{opacity:.55; cursor:not-allowed; transform:none}
+  /* ===== 家长浏览：只读查看 ===== */
+  .par-info{display:flex; flex-direction:column; gap:7px; padding:12px 13px; border-radius:16px; background:rgba(140,160,210,.1); border:1px solid rgba(255,255,255,.85); font-size:12px; line-height:1.65; font-weight:600; color:#4a5872}
+  .par-info p{margin:0}
+  .par-info b{color:#1b2545; font-weight:800}
+  .par-pstat{margin-left:auto; flex:none; font-size:10.5px; font-weight:800; color:#1d9a62; white-space:nowrap}
+  .par-pstat.warn{color:#c07a1a}
+  .parent-phone{align-items:flex-start}
+  .par-wrap{width:min(720px,100%); margin:0 auto; display:flex; flex-direction:column; gap:10px; padding-top:4px}
+  .par-title{margin-top:2px}
+  .par-denied{margin:44px auto 0; width:min(420px,100%); padding:30px 24px 28px; border-radius:28px; text-align:center; color:#fff; background:linear-gradient(160deg, rgba(255,255,255,.17), rgba(255,255,255,.07)); border:1px solid rgba(255,255,255,.32); box-shadow:0 20px 44px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.45); -webkit-backdrop-filter:blur(22px) saturate(160%); backdrop-filter:blur(22px) saturate(160%)}
+  .par-denied[hidden]{display:none}
+  .par-denied-ic{font-size:44px; line-height:1.15}
+  .par-denied h2{margin:10px 0 8px; font-size:25px; font-weight:900; letter-spacing:1px}
+  .par-denied p{margin:0; font-size:13.5px; font-weight:600; line-height:1.75; color:rgba(255,255,255,.7)}
+  .par-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:2px}
+  .par-empty{grid-column:1 / -1; padding:32px 12px; text-align:center; font-size:13.5px; font-weight:700; color:rgba(255,255,255,.58); border-radius:20px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18)}
+  .par-card{border-radius:22px; overflow:hidden; display:flex; flex-direction:column; color:#fff; background:linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.09)); border:1px solid rgba(255,255,255,.32); box-shadow:0 12px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.45); -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%)}
+  .par-stage{position:relative; aspect-ratio:16/10; overflow:hidden; background:#2a1752}
+  .par-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+  .par-pet-zone{position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; padding:9px 9px 18px; pointer-events:none}
+  .par-pet-zone .pd-pet-wrap{height:88%; max-width:84%; animation:none; display:inline-block; line-height:0}
+  .par-pet-zone .pd-pet-wrap > img.pd-pet-img{display:block; height:100%; width:auto; max-width:100%; max-height:none; object-fit:contain; position:relative; z-index:1; filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+  .par-nopet{padding:7px 13px; border-radius:999px; background:rgba(10,6,30,.45); border:1px solid rgba(255,255,255,.35); color:#fff; font-size:12px; font-weight:800}
+  .par-pet-name{position:absolute; left:9px; bottom:8px; z-index:3; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.88); color:#3c245e; font-size:10.5px; font-weight:900; max-width:calc(100% - 18px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .par-card-info{padding:10px 12px 11px; display:flex; flex-direction:column; gap:6px; min-width:0}
+  .par-card-top{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
+  .par-card-name{font-size:16px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .par-score{flex:none; padding:4px 9px; border-radius:999px; background:linear-gradient(135deg,#ffd36e,#ff9a3d); color:#6a3a00; font-size:11px; font-weight:900; white-space:nowrap; box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .par-score b{font-size:14.5px}
+  .par-outfit{font-size:10.5px; font-weight:600; color:rgba(255,255,255,.66); line-height:1.5; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+  @media (max-width:560px){
+    .par-grid{grid-template-columns:1fr}
+    .par-stage{aspect-ratio:16/9}
+    .par-card-name{font-size:17px}
+  }
   /* ===== 规则设置：身份校验 ===== */
   .rule-body{display:flex; flex-direction:column; align-items:center; gap:16px; padding:6px 4px 2px; text-align:center}
   .rule-icon{
@@ -2932,8 +2967,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 19.5c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M18.5 6.5v6M15.5 9.5h6"/></svg>
       <span>添加同学</span>
     </button>
-    <button class="btn blue" id="btnInviteTeacher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 19c.5-3 3-5 6-5s5.500 2 6 5"/><path d="M18 8v5M15.500 10.500h5"/></svg><span>邀请教师</span></button>
-    <button class="btn orange" id="btnInviteParent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 19c.5-3 3-5 6-5s5.500 2 6 5"/><path d="M16 9.500h5M18.500 7v5"/></svg><span>邀请家长</span></button>
+    <button class="btn blue" id="btnInviteTeacher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 19c.5-3 3-5 6-5s5.500 2 6 5"/><path d="M18 8v5M15.500 10.500h5"/></svg><span>邀请老师/家长</span></button>
+    <button class="btn orange" id="btnInviteParent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg><span>家长浏览</span></button>
     <button class="btn purple" id="btnRules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.500 12a7.500 7.500 0 00-.1-1l2-1.5-2-3.5-2.400 1a7.500 7.500 0 00-1.700-1l-.4-2.600h-4l-.4 2.600a7.500 7.500 0 00-1.700 1l-2.400-1-2 3.500 2 1.500a7.500 7.500 0 000 2l-2 1.500 2 3.500 2.400-1a7.500 7.500 0 001.700 1l.4 2.600h4l.4-2.600a7.500 7.500 0 001.700-1l2.400 1 2-3.500-2-1.500c.1-.3.1-.7.1-1z"/></svg><span>规则设置</span></button>
     <button class="btn orange" id="btnTools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.200 5.300L20 10l-5.800 1.700L12 17l-2.200-5.300L4 10l5.800-1.700L12 3z"/><path d="M19 16l.900 2.100L22 19l-2.100.900L19 22l-.900-2.100L16 19l2.100-.900L19 16z"/></svg><span>课堂互动工具</span></button>
     <button class="btn green" id="btnSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4" width="17" height="16" rx="2.500"/><path d="M3.500 9.500h17M9 9.500V20"/></svg><span>常用表格</span></button>
@@ -3131,6 +3166,35 @@
         <div class="inv-apps" id="invApps"></div>
         <div class="inv-sec-title"><b>已添加成员</b><span id="invMemberCount">0 人</span></div>
         <div class="inv-members" id="invMembers"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="parMask">
+  <div class="modal fast-modal invite-modal" role="dialog" aria-modal="true" aria-labelledby="parTitle">
+    <button class="modal-x" id="parClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="parTitle">家长浏览</h2>
+    <p class="sub">手机扫描二维码即可查看班级宠物、姓名、积分与装扮；只有已被同意添加为家长的设备才能进入（需联网）。</p>
+    <div class="fast-body invite-body">
+      <div class="fast-left invite-left">
+        <div class="sl-qr"><canvas id="parQr" width="196" height="196"></canvas></div>
+        <div class="sl-room">房间号 <b id="parRoom">------</b></div>
+        <div class="sl-status" id="parStatus"><i></i><span>连接中…</span></div>
+        <button type="button" class="btn sm ghost" id="parCopyLink">复制浏览链接</button>
+        <div class="sl-url" id="parUrl"></div>
+      </div>
+      <div class="fast-right invite-right">
+        <div class="inv-sec-title"><b>家长浏览权限</b><span id="parParentCount">0 位家长</span></div>
+        <div class="par-info">
+          <p><b>已授权：</b>在「邀请老师/家长」中被同意添加为家长的设备，扫码后可以查看。</p>
+          <p><b>未授权：</b>其他设备扫码后会提示「您没有权限访问」。</p>
+          <p><b>只读内容：</b>学生姓名、积分、宠物、当前装扮（背景与服装），不能修改任何数据。</p>
+        </div>
+        <div class="inv-sec-title"><b>家长设备</b><span></span></div>
+        <div class="inv-members" id="parParents"></div>
       </div>
     </div>
   </div>
@@ -4201,6 +4265,26 @@
   </div>
 </div>
 
+<!-- ===== 手机端家长浏览页（扫码打开 #parent=房间号 进入） ===== -->
+<div class="shout-phone parent-phone" id="parentPhone">
+  <div class="par-wrap">
+    <div class="fp-top">
+      <span class="sp-badge"><i class="sp-dot" id="parpDot"></i><span id="parpStatus">正在验证权限…</span></span>
+      <span class="sp-room">房间号 <b id="parpRoom">------</b></span>
+    </div>
+    <div class="par-denied" id="parDenied" hidden>
+      <div class="par-denied-ic">🔒</div>
+      <h2>您没有权限访问</h2>
+      <p>请先扫描电脑端「邀请老师 / 家长」的二维码，申请并被同意添加为家长后，再扫描「家长浏览」二维码查看。</p>
+    </div>
+    <div id="parContent" hidden>
+      <h2 class="fp-title par-title">家长浏览</h2>
+      <p class="fp-sub">只读模式 · 只能查看宠物、姓名、积分与装扮</p>
+      <div class="par-grid" id="parGrid"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 抽奖机：粉色液态玻璃（全屏） ===== -->
 <div class="mask lotMask" id="lotteryMask">
   <div class="lot-page" id="lotPage" data-style="bunny">
@@ -4763,6 +4847,7 @@ function inviteLoadMembers(){
       id: String(m.id || ('mem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
       name: String(m.name).slice(0, 20),
       role: m.role === 'parent' ? 'parent' : 'teacher',
+      deviceId: String(m.deviceId || '').slice(0, 60),
       at: Number(m.at) || Date.now()
     })).slice(0, 200);
   }catch(e){ return []; }
@@ -4771,6 +4856,16 @@ function inviteSaveMembers(){
   try{ localStorage.setItem(INVITE_MEMBERS_KEY, JSON.stringify(inviteMembers)); }catch(e){}
 }
 function inviteRoleName(role){ return role === 'parent' ? '家长' : '老师'; }
+const DEVICE_ID_KEY = 'yourteacher_device_id_v1';
+function inviteDeviceId(){
+  let id = '';
+  try{ id = localStorage.getItem(DEVICE_ID_KEY) || ''; }catch(e){}
+  if(!/^dev_[A-Za-z0-9_-]{6,48}$/.test(id)){
+    id = 'dev_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try{ localStorage.setItem(DEVICE_ID_KEY, id); }catch(e){}
+  }
+  return id;
+}
 function inviteNewRoom(){
   let s = '';
   for(let i = 0; i < 6; i++) s += SHOUT_CHARS[Math.floor(Math.random() * SHOUT_CHARS.length)];
@@ -4892,17 +4987,26 @@ function inviteApprove(idx, role){
   const app = inviteApps[idx];
   if(!app) return;
   const chosen = role === 'parent' ? 'parent' : 'teacher';
-  const exists = inviteMembers.some(m => m.name === app.name && m.role === chosen);
-  if(!exists){
-    inviteMembers.push({
+  let exists = false;
+  const existing = inviteMembers.find(m => m.name === app.name && m.role === chosen);
+  if(existing){
+    exists = true;
+    if(chosen === 'parent' && app.deviceId && !existing.deviceId){
+      existing.deviceId = app.deviceId;
+      inviteSaveMembers();
+    }
+  } else {
+    const member = {
       id: 'mem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-      name: app.name, role: chosen, at: Date.now()
-    });
+      name: app.name, role: chosen, deviceId: chosen === 'parent' ? (app.deviceId || '') : '', at: Date.now()
+    };
+    inviteMembers.push(member);
     inviteSaveMembers();
   }
   inviteApps.splice(idx, 1);
   renderInviteApps();
   renderInviteMembers();
+  if($('#parMask') && $('#parMask').classList.contains('show')) renderParParents();
   (app.pids || []).forEach(pid => invitePublish({ from: 'host', type: 'decision', pid, ok: true, role: chosen }));
   toast(exists ? `「${app.name}」已经是${inviteRoleName(chosen)}了` : `已同意，「${app.name}」已添加为${inviteRoleName(chosen)}`);
 }
@@ -4930,16 +5034,18 @@ function inviteHostOnMsg(msg){
   }
   const name = String(msg.name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
   const role = msg.role === 'parent' ? 'parent' : 'teacher';
+  const deviceId = String(msg.deviceId || '').slice(0, 60);
   if(!name){
     invitePublish({ from: 'host', type: 'ack', pid, ok: false, msg: '请先填写名称' });
     return;
   }
-  let app = inviteApps.find(a => a.name === name && a.role === role);
+  let app = inviteApps.find(a => a.name === name && a.role === role && (deviceId ? a.deviceId === deviceId : !a.deviceId));
   if(app){
     if(!Array.isArray(app.pids)) app.pids = [];
     if(!app.pids.includes(pid)) app.pids.push(pid);
+    if(deviceId && !app.deviceId) app.deviceId = deviceId;
   } else {
-    app = { pids: [pid], name, role, at: Date.now() };
+    app = { pids: [pid], name, role, deviceId, at: Date.now() };
     inviteApps.unshift(app);
     if(inviteApps.length > 60) inviteApps.length = 60;
     renderInviteApps();
@@ -4980,7 +5086,7 @@ function closeInvite(){
   }
 }
 $('#btnInviteTeacher').addEventListener('click', openInvite);
-$('#btnInviteParent').addEventListener('click', openInvite);
+$('#btnInviteParent').addEventListener('click', () => openParentLive());
 $('#inviteClose').addEventListener('click', closeInvite);
 $('#inviteMask').addEventListener('click', e => { if(e.target.id === 'inviteMask') closeInvite(); });
 $('#inviteCopyLink').addEventListener('click', async () => {
@@ -5055,7 +5161,7 @@ function invitePhoneSend(){
   const btn = $('#ivSend');
   btn.disabled = true;
   btn.textContent = '发送中…';
-  invitePublish({ from: 'phone', type: 'apply', pid: invitePid, role: inviteRole, name });
+  invitePublish({ from: 'phone', type: 'apply', pid: invitePid, role: inviteRole, name, deviceId: inviteDeviceId() });
   setTimeout(() => { if(inviteWaiting && btn.disabled) btn.textContent = '等待电脑同意…'; }, 500);
 }
 function invitePhoneOnMsg(msg){
@@ -5127,6 +5233,265 @@ $('#ivRoles').addEventListener('click', e => {
 });
 $('#ivSend').addEventListener('click', invitePhoneSend);
 $('#ivName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); invitePhoneSend(); } });
+
+/* =========================================================
+   家长浏览 · 只读查看宠物、姓名、积分与装扮
+   - 电脑端：二维码（#parent=房间号），仅已同意为家长的设备可看
+   - 手机端：发送本机 deviceId 验证权限，未授权提示「您没有权限访问」
+   ========================================================= */
+const PARENT_ROOM_KEY = 'yourteacher_parent_room_v1';
+let parRoom = '';
+let parClient = null;
+let parPhoneMode = false;
+let parPollTimer = 0;
+let parLastSig = '';
+
+function parNewRoom(){
+  let s = '';
+  for(let i = 0; i < 6; i++) s += SHOUT_CHARS[Math.floor(Math.random() * SHOUT_CHARS.length)];
+  return s;
+}
+function parInitRoom(){
+  let r = '';
+  try{ r = localStorage.getItem(PARENT_ROOM_KEY) || ''; }catch(e){}
+  if(!/^[A-Z0-9]{6}$/.test(r)){
+    r = parNewRoom();
+    try{ localStorage.setItem(PARENT_ROOM_KEY, r); }catch(e){}
+  }
+  parRoom = r;
+  return r;
+}
+function parTopicOf(room){ return 'yourteacher/parent/' + room; }
+function parShareUrl(room){ return location.href.split('#')[0] + '#parent=' + room; }
+function parParseHash(){
+  const m = (location.hash || '').match(/^#parent=([A-Za-z0-9]{4,12})$/);
+  return m ? m[1].toUpperCase() : '';
+}
+function parSetStatus(kind, text){
+  const st = $('#parStatus');
+  if(st && !parPhoneMode){ st.className = 'sl-status ' + kind; const sp = st.querySelector('span'); if(sp) sp.textContent = text; }
+  const dot = $('#parpDot'); if(dot) dot.className = 'sp-dot ' + kind;
+  const sp2 = $('#parpStatus'); if(sp2 && parPhoneMode) sp2.textContent = text;
+}
+function parPublish(obj){
+  if(!parClient || !parClient.connected) return;
+  try{ parClient.publish(parTopicOf(parRoom), JSON.stringify(obj), { qos: 0 }); }catch(e){}
+}
+function parEnsureClient(){
+  if(parClient) return parClient;
+  if(!window.mqtt || !window.mqtt.connect){
+    parSetStatus('off', '网络组件未加载，请联网后刷新');
+    return null;
+  }
+  parSetStatus('wait', '连接中…');
+  try{
+    parClient = mqtt.connect(SHOUT_BROKER, {
+      clientId: 'ytp_' + Math.random().toString(16).slice(2, 10) + Date.now().toString(36).slice(-4),
+      clean: true, connectTimeout: 8000, reconnectPeriod: 4000, keepalive: 30
+    });
+  }catch(e){
+    parSetStatus('off', '连接失败，请检查网络');
+    return null;
+  }
+  parClient.on('connect', () => {
+    try{ parClient.subscribe(parTopicOf(parRoom), { qos: 0 }); }catch(e){}
+    if(parPhoneMode){
+      parSetStatus('wait', '已连接 · 正在验证家长权限…');
+      parPhoneCheck();
+      clearInterval(parPollTimer);
+      parPollTimer = setInterval(parPhoneCheck, 4000);
+    } else {
+      parSetStatus('on', '在线 · 等待家长扫码');
+    }
+  });
+  parClient.on('reconnect', () => parSetStatus('wait', '重新连接中…'));
+  parClient.on('close', () => { if(parClient) parSetStatus('off', '连接已断开'); });
+  parClient.on('error', () => parSetStatus('off', '连接异常，正在重试'));
+  parClient.on('message', (topic, payload) => {
+    if(topic !== parTopicOf(parRoom)) return;
+    let msg = null;
+    try{ msg = JSON.parse(new TextDecoder().decode(payload)); }catch(e){ return; }
+    if(parPhoneMode) parPhoneOnMsg(msg);
+    else parHostOnMsg(msg);
+  });
+  return parClient;
+}
+
+/* ---------- 电脑端 ---------- */
+function parentSnapshot(){
+  return students.map(s => {
+    const pet = petById(s.petId);
+    let bg = null, outfit = [];
+    try{
+      const b = pdBgOf(s);
+      if(b) bg = { id: b.id, name: b.name, img: b.img };
+    }catch(e){}
+    try{
+      outfit = pdOutfitOf(s).map(id => PD_WEARS.find(w => w.id === id)).filter(Boolean)
+        .map(w => ({ id: w.id, name: w.name, slot: w.slot, img: w.img }));
+    }catch(e){}
+    return {
+      name: String(s.name || ''),
+      score: totalOf(s),
+      pet: pet ? { name: pet.name, img: pet.img } : null,
+      bg, outfit
+    };
+  });
+}
+function renderParParents(){
+  const box = $('#parParents');
+  if(!box) return;
+  const parents = inviteMembers.filter(m => m.role === 'parent');
+  const bound = parents.filter(m => m.deviceId).length;
+  const cnt = $('#parParentCount');
+  if(cnt) cnt.textContent = `${bound} 位可浏览`;
+  if(!parents.length){
+    box.innerHTML = '<p class="inv-empty">还没有已添加的家长，先在「邀请老师 / 家长」里同意一位家长吧</p>';
+    return;
+  }
+  box.innerHTML = parents.map(m => `<div class="inv-member">
+    <span class="inv-role parent">家长</span>
+    <span class="inv-app-name">${shoutEsc(m.name)}</span>
+    <span class="par-pstat${m.deviceId ? '' : ' warn'}">${m.deviceId ? '可扫码浏览' : '未绑定手机 · 需重新申请'}</span>
+  </div>`).join('');
+}
+function parHostOnMsg(msg){
+  if(!msg || msg.from !== 'phone' || msg.type !== 'auth') return;
+  const deviceId = String(msg.deviceId || '').slice(0, 60);
+  const ok = !!deviceId && inviteMembers.some(m => m.role === 'parent' && m.deviceId && m.deviceId === deviceId);
+  if(!ok){
+    parPublish({ from: 'host', type: 'deny' });
+    parSetStatus('on', '在线 · 已拦截未授权设备');
+    return;
+  }
+  parPublish({ from: 'host', type: 'data', students: parentSnapshot() });
+  parSetStatus('on', '在线 · 家长正在查看');
+}
+function renderParQr(){
+  const room = parInitRoom();
+  $('#parRoom').textContent = room;
+  const url = parShareUrl(room);
+  $('#parUrl').textContent = url;
+  const canvas = $('#parQr');
+  if(window.QRCode && QRCode.toCanvas){
+    QRCode.toCanvas(canvas, url, { width: 196, margin: 1, color: { dark: '#16224a', light: '#ffffff' } }, err => {
+      if(err) toast('二维码生成失败，可复制链接到手机打开');
+    });
+  } else {
+    toast('二维码组件未加载，可点「复制浏览链接」到手机打开');
+  }
+}
+function openParentLive(){
+  if(lock.on){ toast('页面已锁定，暂不能打开家长浏览'); return; }
+  parPhoneMode = false;
+  renderParQr();
+  renderParParents();
+  $('#parMask').classList.add('show');
+  parEnsureClient();
+}
+function closeParentLive(){
+  const m = $('#parMask');
+  if(m) m.classList.remove('show');
+  if(parClient && !parPhoneMode){
+    try{ parClient.end(true); }catch(e){}
+    parClient = null;
+  }
+}
+$('#parClose').addEventListener('click', closeParentLive);
+$('#parMask').addEventListener('click', e => { if(e.target.id === 'parMask') closeParentLive(); });
+$('#parCopyLink').addEventListener('click', async () => {
+  const url = parShareUrl(parRoom || parInitRoom());
+  let ok = false;
+  try{ await navigator.clipboard.writeText(url); ok = true; }catch(e){}
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    }catch(e){}
+  }
+  toast(ok ? '浏览链接已复制，发到家长手机打开即可' : '复制失败，请手动复制弹窗里的链接');
+});
+
+/* ---------- 手机端家长浏览页 ---------- */
+function parPhoneCheck(){
+  if(parPhoneMode) parPublish({ from: 'phone', type: 'auth', deviceId: inviteDeviceId() });
+}
+function renderParStudents(list){
+  const grid = $('#parGrid');
+  if(!grid) return;
+  if(!list.length){
+    grid.innerHTML = '<div class="par-empty">电脑端还没有学生数据</div>';
+    return;
+  }
+  grid.innerHTML = list.map(st => {
+    const outfit = Array.isArray(st.outfit) ? st.outfit : [];
+    const wearImg = w => `<img class="pd-wear pd-wear-${shoutEsc(w.id)}" src="${shoutEsc(w.img)}" alt="${shoutEsc(w.name)}" draggable="false">`;
+    const back = outfit.filter(w => w.slot === 'body').map(wearImg).join('');
+    const front = outfit.filter(w => w.slot !== 'body').map(wearImg).join('');
+    let petHtml = '<span class="par-nopet">还没有选择宠物</span>';
+    if(st.pet){
+      petHtml = `<div class="pd-pet-wrap">
+        <div class="pd-wear-layer back">${back}</div>
+        <img class="pd-pet-img" src="${shoutEsc(st.pet.img)}" alt="${shoutEsc(st.pet.name)}" draggable="false">
+        <div class="pd-wear-layer front">${front}</div>
+      </div>`;
+    }
+    const bgName = st.bg && st.bg.name ? st.bg.name : '无背景';
+    const wearNames = outfit.map(w => w.name).filter(Boolean);
+    const dressText = `背景：${bgName}` + (wearNames.length ? ` · 服装：${wearNames.join('、')}` : ' · 暂无服装');
+    return `<div class="par-card">
+      <div class="par-stage">
+        ${st.bg && st.bg.img ? `<img class="par-bg" src="${shoutEsc(st.bg.img)}" alt="${shoutEsc(st.bg.name || '')}" draggable="false">` : ''}
+        <div class="par-pet-zone">${petHtml}</div>
+        ${st.pet ? `<span class="par-pet-name">${shoutEsc(st.pet.name)}</span>` : ''}
+      </div>
+      <div class="par-card-info">
+        <div class="par-card-top">
+          <span class="par-card-name">${shoutEsc(st.name)}</span>
+          <span class="par-score">积分 <b>${Number(st.score) || 0}</b></span>
+        </div>
+        <div class="par-outfit">${shoutEsc(dressText)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function parPhoneOnMsg(msg){
+  if(!msg || msg.from !== 'host') return;
+  if(msg.type === 'deny'){
+    parLastSig = '';
+    $('#parDenied').hidden = false;
+    $('#parContent').hidden = true;
+    $('#parGrid').innerHTML = '';
+    parSetStatus('on', '已连接 · 未授权');
+    return;
+  }
+  if(msg.type === 'data' && Array.isArray(msg.students)){
+    $('#parDenied').hidden = true;
+    $('#parContent').hidden = false;
+    const sig = JSON.stringify(msg.students);
+    if(sig !== parLastSig){
+      parLastSig = sig;
+      renderParStudents(msg.students);
+    }
+    parSetStatus('on', `已连接 · 可查看 ${msg.students.length} 位同学`);
+  }
+}
+function initParentPhone(room){
+  parPhoneMode = true;
+  parRoom = room.toUpperCase();
+  parLastSig = '';
+  document.body.classList.add('shout-phone-mode');
+  $('#parentPhone').classList.add('show');
+  $('#parpRoom').textContent = parRoom;
+  $('#parDenied').hidden = true;
+  $('#parContent').hidden = true;
+  $('#parGrid').innerHTML = '';
+  parSetStatus('wait', '正在验证家长权限…');
+  parEnsureClient();
+}
 
 /* ===== 规则设置：手机扫码管理学生（批量添加 / 删除） ===== */
 const closeRule = () => closeRuleLive();
@@ -6580,6 +6945,7 @@ function applyLockUI(){
     ['#mallMask', '#mallCostMask', '#mallStuMask', '#pdMask', '#pdShopMask', '#pdbMask'].forEach(sel => { const el = $(sel); if(el) el.classList.remove('show'); });
     const pdbRes = $('#pdbResult'); if(pdbRes) pdbRes.hidden = true;
     if($('#inviteMask') && $('#inviteMask').classList.contains('show')) closeInvite();
+    if($('#parMask') && $('#parMask').classList.contains('show')) closeParentLive();
   }
   render();
 }
@@ -8116,7 +8482,7 @@ document.addEventListener('keydown', e => {
     if($('#lockScanMask').classList.contains('show')){ closeLockScanPhone(); return; }
     if($('#shopMask').classList.contains('show')){ closeShopPick(); return; }
     if($('#recLibMask').classList.contains('show')){ $('#recLibMask').classList.remove('show'); return; }
-    closeAdd(); closePet(); closeShout(); closeLock(); closeInvite(); closeRule(); closeTools(); closeFocus(); closeGroups(); closeSeats();
+    closeAdd(); closePet(); closeShout(); closeLock(); closeInvite(); closeParentLive(); closeRule(); closeTools(); closeFocus(); closeGroups(); closeSeats();
     closeScore(); closeRank(); closeQuick(); closeRecite(); closeRoll(); closeCheckin(); closeCiSet(); closeGrad(); closeCommunity(); closeSync(); closeShoutLive(); closeLookLive(); closeFastLive();
   }
 });
@@ -10699,7 +11065,7 @@ function initRulePhone(room){
 
 
 function initLoginScreen(){
-  if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode || invitePhoneMode || lockHashPage) return;
+  if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode || invitePhoneMode || parPhoneMode || lockHashPage) return;
   const s = curSession();
   const accts = acctLoad();
   const valid = s && (s === GUEST_ID || accts[s]);
@@ -10716,11 +11082,13 @@ lookInitRoom();
 fastInitRoom();
 ruleInitRoom();
 inviteInitRoom();
+parInitRoom();
 const shoutHashRoom = shoutParseHash();
 const lookHashRoom = lookParseHash();
 const fastHashRoom = fastParseHash();
 const ruleHashRoom = ruleParseHash();
 const inviteHashRoom = inviteParseHash();
+const parHashRoom = parParseHash();
 const lockHashRoom = lockParseHash();
 if(shoutHashRoom){
   initShoutPhone(shoutHashRoom);
@@ -10732,6 +11100,8 @@ if(shoutHashRoom){
   initRulePhone(ruleHashRoom);
 } else if(inviteHashRoom){
   initInvitePhone(inviteHashRoom);
+} else if(parHashRoom){
+  initParentPhone(parHashRoom);
 } else if(lockHashRoom){
   initLockPhone(lockHashRoom);
 } else {
