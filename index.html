@@ -2042,6 +2042,260 @@
     .lot-bottom{bottom:14px; gap:8px}
   }
 
+  /* =========================================================
+     小卖部：紫粉液态玻璃（全屏）
+     ========================================================= */
+  .mask.mallMask{
+    padding:0; background:rgba(50,28,80,.34);
+    -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%);
+  }
+  body.locked .mask.mallMask,
+  body.locked #btnMall{display:none !important}
+  .mall-page{
+    position:relative; width:100vw; height:100vh; overflow:hidden; color:#4a2b5e;
+    display:flex; flex-direction:column;
+    background:
+      radial-gradient(42% 58% at 88% 8%, rgba(255,176,224,.56), rgba(255,176,224,0) 72%),
+      radial-gradient(38% 52% at 6% 88%, rgba(178,190,255,.52), rgba(178,190,255,0) 74%),
+      radial-gradient(34% 42% at 50% 100%, rgba(255,210,240,.4), rgba(255,210,240,0) 74%),
+      linear-gradient(152deg, rgba(255,244,252,.86) 0%, rgba(241,235,255,.82) 48%, rgba(225,241,255,.84) 100%);
+    -webkit-backdrop-filter:blur(22px) saturate(170%); backdrop-filter:blur(22px) saturate(170%);
+  }
+  .mall-page::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 18% 16%, rgba(255,255,255,.65), transparent 28%),
+      radial-gradient(circle at 82% 72%, rgba(255,255,255,.38), transparent 32%);
+    mix-blend-mode:soft-light;
+  }
+  .mall-top{
+    position:relative; z-index:5; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:18px 24px 12px;
+  }
+  .mall-brand{display:flex; align-items:center; gap:11px; min-width:0}
+  .mall-brand-ic{
+    flex:none; width:44px; height:44px; border-radius:15px; display:flex; align-items:center; justify-content:center; color:#fff;
+    background:linear-gradient(150deg,#c9a6ff,#8b5cf6);
+    box-shadow:0 10px 22px rgba(124,77,235,.32), inset 0 1px 0 rgba(255,255,255,.62);
+  }
+  .mall-brand-ic svg{width:24px; height:24px}
+  .mall-brand b{display:block; font-size:21px; font-weight:900; letter-spacing:1px; color:#3d2350}
+  .mall-brand small{display:block; margin-top:1px; font-size:12.5px; font-weight:700; color:#775b8f}
+  .mall-tabs{
+    display:flex; align-items:center; gap:6px; padding:5px; border-radius:999px;
+    background:rgba(255,255,255,.42); border:1px solid rgba(255,255,255,.82);
+    box-shadow:inset 0 1px 0 #fff, 0 8px 20px rgba(120,80,180,.1);
+    -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%);
+  }
+  .mall-tab{
+    height:36px; padding:0 18px; border-radius:999px; border:0; background:transparent; cursor:pointer;
+    font-family:inherit; font-size:14px; font-weight:800; color:#6b4b86; transition:transform .14s ease, background .14s ease;
+  }
+  .mall-tab:hover{background:rgba(255,255,255,.5)}
+  .mall-tab.on{
+    color:#fff; background:linear-gradient(135deg,#b58cff,#8558ee);
+    box-shadow:0 6px 14px rgba(124,77,235,.32), inset 0 1px 0 rgba(255,255,255,.46);
+  }
+  .mall-close{
+    margin-left:auto; flex:none; width:42px; height:42px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.9); background:rgba(255,255,255,.5); color:#6a4b86;
+    font-size:17px; font-weight:900; cursor:pointer;
+    box-shadow:inset 0 1px 0 #fff, 0 8px 18px rgba(120,80,180,.14);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  }
+  .mall-close:hover{background:rgba(255,255,255,.78)}
+  .mall-body{position:relative; z-index:3; flex:1; min-height:0; display:flex; padding:4px 24px 22px; max-width:1680px; width:100%; margin:0 auto}
+  .mall-view{flex:1; min-height:0; overflow:auto; padding:6px 2px 10px}
+  .mall-view[hidden]{display:none !important}
+  .mall-view::-webkit-scrollbar{width:10px; height:10px}
+  .mall-view::-webkit-scrollbar-thumb{background:rgba(139,92,246,.32); border-radius:999px; border:2px solid transparent; background-clip:content-box}
+  .mall-grid{
+    display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:16px; align-content:start;
+  }
+  .mall-card{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:10px;
+    padding:16px 14px 14px; border-radius:24px; overflow:hidden;
+    background:linear-gradient(160deg, rgba(255,255,255,.64) 0%, rgba(255,236,249,.4) 48%, rgba(227,222,255,.44) 100%);
+    border:1px solid rgba(255,255,255,.88);
+    box-shadow:0 18px 38px rgba(128,84,190,.16), inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.32);
+    -webkit-backdrop-filter:blur(20px) saturate(170%); backdrop-filter:blur(20px) saturate(170%);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .mall-card::before{
+    content:""; position:absolute; left:10%; right:10%; top:0; height:44%; pointer-events:none;
+    border-radius:0 0 50% 50%;
+    background:linear-gradient(180deg, rgba(255,255,255,.48), rgba(255,255,255,0));
+  }
+  .mall-card::after{
+    content:""; position:absolute; width:92px; height:92px; right:-30px; top:-34px; pointer-events:none; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,177,225,.52), rgba(255,177,225,0) 68%);
+  }
+  .mall-card:hover{transform:translateY(-3px); box-shadow:0 24px 46px rgba(128,84,190,.22), inset 0 1px 0 rgba(255,255,255,.96)}
+  .mall-card-name{
+    position:relative; z-index:1; width:100%; min-height:46px; display:flex; align-items:center; justify-content:center;
+    padding:8px 12px; border-radius:999px; text-align:center; font-size:15.5px; font-weight:900; letter-spacing:.4px; color:#4b2c66;
+    background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.52));
+    border:1px solid rgba(255,255,255,.94);
+    box-shadow:0 8px 18px rgba(127,84,190,.1), inset 0 1px 0 #fff;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .mall-gift{
+    position:relative; z-index:1; width:100%; height:116px; border-radius:20px;
+    display:flex; align-items:center; justify-content:center; color:#8b5cf6;
+    background:linear-gradient(160deg, rgba(255,255,255,.78), rgba(255,255,255,.4));
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff, 0 10px 22px rgba(127,84,190,.1);
+  }
+  .mall-gift svg{width:56px; height:56px; filter:drop-shadow(0 8px 10px rgba(124,77,235,.18))}
+  .mall-pills{position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:8px; width:100%}
+  .mall-pill{
+    flex:1; min-width:0; height:34px; padding:0 9px; border-radius:999px;
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    border:1px solid rgba(255,255,255,.94); background:rgba(255,255,255,.58);
+    font-family:inherit; font-size:12.5px; font-weight:800; color:#5a3d76; white-space:nowrap;
+    box-shadow:inset 0 1px 0 #fff, 0 6px 14px rgba(127,84,190,.08);
+  }
+  button.mall-pill{cursor:pointer; transition:transform .14s ease, background .14s ease}
+  button.mall-pill:hover{transform:translateY(-1px); background:#fff}
+  .mall-pill.cost{
+    color:#7a3fb5; border-color:rgba(206,176,255,.82);
+    background:linear-gradient(180deg, rgba(255,255,255,.86), rgba(241,231,255,.72));
+  }
+  .mall-pill.cost::after{content:"✎"; font-size:11px; opacity:.68; margin-left:1px}
+  .mall-qty{
+    position:relative; z-index:1; width:100%; height:38px; border-radius:999px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:rgba(255,255,255,.5); border:1px solid rgba(255,255,255,.88); box-shadow:inset 0 1px 0 #fff;
+  }
+  .mall-qty span{font-size:12.5px; font-weight:800; color:#755a8f}
+  .mall-qty button{
+    width:28px; height:28px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.96);
+    background:rgba(255,255,255,.82); color:#7448b8; font-family:inherit; font-size:17px; font-weight:900; line-height:1;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 10px rgba(127,84,190,.1);
+  }
+  .mall-qty button:hover{background:#fff}
+  .mall-qty button:active{transform:scale(.94)}
+  .mall-qty button:disabled{opacity:.38; cursor:not-allowed}
+  .mall-qty b{min-width:22px; text-align:center; font-size:15px; font-weight:900; color:#4b2c66}
+  .mall-redeem{
+    position:relative; z-index:1; width:100%; height:42px; border-radius:999px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.72); color:#fff; font-family:inherit; font-size:15.5px; font-weight:900; letter-spacing:2px;
+    background:linear-gradient(135deg,#b07bff 0%,#8655ef 52%,#6d3ee0 100%);
+    box-shadow:0 10px 22px rgba(109,62,224,.34), inset 0 1px 0 rgba(255,255,255,.56);
+    transition:transform .14s ease, filter .14s ease;
+  }
+  .mall-redeem:hover{filter:brightness(1.04); transform:translateY(-1px)}
+  .mall-redeem:active{transform:scale(.98)}
+  .mall-redeem:disabled{background:linear-gradient(135deg,#c9bfd8,#a99cb9); box-shadow:none; cursor:not-allowed; opacity:.82; letter-spacing:1px}
+  /* 兑换记录 */
+  .mall-log-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 2px 14px; font-size:14px; font-weight:800; color:#5c4076}
+  .mall-log-clear{
+    height:36px; padding:0 16px; border-radius:999px; border:1px solid rgba(255,255,255,.9);
+    background:rgba(255,255,255,.52); color:#7a4a9e; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;
+    box-shadow:inset 0 1px 0 #fff, 0 6px 14px rgba(127,84,190,.08);
+  }
+  .mall-log-list{display:flex; flex-direction:column; gap:10px}
+  .mall-log-empty{
+    padding:46px 12px; text-align:center; font-size:14px; font-weight:700; color:#8567a0; line-height:1.8;
+    background:rgba(255,255,255,.36); border:1px dashed rgba(255,255,255,.9); border-radius:22px;
+  }
+  .mall-log-item{
+    display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:18px;
+    background:rgba(255,255,255,.54); border:1px solid rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff, 0 8px 18px rgba(127,84,190,.08);
+  }
+  .mall-log-ic{flex:none; width:40px; height:40px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:18px; color:#fff; background:linear-gradient(150deg,#c9a6ff,#8b5cf6)}
+  .mall-log-main{flex:1; min-width:0}
+  .mall-log-main b{display:block; font-size:15px; font-weight:900; color:#4b2c66; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mall-log-main small{display:block; margin-top:3px; font-size:12.5px; font-weight:700; color:#7c6096; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mall-log-time{flex:none; font-size:11.5px; font-weight:700; color:#8b70a4; text-align:right; line-height:1.5}
+  /* 小卖部子弹窗 */
+  .mall-sub{
+    position:absolute; inset:0; z-index:40; display:none; align-items:center; justify-content:center; padding:18px;
+    background:rgba(64,35,96,.26);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  }
+  .mall-sub.show{display:flex; animation:fade .16s ease}
+  .mall-mini-card{
+    width:min(380px,100%); max-height:86vh; overflow:auto; border-radius:26px; padding:22px 22px 18px; text-align:center;
+    background:linear-gradient(160deg, rgba(255,255,255,.9), rgba(250,236,255,.8) 52%, rgba(233,231,255,.82));
+    border:1px solid rgba(255,255,255,.96);
+    box-shadow:0 26px 60px rgba(88,48,140,.28), inset 0 1px 0 #fff;
+    -webkit-backdrop-filter:blur(24px) saturate(170%); backdrop-filter:blur(24px) saturate(170%);
+  }
+  .mall-mini-card h3{margin:0; font-size:20px; font-weight:900; color:#3d2350}
+  .mall-mini-card p{margin:7px 0 0; font-size:14px; font-weight:700; color:#74568f; line-height:1.5}
+  .mall-cost-edit{display:flex; align-items:center; justify-content:center; gap:12px; margin:18px 0 16px}
+  .mall-cost-edit button{
+    width:42px; height:42px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.96);
+    background:rgba(255,255,255,.74); color:#6d3ee0; font-family:inherit; font-size:22px; font-weight:900; line-height:1; cursor:pointer;
+    box-shadow:0 6px 14px rgba(109,62,224,.14), inset 0 1px 0 #fff;
+  }
+  .mall-cost-edit button:active{transform:scale(.94)}
+  .mall-cost-edit input{
+    width:100px; height:46px; border-radius:14px; border:1.5px solid rgba(160,130,220,.45);
+    background:rgba(255,255,255,.92); color:#4b2c66; text-align:center; font-family:inherit; font-size:20px; font-weight:900; outline:0;
+  }
+  .mall-cost-edit input:focus{border-color:#8b5cf6; box-shadow:0 0 0 4px rgba(139,92,246,.16)}
+  .mall-mini-actions{display:flex; gap:10px; justify-content:center}
+  .mall-btn{
+    height:44px; min-width:108px; padding:0 22px; border-radius:14px; cursor:pointer;
+    font-family:inherit; font-size:15px; font-weight:900; border:1px solid rgba(255,255,255,.88);
+  }
+  .mall-btn.ghost{background:rgba(255,255,255,.62); color:#6c4e88}
+  .mall-btn.primary{background:linear-gradient(135deg,#b07bff,#7e4de8); color:#fff; border-color:rgba(255,255,255,.55); box-shadow:0 8px 20px rgba(109,62,224,.3)}
+  .mall-btn:active{transform:scale(.98)}
+  .mall-stu-card{width:min(700px,100%); text-align:left; padding:20px}
+  .mall-mini-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px}
+  .mall-x{
+    flex:none; width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,.92);
+    background:rgba(255,255,255,.64); color:#6a4b86; font-size:15px; font-weight:900; cursor:pointer;
+  }
+  .mall-stu-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-height:52vh; overflow:auto; padding:2px}
+  .mall-stu{
+    display:flex; flex-direction:column; align-items:center; gap:5px; padding:12px 8px 10px; border-radius:18px;
+    cursor:pointer; font-family:inherit; color:#4b2c66; text-align:center;
+    background:rgba(255,255,255,.52); border:1px solid rgba(255,255,255,.92);
+    box-shadow:inset 0 1px 0 #fff, 0 8px 18px rgba(127,84,190,.08);
+    transition:transform .14s ease, background .14s ease;
+  }
+  .mall-stu:hover{transform:translateY(-2px); background:rgba(255,255,255,.84)}
+  .mall-stu:active{transform:scale(.98)}
+  .mall-stu.poor{opacity:.74}
+  .mall-stu .av{width:46px; height:46px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.74); border:1px solid rgba(255,255,255,.96)}
+  .mall-stu .av img{width:100%; height:100%; object-fit:contain}
+  .mall-stu .av svg{width:22px; height:22px; color:#8b6fb0}
+  .mall-stu b{max-width:100%; font-size:14.5px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mall-stu small{font-size:11.5px; font-weight:700; color:#8567a0}
+  .mall-stu .medal{display:inline-flex; align-items:center; gap:3px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:900; color:#7a3d0a; background:linear-gradient(180deg,#fff3d9,#ffdca0)}
+  .mall-stu.poor .medal{color:#fff; background:rgba(230,80,120,.72)}
+  .mall-stu .lack{font-size:10.5px; font-weight:800; color:#c2476f}
+  .mall-stu-empty{grid-column:1/-1; padding:28px 8px; text-align:center; font-size:14px; font-weight:700; color:#7c6096; line-height:1.8}
+  @media (max-width:1100px){ .mall-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:860px){
+    .mall-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .mall-top{padding:14px 16px 10px}
+    .mall-body{padding:4px 16px 16px}
+  }
+  @media (max-width:620px){
+    .mall-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+    .mall-brand b{font-size:18px}
+    .mall-brand small{display:none}
+    .mall-tabs{order:3; width:100%; justify-content:center}
+    .mall-tab{flex:1; padding:0 12px; font-size:13px}
+    .mall-card{padding:12px 10px 12px; border-radius:20px}
+    .mall-gift{height:92px}
+    .mall-gift svg{width:44px; height:44px}
+    .mall-card-name{font-size:13.5px; min-height:42px}
+    .mall-pill{font-size:11.5px; padding:0 6px}
+    .mall-stu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:480px){
+    .mall-grid{grid-template-columns:1fr}
+    .mall-gift{height:102px}
+  }
+
   /* ===== 毕业：安排毕业按钮 + 第三步占位 ===== */
   .grad-btn{
     display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:46px; margin-top:12px;
@@ -2476,6 +2730,7 @@
     <button class="btn plain" id="btnRank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"/></svg><span>排行榜</span></button>
     <button class="btn plain" id="btnUndo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a5 5 0 010 10h-2"/></svg><span>撤回评价</span></button>
     <button class="btn grad-pink" id="btnLottery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><circle cx="8.500" cy="8.500" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.500" cy="8.500" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.500" cy="15.500" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.500" cy="15.500" r="1.1" fill="currentColor" stroke="none"/></svg><span>抽奖机</span></button>
+    <button class="btn grad-purple" id="btnMall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.5-5h13L20 10"/><path d="M5 10v9h14v-9"/><path d="M4 10c0 1.5 1.2 2.5 2.6 2.5S9.2 11.5 9.2 10c0 1.5 1.2 2.5 2.8 2.5s2.8-1 2.8-2.5c0 1.5 1.2 2.5 2.6 2.5S20 11.5 20 10"/><path d="M9.5 19v-5h5v5"/></svg><span>小卖部</span></button>
     <button class="btn grad-orange" id="btnQuick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>快速操作</span></button>
   </div>
 
@@ -3610,6 +3865,66 @@
           <button type="button" class="lot-x" data-lot-close="lotStuSheet">✕</button>
         </div>
         <div class="lot-stu-grid" id="lotStuGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 小卖部：紫粉液态玻璃（全屏） ===== -->
+<div class="mask mallMask" id="mallMask">
+  <div class="mall-page" id="mallPage">
+    <header class="mall-top">
+      <div class="mall-brand">
+        <span class="mall-brand-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.5-5h13L20 10"/><path d="M5 10v9h14v-9"/><path d="M4 10c0 1.5 1.2 2.5 2.6 2.5S9.2 11.5 9.2 10c0 1.5 1.2 2.5 2.8 2.5s2.8-1 2.8-2.5c0 1.5 1.2 2.5 2.6 2.5S20 11.5 20 10"/><path d="M9.5 19v-5h5v5"/></svg>
+        </span>
+        <div><b>小卖部</b><small>班级货架 · 用徽章兑换奖励</small></div>
+      </div>
+      <nav class="mall-tabs">
+        <button type="button" class="mall-tab on" data-mall-tab="shelf">班级货架</button>
+        <button type="button" class="mall-tab" data-mall-tab="logs">兑换记录</button>
+      </nav>
+      <button type="button" class="mall-close" id="mallClose" aria-label="关闭">✕</button>
+    </header>
+
+    <main class="mall-body">
+      <section class="mall-view" id="mallShelfView">
+        <div class="mall-grid" id="mallGrid"></div>
+      </section>
+      <section class="mall-view" id="mallLogView" hidden>
+        <div class="mall-log-head">
+          <span id="mallLogCount">共 0 条兑换记录</span>
+          <button type="button" class="mall-log-clear" id="mallLogClear">清空记录</button>
+        </div>
+        <div class="mall-log-list" id="mallLogList"></div>
+      </section>
+    </main>
+
+    <!-- 自定义所需徽章 -->
+    <div class="mall-sub" id="mallCostMask">
+      <div class="mall-mini-card" role="dialog" aria-modal="true" aria-labelledby="mallCostTitle">
+        <h3 id="mallCostTitle">设置所需徽章</h3>
+        <p id="mallCostItem">—</p>
+        <div class="mall-cost-edit">
+          <button type="button" id="mallCostDec">−</button>
+          <input id="mallCostInput" type="number" min="1" max="999" inputmode="numeric" value="1">
+          <button type="button" id="mallCostInc">＋</button>
+        </div>
+        <div class="mall-mini-actions">
+          <button type="button" class="mall-btn ghost" id="mallCostCancel">取消</button>
+          <button type="button" class="mall-btn primary" id="mallCostSave">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 选择兑换学生 -->
+    <div class="mall-sub" id="mallStuMask">
+      <div class="mall-mini-card mall-stu-card" role="dialog" aria-modal="true" aria-labelledby="mallStuTitle">
+        <div class="mall-mini-head">
+          <div><h3 id="mallStuTitle">选择兑换学生</h3><p id="mallStuSub">—</p></div>
+          <button type="button" class="mall-x" id="mallStuClose" aria-label="关闭">✕</button>
+        </div>
+        <div class="mall-stu-grid" id="mallStuGrid"></div>
       </div>
     </div>
   </div>
@@ -5436,6 +5751,7 @@ function applyLockUI(){
     if(sm) sm.classList.remove('show');
     if(rm) rm.classList.remove('show');
     if(qm) qm.classList.remove('show');
+    ['#mallMask', '#mallCostMask', '#mallStuMask'].forEach(sel => { const el = $(sel); if(el) el.classList.remove('show'); });
   }
   render();
 }
@@ -6755,7 +7071,7 @@ $('#commPage').addEventListener('click', e => {
 /* =========================================================
    数据同步（无需注册）：生成同步码 → 另一台设备粘贴导入
    ========================================================= */
-const SYNC_KEYS = { sheet: 'yourteacher_sheet_v1', groups: 'yourteacher_groups_v1', seats: 'yourteacher_seats_v1', community: 'yourteacher_community_v1', commShops: 'yourteacher_comm_shops_v1', checkin: 'yourteacher_checkin_v1', lottery: 'yourteacher_lottery_v1', lotteryLog: 'yourteacher_lottery_log_v1' };
+const SYNC_KEYS = { sheet: 'yourteacher_sheet_v1', groups: 'yourteacher_groups_v1', seats: 'yourteacher_seats_v1', community: 'yourteacher_community_v1', commShops: 'yourteacher_comm_shops_v1', checkin: 'yourteacher_checkin_v1', lottery: 'yourteacher_lottery_v1', lotteryLog: 'yourteacher_lottery_log_v1', mall: 'yourteacher_shop_v1' };
 
 function b64FromBytes(u8){
   let s = ''; const CH = 0x8000;
@@ -6786,7 +7102,8 @@ function collectSnapshot(){
     commShops: readLS(SYNC_KEYS.commShops),
     checkin: readLS(SYNC_KEYS.checkin),
     lottery: readLS(SYNC_KEYS.lottery),
-    lotteryLog: readLS(SYNC_KEYS.lotteryLog)
+    lotteryLog: readLS(SYNC_KEYS.lotteryLog),
+    mall: readLS(SYNC_KEYS.mall)
   };
 }
 function encodeSnapshot(snap){
@@ -6820,6 +7137,7 @@ function syncMetaText(k){
   if(k.checkin && k.checkin.records && Object.keys(k.checkin.records).length) parts.push(`签到记录 ${Object.keys(k.checkin.records).length} 人`);
   if(k.lottery) parts.push('抽奖机设置');
   if(Array.isArray(k.lotteryLog) && k.lotteryLog.length) parts.push(`抽奖记录 ${k.lotteryLog.length} 条`);
+  if(k.mall && Array.isArray(k.mall.items)) parts.push('小卖部');
   return parts.join(' · ');
 }
 
@@ -6862,6 +7180,7 @@ function applySnapshot(snap){
     put(SYNC_KEYS.checkin, snap.checkin);
     put(SYNC_KEYS.lottery, snap.lottery);
     put(SYNC_KEYS.lotteryLog, snap.lotteryLog);
+    put(SYNC_KEYS.mall, snap.mall);
   }catch(e){ toast('写入本机失败：浏览器存储空间不足'); return; }
   location.reload();
 }
@@ -6951,6 +7270,9 @@ document.addEventListener('keydown', e => {
     if($('#sheetIOMask').classList.contains('show')){ closeSheetIO(); return; }
     if($('#sheetConfirmMask').classList.contains('show')){ $('#sheetConfirmMask').classList.remove('show'); return; }
     if(sheetOpen){ $('#sheetClose').click(); return; }
+    if($('#mallCostMask').classList.contains('show')){ mallCloseCost(); return; }
+    if($('#mallStuMask').classList.contains('show')){ mallCloseStu(); return; }
+    if($('#mallMask').classList.contains('show')){ closeMall(); return; }
     if($('#lotteryMask').classList.contains('show')){
       if(lotAnySheetOpen()) lotCloseSheets(); else closeLottery();
       return;
@@ -7304,6 +7626,279 @@ $('#lotHistClear').addEventListener('click', () => {
 });
 
 /* =========================================================
+   小卖部（紫粉液态玻璃）
+   - 班级货架：用徽章兑换奖励，含库存与数量
+   - 点击「x 徽章」可自定义该奖励所需徽章
+   - 点击「兑换」选择学生并扣除徽章
+   - 页面锁定时隐藏，且不能打开 / 修改 / 兑换
+   ========================================================= */
+const MALL_KEY = 'yourteacher_shop_v1';
+const MALL_DEFAULT_NAMES = ['免作业一次', '免周末作业一次', '作业减半一次', '免值日一天', '免跑操一次', '出门条一张', '看电影一次', '优先选座权', '家长群表扬一次'];
+const MALL_REMOVED_NAMES = ['捅先祖屁屁'];
+const MALL_GIFT_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="25" width="44" height="29" rx="7"/><path d="M32 25v29M10 25h44"/><path d="M32 25c-6 0-12-4-12-9 0-4 5-5 7-2 2 2 5 7 5 11zM32 25c6 0 12-4 12-9 0-4-5-5-7-2-2 2-5 7-5 11z"/></svg>';
+
+function mallDefaultState(){
+  return { items: MALL_DEFAULT_NAMES.map((name, i) => ({ id: 'si_' + i, name, cost: 1, stock: 20 })), logs: [] };
+}
+function mallLoad(){
+  let o = null;
+  try{ o = JSON.parse(localStorage.getItem(MALL_KEY)); }catch(e){}
+  const def = mallDefaultState();
+  if(!o || typeof o !== 'object') return def;
+  const removed = new Set(MALL_REMOVED_NAMES);
+  const items = [];
+  const seen = new Set();
+  const usedIds = new Set();
+  (Array.isArray(o.items) ? o.items : []).forEach((x, i) => {
+    if(!x || typeof x !== 'object') return;
+    const name = String(x.name || '').trim();
+    if(!name || removed.has(name) || seen.has(name)) return;
+    seen.add(name);
+    let id = x.id ? String(x.id) : ('si_' + i + '_' + Date.now());
+    if(usedIds.has(id)) id += '_' + i;
+    usedIds.add(id);
+    const cost = parseInt(x.cost, 10);
+    const stock = parseInt(x.stock, 10);
+    items.push({
+      id, name,
+      cost: Number.isFinite(cost) ? nClamp(cost, 1, 999) : 1,
+      stock: Number.isFinite(stock) ? nClamp(stock, 0, 9999) : 20
+    });
+  });
+  def.items.forEach((d, i) => {
+    if(seen.has(d.name)) return;
+    seen.add(d.name);
+    let id = d.id;
+    if(usedIds.has(id)) id = d.id + '_d' + i;
+    usedIds.add(id);
+    items.push({ id, name: d.name, cost: d.cost, stock: d.stock });
+  });
+  const logs = (Array.isArray(o.logs) ? o.logs : []).filter(x => x && typeof x === 'object' && !removed.has(String(x.itemName || '').trim()));
+  return { items: items.length ? items : def.items, logs };
+}
+let mallState = mallLoad();
+let mallQty = {};
+let mallCostEditId = '';
+let mallCostDraft = 1;
+let mallRedeemId = '';
+let mallRedeemQty = 1;
+let mallTab = 'shelf';
+
+function mallSave(){ try{ localStorage.setItem(MALL_KEY, JSON.stringify(mallState)); }catch(e){} }
+function mallItemById(id){ return mallState.items.find(x => x.id === id); }
+function mallQtyOf(it){
+  const max = Math.max(1, it.stock | 0);
+  let q = parseInt(mallQty[it.id], 10);
+  if(!Number.isFinite(q)) q = 1;
+  return nClamp(q, 1, max);
+}
+function renderMallShelf(){
+  const grid = $('#mallGrid');
+  if(!grid) return;
+  grid.innerHTML = mallState.items.map(it => {
+    const qty = mallQtyOf(it);
+    const sellout = it.stock <= 0;
+    return `<div class="mall-card" data-mall-card="${esc(it.id)}">
+      <div class="mall-card-name">${esc(it.name)}</div>
+      <div class="mall-gift">${MALL_GIFT_SVG}</div>
+      <div class="mall-pills">
+        <button type="button" class="mall-pill cost" data-mall-cost="${esc(it.id)}" title="点击自定义所需徽章">🏅 ${it.cost} 徽章</button>
+        <span class="mall-pill stock">库存 ${it.stock}</span>
+      </div>
+      <div class="mall-qty">
+        <span>数量</span>
+        <button type="button" data-mall-dec="${esc(it.id)}" ${qty <= 1 || sellout ? 'disabled' : ''}>−</button>
+        <b>${qty}</b>
+        <button type="button" data-mall-inc="${esc(it.id)}" ${qty >= it.stock || sellout ? 'disabled' : ''}>＋</button>
+      </div>
+      <button type="button" class="mall-redeem" data-mall-redeem="${esc(it.id)}" ${sellout ? 'disabled' : ''}>${sellout ? '已售罄' : '兑换'}</button>
+    </div>`;
+  }).join('');
+  renderMallLogs();
+}
+function renderMallLogs(){
+  const count = $('#mallLogCount'), list = $('#mallLogList');
+  if(!count || !list) return;
+  count.textContent = `共 ${mallState.logs.length} 条兑换记录`;
+  if(!mallState.logs.length){
+    list.innerHTML = '<div class="mall-log-empty">还没有兑换记录<br>去班级货架兑换第一个奖励吧 ✨</div>';
+    return;
+  }
+  list.innerHTML = mallState.logs.map(r => {
+    const qty = Math.max(1, r.qty | 0);
+    const total = r.total | 0;
+    return `<div class="mall-log-item"><span class="mall-log-ic">🎁</span><div class="mall-log-main"><b>${esc(r.itemName || '奖励')} × ${qty}</b><small>${esc(r.stuName || '未知学生')} · 学号 ${esc(r.stuSid || '—')} · 消耗 ${total} 徽章</small></div><span class="mall-log-time">${lotTime(r.at)}</span></div>`;
+  }).join('');
+}
+function mallSwitchTab(tab){
+  mallTab = tab === 'logs' ? 'logs' : 'shelf';
+  document.querySelectorAll('.mall-tab').forEach(b => b.classList.toggle('on', b.dataset.mallTab === mallTab));
+  $('#mallShelfView').hidden = mallTab !== 'shelf';
+  $('#mallLogView').hidden = mallTab !== 'logs';
+  if(mallTab === 'logs') renderMallLogs(); else renderMallShelf();
+}
+function openMall(){
+  if(lock.on){ toast('页面已锁定，暂不能打开小卖部'); return; }
+  mallState = mallLoad();
+  mallQty = {};
+  mallCloseCost();
+  mallCloseStu();
+  renderMallShelf();
+  mallSwitchTab('shelf');
+  $('#mallMask').classList.add('show');
+}
+function closeMall(){
+  mallCloseCost();
+  mallCloseStu();
+  $('#mallMask').classList.remove('show');
+}
+function mallChangeQty(id, delta){
+  if(lock.on){ toast('页面已锁定，暂不能修改数量'); return; }
+  const it = mallItemById(id); if(!it) return;
+  const q = nClamp(mallQtyOf(it) + delta, 1, Math.max(1, it.stock));
+  mallQty[id] = q;
+  renderMallShelf();
+}
+function mallOpenCost(id){
+  if(lock.on){ toast('页面已锁定，暂不能修改徽章'); return; }
+  const it = mallItemById(id); if(!it) return;
+  mallCostEditId = id;
+  mallCostDraft = it.cost;
+  $('#mallCostItem').textContent = `「${it.name}」每次兑换需要多少徽章？`;
+  $('#mallCostInput').value = mallCostDraft;
+  $('#mallCostMask').classList.add('show');
+  setTimeout(() => { const inp = $('#mallCostInput'); try{ inp.focus(); inp.select(); }catch(e){} }, 50);
+}
+function mallCloseCost(){
+  const m = $('#mallCostMask');
+  if(m) m.classList.remove('show');
+  mallCostEditId = '';
+}
+function mallSaveCost(){
+  if(lock.on){ toast('页面已锁定，暂不能修改徽章'); return; }
+  const it = mallItemById(mallCostEditId);
+  if(!it){ mallCloseCost(); return; }
+  const raw = parseInt($('#mallCostInput').value, 10);
+  const cost = nClamp(Number.isFinite(raw) ? raw : mallCostDraft, 1, 999);
+  it.cost = cost;
+  mallSave();
+  mallCloseCost();
+  renderMallShelf();
+  toast(`已将「${it.name}」所需徽章设为 ${cost} 枚`);
+}
+function mallOpenRedeem(id){
+  if(lock.on){ toast('页面已锁定，暂不能兑换'); return; }
+  const it = mallItemById(id); if(!it) return;
+  if(it.stock <= 0){ toast('这个奖励已经售罄啦'); return; }
+  mallRedeemId = id;
+  mallRedeemQty = mallQtyOf(it);
+  const total = it.cost * mallRedeemQty;
+  $('#mallStuSub').textContent = `兑换「${it.name}」× ${mallRedeemQty}，需要 ${total} 枚徽章`;
+  renderMallStuGrid();
+  $('#mallStuMask').classList.add('show');
+}
+function mallCloseStu(){
+  const m = $('#mallStuMask');
+  if(m) m.classList.remove('show');
+  mallRedeemId = '';
+}
+function renderMallStuGrid(){
+  const grid = $('#mallStuGrid');
+  if(!grid) return;
+  const it = mallItemById(mallRedeemId);
+  const total = it ? it.cost * mallRedeemQty : 0;
+  if(!students.length){
+    grid.innerHTML = '<div class="mall-stu-empty">还没有学生，请先去「添加同学」添加吧～</div>';
+    return;
+  }
+  grid.innerHTML = students.map(s => {
+    const pet = petById(s.petId);
+    const m = s.medal | 0;
+    const poor = m < total;
+    return `<button type="button" class="mall-stu${poor ? ' poor' : ''}" data-mall-stu="${esc(s.id)}"><span class="av">${pet ? `<img src="${esc(pet.img)}" alt="">` : ICON.paw}</span><b>${esc(s.name)}</b><small>学号 ${esc(s.sid)}</small><span class="medal">🏅 ${m} 徽章</span>${poor ? `<span class="lack">还差 ${total - m} 枚</span>` : ''}</button>`;
+  }).join('');
+}
+function mallRedeemFor(stuId){
+  if(lock.on){ toast('页面已锁定，暂不能兑换'); return; }
+  const it = mallItemById(mallRedeemId);
+  if(!it) return;
+  const stu = findStudent(stuId);
+  if(!stu) return;
+  const qty = Math.max(1, mallRedeemQty | 0);
+  if(it.stock < qty){ toast('库存不足，请重新选择数量'); mallCloseStu(); renderMallShelf(); return; }
+  const total = it.cost * qty;
+  if((stu.medal | 0) < total){
+    toast(`${stu.name} 的徽章不足：需要 ${total} 枚，现有 ${stu.medal | 0} 枚`);
+    return;
+  }
+  stu.medal = Math.max(0, (stu.medal | 0) - total);
+  it.stock -= qty;
+  mallState.logs.unshift({
+    id: 'sh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    at: Date.now(), itemId: it.id, itemName: it.name, qty,
+    unitCost: it.cost, total, stuId: stu.id, stuName: stu.name, stuSid: stu.sid || ''
+  });
+  mallSave();
+  save();
+  render();
+  mallQty[it.id] = 1;
+  mallCloseStu();
+  renderMallShelf();
+  toast(`兑换成功：${stu.name} 用 ${total} 枚徽章兑换了「${it.name}」× ${qty}`);
+}
+
+$('#btnMall').addEventListener('click', openMall);
+$('#mallClose').addEventListener('click', closeMall);
+document.querySelectorAll('.mall-tab').forEach(b => b.addEventListener('click', () => {
+  if(lock.on) return;
+  mallSwitchTab(b.dataset.mallTab);
+}));
+$('#mallGrid').addEventListener('click', e => {
+  const cost = e.target.closest('[data-mall-cost]');
+  if(cost){ mallOpenCost(cost.dataset.mallCost); return; }
+  const dec = e.target.closest('[data-mall-dec]');
+  if(dec){ mallChangeQty(dec.dataset.mallDec, -1); return; }
+  const inc = e.target.closest('[data-mall-inc]');
+  if(inc){ mallChangeQty(inc.dataset.mallInc, 1); return; }
+  const red = e.target.closest('[data-mall-redeem]');
+  if(red){ mallOpenRedeem(red.dataset.mallRedeem); return; }
+});
+$('#mallCostDec').addEventListener('click', () => {
+  mallCostDraft = nClamp((parseInt(mallCostDraft, 10) || 1) - 1, 1, 999);
+  $('#mallCostInput').value = mallCostDraft;
+});
+$('#mallCostInc').addEventListener('click', () => {
+  mallCostDraft = nClamp((parseInt(mallCostDraft, 10) || 1) + 1, 1, 999);
+  $('#mallCostInput').value = mallCostDraft;
+});
+$('#mallCostInput').addEventListener('input', e => {
+  const v = parseInt(e.target.value, 10);
+  if(Number.isFinite(v)) mallCostDraft = nClamp(v, 1, 999);
+});
+$('#mallCostInput').addEventListener('blur', e => { e.target.value = mallCostDraft; });
+$('#mallCostInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter'){ e.preventDefault(); mallSaveCost(); }
+});
+$('#mallCostSave').addEventListener('click', mallSaveCost);
+$('#mallCostCancel').addEventListener('click', mallCloseCost);
+$('#mallCostMask').addEventListener('click', e => { if(e.target.id === 'mallCostMask') mallCloseCost(); });
+$('#mallStuGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-mall-stu]');
+  if(b) mallRedeemFor(b.dataset.mallStu);
+});
+$('#mallStuClose').addEventListener('click', mallCloseStu);
+$('#mallStuMask').addEventListener('click', e => { if(e.target.id === 'mallStuMask') mallCloseStu(); });
+$('#mallLogClear').addEventListener('click', () => {
+  if(lock.on){ toast('页面已锁定，暂不能清空记录'); return; }
+  if(!mallState.logs.length){ toast('还没有兑换记录'); return; }
+  if(!confirm('确定清空全部兑换记录吗？清空后无法恢复。')) return;
+  mallState.logs = [];
+  mallSave();
+  renderMallLogs();
+  toast('兑换记录已清空');
+});
+
+/* =========================================================
    毕业：宠物达到 LV 8 可安排毕业
    - 点击「安排毕业」→ 液态玻璃毕业典礼弹窗，展示该学生所有加分记录
    - 点击「继续」→ 卡片进入「第三步 · 选择社区」（社区选择稍后制作）
@@ -7390,7 +7985,7 @@ $('#gradNext').addEventListener('click', () => {
 const ACCT_KEY = 'yourteacher_accounts_v1';
 const SESS_KEY = 'yourteacher_session_v1';
 const GUEST_ID = '__guest__';
-const ACCT_DATA_KEYS = [STORE_KEY, HISTORY_KEY, 'yourteacher_sheet_v1', 'yourteacher_groups_v1', 'yourteacher_seats_v1', 'yourteacher_community_v1', 'yourteacher_comm_shops_v1', 'yourteacher_checkin_v1', 'yourteacher_lottery_v1', 'yourteacher_lottery_log_v1'];
+const ACCT_DATA_KEYS = [STORE_KEY, HISTORY_KEY, 'yourteacher_sheet_v1', 'yourteacher_groups_v1', 'yourteacher_seats_v1', 'yourteacher_community_v1', 'yourteacher_comm_shops_v1', 'yourteacher_checkin_v1', 'yourteacher_lottery_v1', 'yourteacher_lottery_log_v1', 'yourteacher_shop_v1'];
 
 function acctLoad(){
   try{ const o = JSON.parse(localStorage.getItem(ACCT_KEY)); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }catch(e){ return {}; }
@@ -7436,7 +8031,7 @@ function collectCurrentData(){
     students: get(STORE_KEY), history: get(HISTORY_KEY),
     sheet: get('yourteacher_sheet_v1'), groups: get('yourteacher_groups_v1'),
     seats: get('yourteacher_seats_v1'), community: get('yourteacher_community_v1'), commShops: get('yourteacher_comm_shops_v1'), checkin: get('yourteacher_checkin_v1'),
-    lottery: get('yourteacher_lottery_v1'), lotteryLog: get('yourteacher_lottery_log_v1')
+    lottery: get('yourteacher_lottery_v1'), lotteryLog: get('yourteacher_lottery_log_v1'), mall: get('yourteacher_shop_v1')
   };
 }
 function clearWorkingData(){ ACCT_DATA_KEYS.forEach(k => { try{ localStorage.removeItem(k); }catch(e){} }); }
@@ -7450,6 +8045,7 @@ function restoreWorkingData(data){
   put('yourteacher_comm_shops_v1', data.commShops);
   put('yourteacher_checkin_v1', data.checkin);
   put('yourteacher_lottery_v1', data.lottery); put('yourteacher_lottery_log_v1', data.lotteryLog);
+  put('yourteacher_shop_v1', data.mall);
 }
 
 function registerAccount(name, pwd){
