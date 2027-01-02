@@ -1475,7 +1475,6 @@
   .acct-bar{display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:18px; background:rgba(140,160,210,.12); border:1px solid rgba(255,255,255,.8); margin-bottom:14px}
   .acct-av{flex:none; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:17px; font-weight:900;
     background:linear-gradient(150deg,#8b6bff,#4f9bff 60%,#34c6ff); box-shadow:0 6px 14px rgba(80,110,255,.3), inset 0 1px 0 rgba(255,255,255,.5)}
-  .acct-av.guest{background:linear-gradient(150deg,#9aa8c2,#6f7f9c)}
   .acct-info{flex:1; min-width:0}
   .acct-info b{display:block; font-size:15.500px; font-weight:900; color:#1b2330; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .acct-info small{display:block; margin-top:2px; font-size:12px; font-weight:600; color:#7a879b}
@@ -1540,10 +1539,6 @@
   }
   .login-btn:hover{transform:translateY(-1px); filter:brightness(1.06)}
   .login-btn:active{transform:translateY(0) scale(.985)}
-  .login-or{display:flex; align-items:center; gap:12px; margin:16px 0 12px; color:rgba(255,255,255,.5); font-size:12.500px; font-weight:700}
-  .login-or i{flex:1; height:1px; background:rgba(255,255,255,.2)}
-  .login-guest{width:100%; height:46px; border-radius:14px; border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.08); color:rgba(255,255,255,.92); cursor:pointer; font-family:inherit; font-size:14.500px; font-weight:800; transition:background .15s ease}
-  .login-guest:hover{background:rgba(255,255,255,.18)}
   .login-note{margin:16px 0 0; font-size:12px; line-height:1.7; color:rgba(255,255,255,.55); font-weight:600}
   .login-note b{color:rgba(255,255,255,.88)}
   @media (max-width:420px){
@@ -2916,8 +2911,6 @@
     </div>
     <div class="login-err" id="loginErr"></div>
     <button type="button" class="login-btn" id="loginSubmit"><span id="loginSubmitTxt">登 录</span></button>
-    <div class="login-or"><i></i><span>或</span><i></i></div>
-    <button type="button" class="login-guest" id="loginGuest">游客模式直接进入</button>
     <p class="login-note">注册后账号会加密保存到云端，手机、电脑登录同一账号即可同步数据（需联网）。<br>注册时会自动带上本机现有的 <b id="loginCarry">0</b> 名同学。</p>
   </div>
 </div>
@@ -3777,16 +3770,16 @@
     </h2>
     <p class="sub">登录账号后，数据会加密自动同步到云端；同一账号在手机、电脑上登录即可互通，也仍然可以用同步码手动迁移。</p>
     <div class="acct-bar" id="acctBar">
-      <div class="acct-av" id="acctAv">游</div>
+      <div class="acct-av" id="acctAv">Y</div>
       <div class="acct-info">
-        <b id="acctName">游客模式</b>
-        <small id="acctDesc">数据只保存在本机</small>
+        <b id="acctName">未登录</b>
+        <small id="acctDesc">登录后开始同步</small>
       </div>
       <button type="button" class="btn sm ghost" id="acctLogout">退出登录</button>
     </div>
     <div class="cloud-row" id="cloudRow">
       <i class="cloud-dot" id="cloudDot"></i>
-      <span class="cloud-text" id="cloudText">游客模式不参与云端同步，注册账号后即可跨设备同步数据。</span>
+      <span class="cloud-text" id="cloudText">登录账号后即可跨设备同步数据。</span>
       <button type="button" class="btn sm ghost" id="cloudNow" hidden>立即同步</button>
       <button type="button" class="btn sm ghost" id="cloudPull" hidden>从云端刷新</button>
     </div>
@@ -9748,7 +9741,6 @@ $('#gradNext').addEventListener('click', () => {
    ========================================================= */
 const ACCT_KEY = 'yourteacher_accounts_v1';
 const SESS_KEY = 'yourteacher_session_v1';
-const GUEST_ID = '__guest__';
 const ACCT_DATA_KEYS = [STORE_KEY, HISTORY_KEY, 'yourteacher_sheet_v1', 'yourteacher_groups_v1', 'yourteacher_seats_v1', 'yourteacher_community_v1', 'yourteacher_comm_shops_v1', 'yourteacher_checkin_v1', 'yourteacher_lottery_v1', 'yourteacher_lottery_log_v1', 'yourteacher_shop_v1'];
 
 function acctLoad(){
@@ -9759,7 +9751,6 @@ function curSession(){ try{ return localStorage.getItem(SESS_KEY) || ''; }catch(
 function curAccount(){
   const s = curSession();
   if(!s) return null;
-  if(s === GUEST_ID) return { name: '游客模式', guest: true };
   return acctLoad()[s] || null;
 }
 function stashKeyOf(name){ return 'yourteacher_data_' + encodeURIComponent(name); }
@@ -9858,7 +9849,7 @@ async function cloudSetDK(name, bytes){
 function cloudFingerprint(){ try{ return JSON.stringify(collectCurrentData()); }catch(e){ return ''; } }
 function cloudIsCloudUser(){
   const s = curSession(); const acc = curAccount();
-  return !!(s && s !== GUEST_ID && acc && !acc.guest && acc.cloud);
+  return !!(s && acc && acc.cloud);
 }
 function cloudBufToB64(u8){
   let s = ''; const CH = 0x8000;
@@ -10216,7 +10207,7 @@ async function doLogin(name, pwd){
 
 function leaveAccount(){
   const s = curSession();
-  if(s && s !== GUEST_ID){
+  if(s){
     try{ localStorage.setItem(stashKeyOf(s), JSON.stringify(collectCurrentData())); }catch(e){}
     clearWorkingData();
     // 本机仍保留同步密钥，方便同一设备离线登录后联网自动补传；换设备登录会用密码从云端重新解封
@@ -10239,15 +10230,7 @@ function renderAcctBar(){
     if(btnNow) btnNow.hidden = !showBtns;
     if(btnPull) btnPull.hidden = !showBtns;
   };
-  if(acc.guest){
-    av.textContent = '游'; av.classList.add('guest');
-    nm.textContent = '游客模式';
-    ds.textContent = '数据只保存在本机 · 注册账号后可跨设备同步';
-    lo.textContent = '去登录';
-    setRow('', '游客模式不参与云端同步，注册账号后即可在手机、电脑登录同一账号同步数据。', false);
-    return;
-  }
-  av.textContent = acc.name.slice(0, 1).toUpperCase(); av.classList.remove('guest');
+  av.textContent = acc.name.slice(0, 1).toUpperCase();
   nm.textContent = acc.name;
   lo.textContent = '退出登录';
   if(acc.cloud){
@@ -10262,7 +10245,7 @@ function renderAcctBar(){
 }
 $('#acctLogout').addEventListener('click', () => {
   const acc = curAccount();
-  const msg = (acc && acc.guest) ? '返回登录页？游客数据会保留在本机。' : '退出当前账号？云端数据会保留，下次登录可恢复。';
+  const msg = '退出当前账号？云端数据会保留，下次登录可恢复。';
   if(confirm(msg)) leaveAccount();
 });
 $('#cloudNow').addEventListener('click', async () => {
@@ -10344,10 +10327,6 @@ $('#loginEye').addEventListener('click', () => {
 $('#loginSubmit').addEventListener('click', submitLogin);
 ['#loginName', '#loginPwd', '#loginPwd2'].forEach(sel => {
   $(sel).addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); submitLogin(); } });
-});
-$('#loginGuest').addEventListener('click', () => {
-  try{ localStorage.setItem(SESS_KEY, GUEST_ID); }catch(e){}
-  location.reload();
 });
 
 /* =========================================================
@@ -11556,7 +11535,7 @@ function initLoginScreen(){
   if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode || invitePhoneMode || parPhoneMode || lockHashPage) return;
   const s = curSession();
   const accts = acctLoad();
-  const valid = s && (s === GUEST_ID || accts[s]);
+  const valid = s && accts[s];
   if(s && !valid){ try{ localStorage.removeItem(SESS_KEY); }catch(e){} }
   if(valid){ $('#loginMask').classList.remove('show'); return; }
   setLoginMode('login');
