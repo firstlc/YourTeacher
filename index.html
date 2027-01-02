@@ -388,22 +388,57 @@
   .shout-icon svg{width:30px; height:30px}
   .shout-text{margin:0; font-size:20px; font-weight:800; color:#1b2330; letter-spacing:.5px}
 
-  /* ===== 邀请教师 / 邀请家长 ===== */
-  .inv-code{
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-    padding:15px 18px; border-radius:18px; margin-bottom:14px;
-    background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.88);
-  }
-  .inv-code .lb{font-size:15.5px; font-weight:700; color:#3d4757}
-  .inv-code .code{font-size:26px; font-weight:900; letter-spacing:3px; color:var(--blue)}
-  .inv-tip{margin:0 0 14px; font-size:14.5px; font-weight:600; color:var(--ink-2); line-height:1.6}
-  .inv-list{
-    min-height:128px; border-radius:18px; border:1px dashed rgba(47,111,237,.35);
-    background:rgba(47,111,237,.06);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
-    color:#6b7a92; font-size:14.5px; font-weight:600;
-  }
-  .inv-list svg{width:32px; height:32px; color:#8fa3c8}
+  /* ===== 邀请教师 / 家长：二维码 + 手机申请 + 电脑同意 ===== */
+  .modal.invite-modal{width:min(720px,100%); max-height:92vh; overflow:auto}
+  .invite-body{align-items:flex-start}
+  .invite-left{width:206px}
+  .invite-right{flex:1; min-width:0; display:flex; flex-direction:column; gap:8px}
+  .inv-sec-title{display:flex; align-items:center; justify-content:space-between; margin:2px 2px -2px; font-size:13px; font-weight:900; color:#3d4757; letter-spacing:.3px}
+  .inv-sec-title span{font-size:11.5px; font-weight:800; color:#8794ab}
+  .inv-apps,.inv-members{display:flex; flex-direction:column; gap:8px}
+  .inv-apps{max-height:220px; overflow:auto; padding-right:2px}
+  .inv-members{max-height:144px; overflow:auto; padding-right:2px}
+  .inv-empty{margin:0; padding:16px 8px; text-align:center; font-size:12.5px; font-weight:700; color:#93a0b8; line-height:1.6; border-radius:14px; background:rgba(140,160,210,.09); border:1px dashed rgba(120,140,180,.25)}
+  .inv-app{padding:11px 12px; border-radius:16px; background:linear-gradient(160deg, rgba(255,255,255,.9), rgba(244,248,255,.85)); border:1px solid rgba(200,215,240,.7); box-shadow:0 6px 14px rgba(80,105,155,.1)}
+  .inv-app-top{display:flex; align-items:center; gap:7px; min-width:0}
+  .inv-role{flex:none; padding:3px 8px; border-radius:999px; font-size:10.5px; font-weight:900; letter-spacing:.3px}
+  .inv-role.teacher{background:#e5efff; color:#2a63d8}
+  .inv-role.parent{background:#ffeeda; color:#c6630a}
+  .inv-app-name{font-size:15px; font-weight:900; color:#1f2b44; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .inv-app-time{margin-left:auto; flex:none; font-size:10.5px; font-weight:700; color:#9aa6bb}
+  .inv-app-note{margin:5px 0 0; font-size:11.5px; font-weight:600; color:#8390a6; line-height:1.45}
+  .inv-app-btns{display:flex; gap:6px; margin-top:9px}
+  .inv-btn{flex:1; height:33px; padding:0 8px; border:0; border-radius:11px; font-family:inherit; font-size:12px; font-weight:900; cursor:pointer; transition:transform .12s ease, filter .12s ease; white-space:nowrap}
+  .inv-btn:active{transform:scale(.97)}
+  .inv-btn.teacher{background:linear-gradient(135deg,#e7f0ff,#cfe2ff); color:#1f5bd0; box-shadow:inset 0 1px 0 #fff}
+  .inv-btn.parent{background:linear-gradient(135deg,#fff0dd,#ffe0bf); color:#b95d06; box-shadow:inset 0 1px 0 #fff}
+  .inv-btn.reject{flex:0 0 46px; background:rgba(140,160,210,.12); color:#7d8aa1}
+  .inv-member{display:flex; align-items:center; gap:7px; padding:9px 11px; border-radius:14px; background:rgba(140,160,210,.09); border:1px solid rgba(255,255,255,.8)}
+  .inv-member .inv-app-name{font-size:14px}
+  .inv-member .inv-del{margin-left:auto; flex:none; width:28px; height:28px; border:0; border-radius:9px; background:rgba(180,90,120,.09); color:#b0718d; font-family:inherit; font-size:14px; font-weight:900; cursor:pointer}
+  /* 手机端邀请申请页 */
+  .invite-phone{align-items:flex-start}
+  .iv-wrap{width:min(430px,100%); margin:0 auto; display:flex; flex-direction:column; gap:10px; padding-top:4px}
+  .iv-card{padding:18px 16px 14px}
+  .iv-label{margin:0 0 8px 2px; font-size:12.5px; font-weight:900; color:rgba(255,255,255,.76); letter-spacing:.8px}
+  .iv-roles{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px}
+  .iv-role-btn{display:flex; flex-direction:column; align-items:center; gap:3px; padding:13px 8px 11px; border-radius:18px; border:1.5px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font-family:inherit; cursor:pointer; transition:transform .13s ease, border-color .13s ease, box-shadow .13s ease; -webkit-tap-highlight-color:transparent}
+  .iv-role-btn:active{transform:scale(.97)}
+  .iv-role-btn .iv-role-ic{font-size:25px; line-height:1.2}
+  .iv-role-btn b{font-size:16px; font-weight:900}
+  .iv-role-btn small{font-size:10.5px; font-weight:600; color:rgba(255,255,255,.58)}
+  .iv-role-btn.on{border-color:rgba(255,255,255,.85); box-shadow:0 0 0 3px rgba(124,150,255,.25), 0 10px 20px rgba(0,0,0,.2); background:linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.13))}
+  .iv-role-btn.teacher.on{background:linear-gradient(160deg, rgba(75,140,255,.68), rgba(80,100,255,.36))}
+  .iv-role-btn.parent.on{background:linear-gradient(160deg, rgba(255,152,64,.72), rgba(240,110,80,.4))}
+  .iv-input{width:100%; height:48px; padding:0 14px; margin-bottom:4px; box-sizing:border-box; border-radius:15px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.1); color:#fff; font-family:inherit; font-size:16px; font-weight:800; outline:0; user-select:text; -webkit-user-select:text}
+  .iv-input::placeholder{color:rgba(255,255,255,.45); font-weight:500}
+  .iv-input:focus{background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.65); box-shadow:0 0 0 4px rgba(124,150,255,.25)}
+  .iv-done{margin-top:2px; padding:20px 16px 18px; border-radius:22px; text-align:center; color:#fff; background:linear-gradient(160deg, rgba(70,210,140,.28), rgba(60,150,240,.2)); border:1px solid rgba(255,255,255,.34); box-shadow:0 14px 30px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.45); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px)}
+  .iv-done[hidden]{display:none}
+  .iv-done-ic{font-size:32px; line-height:1.2}
+  .iv-done b{display:block; margin-top:4px; font-size:19px; font-weight:900}
+  .iv-done p{margin:6px 0 0; font-size:13px; font-weight:600; color:rgba(255,255,255,.72); line-height:1.6}
+  .rm-btn:disabled{opacity:.55; cursor:not-allowed; transform:none}
   /* ===== 规则设置：身份校验 ===== */
   .rule-body{display:flex; flex-direction:column; align-items:center; gap:16px; padding:6px 4px 2px; text-align:center}
   .rule-icon{
@@ -3077,19 +3112,26 @@
 </div>
 
 <div class="mask" id="inviteMask">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="invTitle">
+  <div class="modal fast-modal invite-modal" role="dialog" aria-modal="true" aria-labelledby="invTitle">
     <button class="modal-x" id="inviteClose" aria-label="关闭">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <h2 id="invTitle">邀请教师</h2>
-    <div class="inv-code">
-      <span class="lb">当前教师码：</span>
-      <span class="code" id="invCode">53LR2T</span>
-    </div>
-    <p class="inv-tip">在小程序输入此教师号申请，即可在下方列表同意</p>
-    <div class="inv-list" id="invList">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-      <span>暂无申请</span>
+    <h2 id="invTitle">邀请教师 / 家长</h2>
+    <p class="sub">手机扫描左侧二维码，选择「老师」或「家长」并填写名称发送申请；电脑端同意后即可添加到成员列表（需联网）。</p>
+    <div class="fast-body invite-body">
+      <div class="fast-left invite-left">
+        <div class="sl-qr"><canvas id="inviteQr" width="196" height="196"></canvas></div>
+        <div class="sl-room">房间号 <b id="inviteRoom">------</b></div>
+        <div class="sl-status" id="inviteStatus"><i></i><span>连接中…</span></div>
+        <button type="button" class="btn sm ghost" id="inviteCopyLink">复制邀请链接</button>
+        <div class="sl-url" id="inviteUrl"></div>
+      </div>
+      <div class="fast-right invite-right">
+        <div class="inv-sec-title"><b>待处理申请</b><span id="invAppCount">0 条</span></div>
+        <div class="inv-apps" id="invApps"></div>
+        <div class="inv-sec-title"><b>已添加成员</b><span id="invMemberCount">0 人</span></div>
+        <div class="inv-members" id="invMembers"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -4131,6 +4173,34 @@
   </div>
 </div>
 
+<!-- ===== 手机端邀请申请页（扫码打开 #invite=房间号 进入） ===== -->
+<div class="shout-phone fast-phone invite-phone" id="invitePhone">
+  <div class="fp-wrap iv-wrap">
+    <div class="fp-top">
+      <span class="sp-badge"><i class="sp-dot" id="ivDot"></i><span id="ivStatus">连接中…</span></span>
+      <span class="sp-room">房间号 <b id="ivRoom">------</b></span>
+    </div>
+    <h2 class="fp-title">申请加入班级</h2>
+    <p class="fp-sub">选择身份并填写名称，发送给电脑端老师同意</p>
+    <div class="rm-card iv-card">
+      <div class="iv-label">选择你的身份</div>
+      <div class="iv-roles" id="ivRoles">
+        <button type="button" class="iv-role-btn teacher on" data-ivrole="teacher"><span class="iv-role-ic">👩‍🏫</span><b>老师</b><small>任课 / 班主任</small></button>
+        <button type="button" class="iv-role-btn parent" data-ivrole="parent"><span class="iv-role-ic">👨‍👩‍👧</span><b>家长</b><small>学生家长</small></button>
+      </div>
+      <div class="iv-label">名称</div>
+      <input id="ivName" class="iv-input" maxlength="20" placeholder="请输入你的姓名或称呼" autocomplete="off">
+      <button type="button" class="rm-btn green" id="ivSend">发送申请</button>
+      <div class="rm-msg" id="ivMsg"></div>
+    </div>
+    <div class="iv-done" id="ivDone" hidden>
+      <div class="iv-done-ic" id="ivDoneIc">✅</div>
+      <b id="ivDoneTitle">申请已发送</b>
+      <p id="ivDoneText">请等待电脑端老师同意，同意后会显示在这里。</p>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 抽奖机：粉色液态玻璃（全屏） ===== -->
 <div class="mask lotMask" id="lotteryMask">
   <div class="lot-page" id="lotPage" data-style="bunny">
@@ -4667,13 +4737,396 @@ $('#petCancel').onclick = closePet;
 $('#petOk').onclick = confirmPet;
 $('#petMask').addEventListener('click', e => { if(e.target.id === 'petMask') closePet(); });
 
-/* ===== 邀请教师 / 邀请家长：教师码 + 空申请列表 ===== */
-const closeInvite = () => $('#inviteMask').classList.remove('show');
-function openInvite(kind){ $('#invTitle').textContent = kind; $('#inviteMask').classList.add('show'); }
-$('#btnInviteTeacher').addEventListener('click', () => openInvite('邀请教师'));
-$('#btnInviteParent').addEventListener('click', () => openInvite('邀请家长'));
+/* =========================================================
+   邀请教师 / 家长 · 二维码 + 手机申请 + 电脑同意
+   - 电脑端：两个邀请按钮共用一个二维码（房间号持久保存）
+   - 手机端：#invite=房间号 → 选择老师/家长、填写名称、发送申请
+   - 电脑端：列表同意并可选择添加为老师或家长，成员保存在本机
+   ========================================================= */
+const INVITE_ROOM_KEY = 'yourteacher_invite_room_v1';
+const INVITE_MEMBERS_KEY = 'yourteacher_invite_members_v1';
+let inviteRoom = '';
+let inviteClient = null;
+let invitePhoneMode = false;
+let invitePhoneJoinTimer = 0;
+let inviteApps = [];
+let inviteMembers = inviteLoadMembers();
+let inviteRole = 'teacher';
+let invitePid = '';
+let inviteWaiting = false;
+
+function inviteLoadMembers(){
+  try{
+    const arr = JSON.parse(localStorage.getItem(INVITE_MEMBERS_KEY) || '[]');
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(m => m && m.name).map(m => ({
+      id: String(m.id || ('mem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+      name: String(m.name).slice(0, 20),
+      role: m.role === 'parent' ? 'parent' : 'teacher',
+      at: Number(m.at) || Date.now()
+    })).slice(0, 200);
+  }catch(e){ return []; }
+}
+function inviteSaveMembers(){
+  try{ localStorage.setItem(INVITE_MEMBERS_KEY, JSON.stringify(inviteMembers)); }catch(e){}
+}
+function inviteRoleName(role){ return role === 'parent' ? '家长' : '老师'; }
+function inviteNewRoom(){
+  let s = '';
+  for(let i = 0; i < 6; i++) s += SHOUT_CHARS[Math.floor(Math.random() * SHOUT_CHARS.length)];
+  return s;
+}
+function inviteInitRoom(){
+  let r = '';
+  try{ r = localStorage.getItem(INVITE_ROOM_KEY) || ''; }catch(e){}
+  if(!/^[A-Z0-9]{6}$/.test(r)){
+    r = inviteNewRoom();
+    try{ localStorage.setItem(INVITE_ROOM_KEY, r); }catch(e){}
+  }
+  inviteRoom = r;
+  return r;
+}
+function inviteTopicOf(room){ return 'yourteacher/invite/' + room; }
+function inviteShareUrl(room){ return location.href.split('#')[0] + '#invite=' + room; }
+function inviteParseHash(){
+  const m = (location.hash || '').match(/^#invite=([A-Za-z0-9]{4,12})$/);
+  return m ? m[1].toUpperCase() : '';
+}
+function inviteSetStatus(kind, text){
+  const st = $('#inviteStatus');
+  if(st && !invitePhoneMode){ st.className = 'sl-status ' + kind; const sp = st.querySelector('span'); if(sp) sp.textContent = text; }
+  const dot = $('#ivDot'); if(dot) dot.className = 'sp-dot ' + kind;
+  const sp = $('#ivStatus'); if(sp && invitePhoneMode) sp.textContent = text;
+}
+function invitePublish(obj){
+  if(!inviteClient || !inviteClient.connected) return;
+  try{ inviteClient.publish(inviteTopicOf(inviteRoom), JSON.stringify(obj), { qos: 0 }); }catch(e){}
+}
+function inviteEnsureClient(){
+  if(inviteClient) return inviteClient;
+  if(!window.mqtt || !window.mqtt.connect){
+    inviteSetStatus('off', '网络组件未加载，请联网后刷新');
+    return null;
+  }
+  inviteSetStatus('wait', '连接中…');
+  try{
+    inviteClient = mqtt.connect(SHOUT_BROKER, {
+      clientId: 'yti_' + Math.random().toString(16).slice(2, 10) + Date.now().toString(36).slice(-4),
+      clean: true, connectTimeout: 8000, reconnectPeriod: 4000, keepalive: 30
+    });
+  }catch(e){
+    inviteSetStatus('off', '连接失败，请检查网络');
+    return null;
+  }
+  inviteClient.on('connect', () => {
+    try{ inviteClient.subscribe(inviteTopicOf(inviteRoom), { qos: 0 }); }catch(e){}
+    if(invitePhoneMode){
+      inviteSetStatus('wait', '已连接 · 等待电脑端…');
+      invitePhoneJoin();
+      clearInterval(invitePhoneJoinTimer);
+      invitePhoneJoinTimer = setInterval(invitePhoneJoin, 3500);
+    } else {
+      inviteSetStatus('on', '在线 · 等待手机扫码');
+      invitePublish({ from: 'host', type: 'state', members: inviteMembers.length, apps: inviteApps.length });
+    }
+  });
+  inviteClient.on('reconnect', () => inviteSetStatus('wait', '重新连接中…'));
+  inviteClient.on('close', () => { if(inviteClient) inviteSetStatus('off', '连接已断开'); });
+  inviteClient.on('error', () => inviteSetStatus('off', '连接异常，正在重试'));
+  inviteClient.on('message', (topic, payload) => {
+    if(topic !== inviteTopicOf(inviteRoom)) return;
+    let msg = null;
+    try{ msg = JSON.parse(new TextDecoder().decode(payload)); }catch(e){ return; }
+    if(invitePhoneMode) invitePhoneOnMsg(msg);
+    else inviteHostOnMsg(msg);
+  });
+  return inviteClient;
+}
+
+/* ---------- 电脑端 ---------- */
+function renderInviteApps(){
+  const box = $('#invApps');
+  if(!box) return;
+  const cnt = $('#invAppCount');
+  if(cnt) cnt.textContent = `${inviteApps.length} 条`;
+  if(!inviteApps.length){
+    box.innerHTML = '<p class="inv-empty">还没有收到申请，让老师或家长扫描左侧二维码填写吧</p>';
+    return;
+  }
+  box.innerHTML = inviteApps.map((a, i) => {
+    const note = a.role === 'teacher'
+      ? '对方选择了「老师」；如果实际是家长，可以在下方添加为家长'
+      : '对方选择了「家长」；如果是老师，可以在下方添加为老师';
+    return `<div class="inv-app">
+      <div class="inv-app-top">
+        <span class="inv-role ${a.role}">申请：${inviteRoleName(a.role)}</span>
+        <span class="inv-app-name">${shoutEsc(a.name)}</span>
+        <span class="inv-app-time">${shoutTime(a.at)}</span>
+      </div>
+      <p class="inv-app-note">${note}</p>
+      <div class="inv-app-btns">
+        <button type="button" class="inv-btn teacher" data-inv-act="teacher" data-inv-idx="${i}">同意 · 添加为老师</button>
+        <button type="button" class="inv-btn parent" data-inv-act="parent" data-inv-idx="${i}">同意 · 添加为家长</button>
+        <button type="button" class="inv-btn reject" data-inv-act="reject" data-inv-idx="${i}">忽略</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderInviteMembers(){
+  const box = $('#invMembers');
+  if(!box) return;
+  const cnt = $('#invMemberCount');
+  if(cnt) cnt.textContent = `${inviteMembers.length} 人`;
+  if(!inviteMembers.length){
+    box.innerHTML = '<p class="inv-empty">还没有添加成员，同意申请后会显示在这里</p>';
+    return;
+  }
+  box.innerHTML = inviteMembers.map((m, i) => `<div class="inv-member">
+    <span class="inv-role ${m.role}">${inviteRoleName(m.role)}</span>
+    <span class="inv-app-name">${shoutEsc(m.name)}</span>
+    <button type="button" class="inv-del" data-inv-del="${i}" title="移除成员" aria-label="移除成员">✕</button>
+  </div>`).join('');
+}
+function inviteApprove(idx, role){
+  if(lock.on){ toast('页面已锁定，暂不能处理申请'); return; }
+  const app = inviteApps[idx];
+  if(!app) return;
+  const chosen = role === 'parent' ? 'parent' : 'teacher';
+  const exists = inviteMembers.some(m => m.name === app.name && m.role === chosen);
+  if(!exists){
+    inviteMembers.push({
+      id: 'mem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      name: app.name, role: chosen, at: Date.now()
+    });
+    inviteSaveMembers();
+  }
+  inviteApps.splice(idx, 1);
+  renderInviteApps();
+  renderInviteMembers();
+  (app.pids || []).forEach(pid => invitePublish({ from: 'host', type: 'decision', pid, ok: true, role: chosen }));
+  toast(exists ? `「${app.name}」已经是${inviteRoleName(chosen)}了` : `已同意，「${app.name}」已添加为${inviteRoleName(chosen)}`);
+}
+function inviteReject(idx){
+  if(lock.on){ toast('页面已锁定，暂不能处理申请'); return; }
+  const app = inviteApps[idx];
+  if(!app) return;
+  inviteApps.splice(idx, 1);
+  renderInviteApps();
+  (app.pids || []).forEach(pid => invitePublish({ from: 'host', type: 'decision', pid, ok: false, msg: '申请已被忽略' }));
+  toast(`已忽略「${app.name}」的申请`);
+}
+function inviteHostOnMsg(msg){
+  if(!msg || msg.from !== 'phone') return;
+  if(msg.type === 'join'){
+    inviteSetStatus('on', '在线 · 手机已连接');
+    invitePublish({ from: 'host', type: 'state', members: inviteMembers.length, apps: inviteApps.length });
+    return;
+  }
+  if(msg.type !== 'apply') return;
+  const pid = String(msg.pid || '').slice(0, 60) || ('p_' + Date.now());
+  if(lock.on){
+    invitePublish({ from: 'host', type: 'ack', pid, ok: false, msg: '电脑端页面已锁定，请稍后再申请' });
+    return;
+  }
+  const name = String(msg.name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+  const role = msg.role === 'parent' ? 'parent' : 'teacher';
+  if(!name){
+    invitePublish({ from: 'host', type: 'ack', pid, ok: false, msg: '请先填写名称' });
+    return;
+  }
+  let app = inviteApps.find(a => a.name === name && a.role === role);
+  if(app){
+    if(!Array.isArray(app.pids)) app.pids = [];
+    if(!app.pids.includes(pid)) app.pids.push(pid);
+  } else {
+    app = { pids: [pid], name, role, at: Date.now() };
+    inviteApps.unshift(app);
+    if(inviteApps.length > 60) inviteApps.length = 60;
+    renderInviteApps();
+    toast(`收到「${name}」的${inviteRoleName(role)}申请`);
+  }
+  invitePublish({ from: 'host', type: 'ack', pid, ok: true });
+  inviteSetStatus('on', '在线 · 收到新申请');
+}
+function renderInviteQr(){
+  const room = inviteInitRoom();
+  $('#inviteRoom').textContent = room;
+  const url = inviteShareUrl(room);
+  $('#inviteUrl').textContent = url;
+  const canvas = $('#inviteQr');
+  if(window.QRCode && QRCode.toCanvas){
+    QRCode.toCanvas(canvas, url, { width: 196, margin: 1, color: { dark: '#16224a', light: '#ffffff' } }, err => {
+      if(err) toast('二维码生成失败，可复制链接到手机打开');
+    });
+  } else {
+    toast('二维码组件未加载，可点「复制邀请链接」到手机打开');
+  }
+}
+function openInvite(){
+  if(lock.on){ toast('页面已锁定，暂不能邀请教师或家长'); return; }
+  invitePhoneMode = false;
+  renderInviteQr();
+  renderInviteApps();
+  renderInviteMembers();
+  $('#inviteMask').classList.add('show');
+  inviteEnsureClient();
+}
+function closeInvite(){
+  const m = $('#inviteMask');
+  if(m) m.classList.remove('show');
+  if(inviteClient && !invitePhoneMode){
+    try{ inviteClient.end(true); }catch(e){}
+    inviteClient = null;
+  }
+}
+$('#btnInviteTeacher').addEventListener('click', openInvite);
+$('#btnInviteParent').addEventListener('click', openInvite);
 $('#inviteClose').addEventListener('click', closeInvite);
 $('#inviteMask').addEventListener('click', e => { if(e.target.id === 'inviteMask') closeInvite(); });
+$('#inviteCopyLink').addEventListener('click', async () => {
+  const url = inviteShareUrl(inviteRoom || inviteInitRoom());
+  let ok = false;
+  try{ await navigator.clipboard.writeText(url); ok = true; }catch(e){}
+  if(!ok){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    }catch(e){}
+  }
+  toast(ok ? '邀请链接已复制，发到手机打开即可' : '复制失败，请手动复制弹窗里的链接');
+});
+$('#invApps').addEventListener('click', e => {
+  const btn = e.target.closest('[data-inv-act]');
+  if(!btn) return;
+  const idx = parseInt(btn.dataset.invIdx, 10);
+  if(isNaN(idx)) return;
+  if(btn.dataset.invAct === 'reject') inviteReject(idx);
+  else inviteApprove(idx, btn.dataset.invAct);
+});
+$('#invMembers').addEventListener('click', e => {
+  const btn = e.target.closest('[data-inv-del]');
+  if(!btn) return;
+  if(lock.on){ toast('页面已锁定，暂不能移除成员'); return; }
+  const idx = parseInt(btn.dataset.invDel, 10);
+  if(isNaN(idx)) return;
+  const removed = inviteMembers.splice(idx, 1)[0];
+  if(removed){ inviteSaveMembers(); renderInviteMembers(); toast(`已移除「${removed.name}」`); }
+});
+
+/* ---------- 手机端申请页 ---------- */
+function invitePhoneJoin(){
+  if(invitePhoneMode) invitePublish({ from: 'phone', type: 'join' });
+}
+function inviteSyncRoles(){
+  document.querySelectorAll('#ivRoles .iv-role-btn').forEach(b => b.classList.toggle('on', b.dataset.ivrole === inviteRole));
+}
+function invitePhoneReset(){
+  inviteWaiting = false;
+  const btn = $('#ivSend');
+  if(btn){ btn.disabled = false; btn.textContent = '发送申请'; }
+}
+function invitePhoneShowDone(icon, title, text){
+  $('#ivDoneIc').textContent = icon;
+  $('#ivDoneTitle').textContent = title;
+  $('#ivDoneText').textContent = text;
+  $('#ivDone').hidden = false;
+}
+function invitePhoneSend(){
+  const msgEl = $('#ivMsg');
+  if(inviteWaiting) return;
+  const name = $('#ivName').value.trim().replace(/\s+/g, ' ').slice(0, 20);
+  if(!name){
+    msgEl.className = 'rm-msg';
+    msgEl.textContent = '请先填写名称';
+    try{ $('#ivName').focus(); }catch(e){}
+    return;
+  }
+  if(!inviteClient || !inviteClient.connected){
+    msgEl.className = 'rm-msg';
+    msgEl.textContent = '还没连上电脑，请稍候重试';
+    return;
+  }
+  msgEl.className = 'rm-msg';
+  msgEl.textContent = '';
+  inviteWaiting = true;
+  const btn = $('#ivSend');
+  btn.disabled = true;
+  btn.textContent = '发送中…';
+  invitePublish({ from: 'phone', type: 'apply', pid: invitePid, role: inviteRole, name });
+  setTimeout(() => { if(inviteWaiting && btn.disabled) btn.textContent = '等待电脑同意…'; }, 500);
+}
+function invitePhoneOnMsg(msg){
+  if(!msg || msg.from !== 'host') return;
+  const msgEl = $('#ivMsg');
+  if(msg.type === 'state'){
+    if(!inviteWaiting) inviteSetStatus('on', '已连接 · 可以发送申请');
+    return;
+  }
+  if(msg.type === 'ack' && msg.pid === invitePid){
+    if(msg.ok){
+      inviteSetStatus('on', '已连接 · 等待电脑同意…');
+      $('#ivSend').textContent = '等待电脑同意…';
+      msgEl.className = 'rm-msg ok';
+      msgEl.textContent = '申请已发送，等待电脑端同意…';
+      invitePhoneShowDone('📨', '申请已发送', `身份：${inviteRoleName(inviteRole)} · 名称：${$('#ivName').value.trim() || '未填写'}\n请等待电脑端老师同意。`);
+      $('#ivDoneText').style.whiteSpace = 'pre-line';
+    } else {
+      invitePhoneReset();
+      msgEl.className = 'rm-msg';
+      msgEl.textContent = msg.msg || '申请发送失败，请重试';
+    }
+    return;
+  }
+  if(msg.type === 'decision' && msg.pid === invitePid){
+    if(msg.ok){
+      inviteWaiting = false;
+      const role = msg.role === 'parent' ? 'parent' : 'teacher';
+      inviteSetStatus('on', `已加入 · 身份：${inviteRoleName(role)}`);
+      const btn = $('#ivSend');
+      btn.disabled = true;
+      btn.textContent = '已加入班级';
+      msgEl.className = 'rm-msg ok';
+      msgEl.textContent = '';
+      invitePhoneShowDone('🎉', '申请已通过', `电脑端已同意，你已被添加为「${inviteRoleName(role)}」。`);
+      toast(`申请已通过，已添加为${inviteRoleName(role)}`);
+    } else {
+      invitePhoneReset();
+      $('#ivDone').hidden = true;
+      msgEl.className = 'rm-msg';
+      msgEl.textContent = msg.msg || '申请未通过，可以修改后重新发送';
+    }
+  }
+}
+function initInvitePhone(room){
+  invitePhoneMode = true;
+  inviteRoom = room.toUpperCase();
+  invitePid = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  inviteRole = 'teacher';
+  inviteWaiting = false;
+  document.body.classList.add('shout-phone-mode');
+  $('#invitePhone').classList.add('show');
+  $('#ivRoom').textContent = inviteRoom;
+  $('#ivName').value = '';
+  $('#ivMsg').className = 'rm-msg';
+  $('#ivMsg').textContent = '';
+  $('#ivDone').hidden = true;
+  const btn = $('#ivSend');
+  btn.disabled = false;
+  btn.textContent = '发送申请';
+  inviteSyncRoles();
+  inviteEnsureClient();
+}
+$('#ivRoles').addEventListener('click', e => {
+  const b = e.target.closest('[data-ivrole]');
+  if(!b || inviteWaiting) return;
+  inviteRole = b.dataset.ivrole === 'parent' ? 'parent' : 'teacher';
+  inviteSyncRoles();
+});
+$('#ivSend').addEventListener('click', invitePhoneSend);
+$('#ivName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); invitePhoneSend(); } });
 
 /* ===== 规则设置：手机扫码管理学生（批量添加 / 删除） ===== */
 const closeRule = () => closeRuleLive();
@@ -6126,6 +6579,7 @@ function applyLockUI(){
     if(qm) qm.classList.remove('show');
     ['#mallMask', '#mallCostMask', '#mallStuMask', '#pdMask', '#pdShopMask', '#pdbMask'].forEach(sel => { const el = $(sel); if(el) el.classList.remove('show'); });
     const pdbRes = $('#pdbResult'); if(pdbRes) pdbRes.hidden = true;
+    if($('#inviteMask') && $('#inviteMask').classList.contains('show')) closeInvite();
   }
   render();
 }
@@ -10245,7 +10699,7 @@ function initRulePhone(room){
 
 
 function initLoginScreen(){
-  if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode || lockHashPage) return;
+  if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode || invitePhoneMode || lockHashPage) return;
   const s = curSession();
   const accts = acctLoad();
   const valid = s && (s === GUEST_ID || accts[s]);
@@ -10261,10 +10715,12 @@ shoutInitRoom();
 lookInitRoom();
 fastInitRoom();
 ruleInitRoom();
+inviteInitRoom();
 const shoutHashRoom = shoutParseHash();
 const lookHashRoom = lookParseHash();
 const fastHashRoom = fastParseHash();
 const ruleHashRoom = ruleParseHash();
+const inviteHashRoom = inviteParseHash();
 const lockHashRoom = lockParseHash();
 if(shoutHashRoom){
   initShoutPhone(shoutHashRoom);
@@ -10274,6 +10730,8 @@ if(shoutHashRoom){
   initFastPhone(fastHashRoom);
 } else if(ruleHashRoom){
   initRulePhone(ruleHashRoom);
+} else if(inviteHashRoom){
+  initInvitePhone(inviteHashRoom);
 } else if(lockHashRoom){
   initLockPhone(lockHashRoom);
 } else {
