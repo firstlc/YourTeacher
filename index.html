@@ -111,7 +111,11 @@
     font-size:27px; font-weight:800; letter-spacing:.5px; color:#1b2330;
     text-shadow:0 1px 0 rgba(255,255,255,.7);
     margin:0 8px 0 2px;
+    cursor:pointer; user-select:none; border-radius:12px;
+    transition:opacity .16s ease, transform .16s ease;
   }
+  .title:hover{opacity:.82; transform:translateY(-1px)}
+  .title:focus-visible{outline:2px solid var(--green); outline-offset:4px}
   .title .gem{width:16px; height:16px; opacity:.7}
   .mode-card{
     display:inline-flex; align-items:stretch; gap:4px;
@@ -991,6 +995,59 @@
   .seat-cell:hover{transform:translateY(-1.5px)}
   .seat-cell.sel{border-color:rgba(47,111,237,.6); background:linear-gradient(135deg,#63a4ff,#2f7bf0); color:#fff; box-shadow:0 8px 18px rgba(31,95,214,.3)}
   .seat-tip{margin:8px 0 0; text-align:center; font-size:12.5px; font-weight:600; color:#7b8aa3}
+
+  /* ===== 关于 YourTeacher 液态玻璃弹窗 ===== */
+  .mask.aboutMask{
+    z-index:1500;
+    background:radial-gradient(circle at 50% 34%, rgba(255,255,255,.18), transparent 48%), rgba(18,30,58,.48);
+    backdrop-filter:blur(8px) saturate(125%);
+    -webkit-backdrop-filter:blur(8px) saturate(125%);
+  }
+  .modal.about-modal{
+    width:min(462px, 100%);
+    padding:34px 28px 26px;
+    text-align:center;
+    border-radius:32px;
+    border:1px solid rgba(255,255,255,.74);
+    background:
+      radial-gradient(120% 82% at 16% 0%, rgba(255,255,255,.84), rgba(255,255,255,.22) 46%, transparent 72%),
+      linear-gradient(155deg, rgba(225,248,238,.76) 0%, rgba(205,238,255,.64) 48%, rgba(235,241,255,.80) 100%);
+    box-shadow:0 30px 80px rgba(17,36,78,.38), 0 10px 24px rgba(28,65,120,.18), inset 0 2px 2px rgba(255,255,255,.96), inset 0 -2px 6px rgba(255,255,255,.38);
+    backdrop-filter:blur(24px) saturate(160%);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);
+    overflow:hidden;
+  }
+  .modal.about-modal::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.52) 0%, transparent 27%, transparent 72%, rgba(255,255,255,.30) 100%);
+    opacity:.8;
+  }
+  .modal.about-modal .modal-x{top:18px; right:18px; background:rgba(255,255,255,.58); border-color:rgba(255,255,255,.84); color:#376056}
+  .about-top{position:relative; z-index:1}
+  .about-logo{width:78px; height:78px; padding:5px; margin:0 auto; border-radius:24px; overflow:hidden;
+    background:rgba(255,255,255,.92); border:1px solid rgba(255,255,255,.96);
+    box-shadow:0 12px 28px rgba(20,110,65,.18), inset 0 1px 0 #fff;
+  }
+  .about-logo img{width:100%; height:100%; display:block; object-fit:contain}
+  .modal.about-modal h2{display:block; margin:12px 0 0; font-size:24px; font-weight:900; letter-spacing:.5px; color:#16342c; text-shadow:0 1px 0 rgba(255,255,255,.8)}
+  .about-divider{height:1px; margin:20px auto; border:0; background:linear-gradient(90deg, transparent, rgba(24,90,66,.24) 18%, rgba(24,90,66,.24) 82%, transparent)}
+  .about-copy{margin:0; font-size:15.5px; line-height:1.95; font-weight:650; color:#2b423c}
+  .about-copy em{font-style:italic; font-weight:800; color:#0f8a5b}
+  .about-qq-label{margin:0 0 8px; text-align:center; font-size:15px; font-weight:800; color:#253c36}
+  .about-qq-code{display:block; width:100%; padding:11px 16px; border-radius:16px; border:1px solid rgba(255,255,255,.78);
+    background:rgba(255,255,255,.42); box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 6px 16px rgba(40,80,90,.08);
+    font:800 18px/1.25 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; letter-spacing:1.5px; color:#123d30; text-align:center; user-select:all;
+  }
+  .about-open{margin:18px 0 0; font-size:14px; font-weight:650; line-height:1.75; color:#4d625c}
+  .about-open a{font-weight:800; color:#0b7d52; text-decoration:none; word-break:break-all; border-bottom:1.5px solid rgba(11,125,82,.35); transition:color .15s ease, border-color .15s ease}
+  .about-open a:hover{color:#075f3f; border-bottom-color:currentColor}
+  @media (max-width:480px){
+    .modal.about-modal{padding:30px 16px 22px; border-radius:28px}
+    .about-logo{width:70px; height:70px; border-radius:21px}
+    .modal.about-modal h2{font-size:22px}
+    .about-copy{font-size:13.5px; line-height:1.9}
+    .about-qq-code{font-size:17px}
+  }
 
   /* ===== 页面锁定弹窗 ===== */
   .modal-x{
@@ -3165,7 +3222,7 @@
   <div class="row row-tools">
     <button class="btn plain lock-hide" id="btnAccount"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.500h10.500a3.800 3.800 0 00.700-7.530A5.800 5.800 0 007 9.300 4.100 4.100 0 007 18.500z"/><path d="M9.500 13.500h5M12 11v5"/></svg><span>账号与同步</span></button>
 
-    <h1 class="title">YourTeacher班级宠物积分
+    <h1 class="title" id="aboutTitleBtn" role="button" tabindex="0" title="关于 YourTeacher" aria-haspopup="dialog">YourTeacher班级宠物积分
       <svg class="gem" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4.5 10L12 22 7.5 12 12 2z" opacity=".55"/><path d="M12 2l4.5 10H7.5L12 2z"/></svg>
     </h1>
 
@@ -3262,6 +3319,25 @@
 
   <!-- ===== 同学目录卡片 ===== -->
   <section class="cards" id="cards"></section>
+</div>
+
+<!-- ===== 弹窗：关于 YourTeacher ===== -->
+<div class="mask aboutMask" id="aboutMask">
+  <div class="modal about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutHeading">
+    <button type="button" class="modal-x" id="aboutClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="about-top">
+      <div class="about-logo"><img src="assets/favicon.png" alt="YourTeacher 图标"></div>
+      <h2 id="aboutHeading">关于YourTeacher</h2>
+    </div>
+    <div class="about-divider"></div>
+    <p class="about-copy">YourTeacher是经过<em>ourteacher.cc</em>官方授权的模仿产品<br>包含ourteacher的大部分功能在内<br>已完善多个功能</p>
+    <div class="about-divider"></div>
+    <div class="about-qq-label">产品作者QQ:</div>
+    <div class="about-qq-code">3620404060</div>
+    <p class="about-open">具体开源请看 <a href="https://github.com/firstlc/YourTeacher" target="_blank" rel="noopener noreferrer">github.com/firstlc/YourTeacher</a></p>
+  </div>
 </div>
 
 <!-- ===== 弹窗：添加同学 ===== -->
@@ -9319,6 +9395,17 @@ $('#syncImport').addEventListener('click', () => {
   }
   applySnapshot(snap);
 });
+/* 点击标题打开「关于 YourTeacher」液态玻璃弹窗 */
+const aboutMask = $('#aboutMask');
+function openAbout(){ aboutMask.classList.add('show'); }
+function closeAbout(){ aboutMask.classList.remove('show'); }
+$('#aboutTitleBtn').addEventListener('click', openAbout);
+$('#aboutTitleBtn').addEventListener('keydown', e => {
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openAbout(); }
+});
+$('#aboutClose').addEventListener('click', closeAbout);
+aboutMask.addEventListener('click', e => { if(e.target === aboutMask) closeAbout(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && aboutMask.classList.contains('show')) closeAbout(); });
 /* 刷新页面：直接重新加载，同学目录数据保存在本机不会丢 */
 $('#btnRefresh').addEventListener('click', () => location.reload());
 
