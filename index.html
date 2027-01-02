@@ -2558,6 +2558,98 @@
     .ci-set-right{width:100%; justify-content:flex-end}
     .ci-ghost{align-self:flex-start; padding-left:0}
   }
+
+  /* =========================================================
+     宠物装扮页（宠物 + 背景 · 亲密度 · 喂食/摸一摸/洗澡）
+     ========================================================= */
+  .mask.pdMask{z-index:1200; padding:0; background:#0b1628; -webkit-backdrop-filter:none; backdrop-filter:none; overflow:hidden}
+  .pd-page{position:relative; width:100vw; height:100vh; overflow:hidden; color:#fff; user-select:none; -webkit-user-select:none; animation:fade .22s ease}
+  .pd-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; transform:scale(1.03); transition:opacity .25s ease}
+  .pd-shade{position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(7,14,32,.46) 0%, rgba(7,14,32,.07) 28%, rgba(7,14,32,0) 56%, rgba(7,14,32,.5) 100%)}
+  .pd-top{position:absolute; z-index:22; left:18px; right:18px; top:16px; display:flex; align-items:center; gap:10px}
+  .pd-back{flex:none; width:46px; height:46px; border-radius:50%; border:1px solid rgba(255,255,255,.92); background:rgba(255,255,255,.78); color:#5a3a72; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 12px 26px rgba(14,20,50,.22), inset 0 1px 0 #fff; -webkit-backdrop-filter:blur(18px) saturate(170%); backdrop-filter:blur(18px) saturate(170%); transition:transform .14s ease, background .14s ease}
+  .pd-back:hover{background:#fff; transform:translateX(-2px)}
+  .pd-back svg{width:22px; height:22px}
+  .pd-bond{flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:8px 16px 8px 9px; border-radius:24px; background:rgba(255,255,255,.88); border:1px solid #fff; box-shadow:0 14px 32px rgba(16,22,55,.24), inset 0 1px 0 #fff; -webkit-backdrop-filter:blur(20px) saturate(170%); backdrop-filter:blur(20px) saturate(170%)}
+  .pd-heart{flex:none; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; background:radial-gradient(circle at 35% 28%, #ffc2dc, #ff5d9e 72%); box-shadow:0 6px 14px rgba(255,93,158,.36), inset 0 1px 0 rgba(255,255,255,.7)}
+  .pd-bond-main{flex:1; min-width:0}
+  .pd-bond-line{display:flex; align-items:baseline; gap:8px; white-space:nowrap}
+  .pd-bond-line b{font-size:15.5px; font-weight:900; color:#e23d7a; letter-spacing:.2px}
+  .pd-bond-line small{font-size:11.5px; font-weight:800; color:#d07355; overflow:hidden; text-overflow:ellipsis}
+  .pd-bar{height:10px; margin-top:5px; border-radius:999px; background:#f2e7ef; overflow:hidden; box-shadow:inset 0 1px 2px rgba(130,60,100,.16)}
+  .pd-bar i{display:block; width:0; height:100%; border-radius:999px; background:linear-gradient(90deg,#ff96c7,#ff4d94); box-shadow:0 0 10px rgba(255,100,170,.6); transition:width .35s cubic-bezier(.2,.8,.3,1)}
+  .pd-top-actions{flex:none; display:flex; gap:8px}
+  .pd-glass-btn{height:44px; padding:0 16px; border-radius:16px; border:1px solid rgba(255,255,255,.92); background:rgba(255,255,255,.84); color:#6a4278; display:flex; align-items:center; gap:6px; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:900; white-space:nowrap; box-shadow:0 12px 26px rgba(16,22,55,.2), inset 0 1px 0 #fff; -webkit-backdrop-filter:blur(18px) saturate(170%); backdrop-filter:blur(18px) saturate(170%); transition:transform .14s ease, background .14s ease, box-shadow .14s ease}
+  .pd-glass-btn:hover{transform:translateY(-1px); background:#fff}
+  .pd-glass-btn svg{width:18px; height:18px; flex:none}
+  .pd-glass-btn.ready{color:#e0347c; background:linear-gradient(180deg,#fff,#ffe3f0); box-shadow:0 0 0 3px rgba(255,120,180,.25), 0 12px 26px rgba(255,80,150,.28), inset 0 1px 0 #fff; animation:pdReady 1.6s ease-in-out infinite}
+  .pd-glass-btn.dim{opacity:.72}
+  @keyframes pdReady{0%,100%{box-shadow:0 0 0 3px rgba(255,120,180,.2), 0 12px 26px rgba(255,80,150,.24), inset 0 1px 0 #fff}50%{box-shadow:0 0 0 7px rgba(255,120,180,.08), 0 12px 30px rgba(255,80,150,.38), inset 0 1px 0 #fff}}
+  .pd-info{position:absolute; z-index:20; left:50%; top:92px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.58); border:1px solid rgba(255,255,255,.86); color:#3b254c; font-size:13px; font-weight:900; white-space:nowrap; box-shadow:0 10px 24px rgba(10,18,45,.2), inset 0 1px 0 rgba(255,255,255,.8); -webkit-backdrop-filter:blur(18px) saturate(170%); backdrop-filter:blur(18px) saturate(170%)}
+  .pd-info b{font-weight:900; color:#7a3bd1}
+  .pd-info i{font-style:normal; color:#b8a7cb}
+  .pd-info .medal{padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.8); color:#8b5a00; font-size:12px; font-weight:900}
+  .pd-stage{position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:96px 18px 214px; pointer-events:none}
+  .pd-stage img{width:clamp(240px, 35vw, 470px); max-height:56vh; object-fit:contain; display:block; filter:drop-shadow(0 28px 36px rgba(0,0,0,.42)); animation:pdFloat 3.4s ease-in-out infinite; -webkit-user-drag:none; pointer-events:none}
+  .pd-stage.hop img{animation:pdHop .62s ease}
+  @keyframes pdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes pdHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-18px) scale(1.06)}65%{transform:translateY(0) scale(.98)}100%{transform:translateY(0) scale(1)}}
+  .pd-fx{position:absolute; inset:0; z-index:12; pointer-events:none; overflow:hidden}
+  .pd-float{position:absolute; top:47%; transform:translate(-50%,-50%); padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.86); color:#e63e82; font-size:15px; font-weight:900; white-space:nowrap; box-shadow:0 8px 18px rgba(80,30,90,.22); animation:pdFloatUp 1.15s ease-out forwards}
+  @keyframes pdFloatUp{0%{opacity:0; transform:translate(-50%,-20%) scale(.7)}18%{opacity:1; transform:translate(-50%,-60%) scale(1.02)}100%{opacity:0; transform:translate(-50%,-230%) scale(1.08)}}
+  .pd-dock{position:absolute; z-index:24; left:50%; bottom:18px; transform:translateX(-50%); width:min(610px, calc(100vw - 20px)); display:flex; flex-direction:column; align-items:center; gap:9px}
+  .pd-row{display:flex; justify-content:center; align-items:stretch; gap:9px; padding:7px; border-radius:24px; background:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.92); box-shadow:0 18px 38px rgba(8,18,48,.28), inset 0 1px 0 #fff; -webkit-backdrop-filter:blur(20px) saturate(175%); backdrop-filter:blur(20px) saturate(175%)}
+  .pd-row-1{width:min(300px, 100%)}
+  .pd-row-2{width:min(440px, 100%)}
+  .pd-act{position:relative; flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:8px 8px 7px; border:0; border-radius:18px; background:rgba(255,255,255,.78); color:#4b2c66; cursor:pointer; font-family:inherit; font-size:13px; font-weight:900; line-height:1.15; box-shadow:0 6px 14px rgba(110,80,150,.13), inset 0 1px 0 #fff; transition:transform .13s ease, background .13s ease, box-shadow .13s ease}
+  .pd-act:hover{transform:translateY(-2px); background:#fff; box-shadow:0 10px 18px rgba(110,80,150,.18), inset 0 1px 0 #fff}
+  .pd-act:active{transform:scale(.96)}
+  .pd-act small{font-size:10.5px; font-weight:800; color:#8b78a2; white-space:nowrap}
+  .pd-ic{width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:23px; line-height:1; box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 5px 11px rgba(80,60,120,.15)}
+  .pd-ic.closet{background:linear-gradient(150deg,#fff3c8,#ffd98a)}
+  .pd-ic.bg{background:linear-gradient(150deg,#e7d9ff,#bba4ff)}
+  .pd-ic.feed{background:linear-gradient(150deg,#ffe0c7,#ffb480)}
+  .pd-ic.pat{background:linear-gradient(150deg,#fff2b8,#ffd75e)}
+  .pd-ic.bath{background:linear-gradient(150deg,#d6efff,#8fd0ff)}
+  .pd-cost{position:absolute; top:-7px; right:-5px; padding:2px 7px; border-radius:999px; background:linear-gradient(135deg,#ffe27a,#ffb220); color:#6b3a00; font-size:10px; font-weight:900; border:1.5px solid #fff; box-shadow:0 4px 9px rgba(180,120,0,.3); white-space:nowrap}
+  .pd-submask{z-index:1300; padding:18px; background:rgba(24,22,52,.46); -webkit-backdrop-filter:blur(14px) saturate(150%); backdrop-filter:blur(14px) saturate(150%)}
+  .pd-shop-card{width:min(760px, 100%); max-height:min(84vh, 720px); display:flex; flex-direction:column; padding:20px 20px 16px; border-radius:28px; color:#3c2a58; background:linear-gradient(160deg, rgba(255,255,255,.97), rgba(245,238,255,.95)); border:1px solid #fff; box-shadow:0 30px 70px rgba(26,22,72,.4), inset 0 1px 0 #fff; animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+  .pd-shop-head{display:flex; align-items:center; gap:10px}
+  .pd-shop-head h2{margin:0; font-size:21px; font-weight:900; letter-spacing:.5px}
+  .pd-shop-x{margin-left:auto; width:36px; height:36px; border-radius:50%; border:1px solid #e6daf8; background:#fff; color:#6b4b86; font-size:15px; font-weight:900; cursor:pointer; box-shadow:0 5px 12px rgba(100,70,150,.12)}
+  .pd-shop-sub{margin:6px 0 12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12.5px; font-weight:800; color:#7a6a95}
+  .pd-bal{padding:5px 11px; border-radius:999px; background:#fff5dd; color:#a16100; font-weight:900; white-space:nowrap; border:1px solid #ffe2ae}
+  .pd-bg-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; overflow:auto; padding:4px 2px 6px; min-height:0}
+  .pd-bg-card{position:relative; padding:0; border-radius:20px; overflow:hidden; border:2px solid rgba(255,255,255,.95); background:#fff; cursor:pointer; font-family:inherit; text-align:left; box-shadow:0 10px 22px rgba(90,70,140,.16); transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease}
+  .pd-bg-card:hover{transform:translateY(-2px); box-shadow:0 14px 26px rgba(90,70,140,.22)}
+  .pd-bg-card.sel{border-color:#9b6bff; box-shadow:0 0 0 3px rgba(155,107,255,.22), 0 12px 24px rgba(90,70,140,.2)}
+  .pd-bg-thumb{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; pointer-events:none; -webkit-user-drag:none}
+  .pd-bg-meta{display:flex; align-items:center; gap:6px; padding:9px 11px 10px; background:#fff}
+  .pd-bg-meta b{font-size:14px; font-weight:900; color:#3e2a5e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .pd-bg-meta span{margin-left:auto; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:900; background:#fff3dd; color:#b06800; white-space:nowrap}
+  .pd-bg-card.owned .pd-bg-meta span{background:#e9f8ef; color:#15824b}
+  .pd-bg-card.sel .pd-bg-meta span{background:linear-gradient(135deg,#b58cff,#8558ee); color:#fff}
+  .pd-shop-tip{margin:8px 2px 0; font-size:11.5px; font-weight:700; color:#8e7fa8; text-align:center}
+  @media (max-width:760px){
+    .pd-top{left:12px; right:12px; top:10px; flex-wrap:wrap; gap:8px}
+    .pd-back{width:40px; height:40px}
+    .pd-bond{order:2; flex-basis:100%; padding:6px 12px 6px 7px; gap:9px; border-radius:20px}
+    .pd-heart{width:38px; height:38px; font-size:19px}
+    .pd-bond-line b{font-size:14px}
+    .pd-top-actions{order:3; margin-left:auto; gap:6px}
+    .pd-glass-btn{height:38px; padding:0 12px; font-size:12.5px; border-radius:14px}
+    .pd-info{top:118px; font-size:12px; padding:6px 11px}
+    .pd-stage{padding:146px 12px 202px}
+    .pd-stage img{width:clamp(200px, 62vw, 340px); max-height:50vh}
+    .pd-dock{bottom:10px; gap:7px; width:calc(100vw - 14px)}
+    .pd-row{padding:6px; gap:6px; border-radius:20px}
+    .pd-act{padding:7px 5px 6px; border-radius:15px; font-size:12px}
+    .pd-ic{width:36px; height:36px; font-size:20px; border-radius:12px}
+    .pd-act small{font-size:9.5px}
+    .pd-row-2{width:100%}
+    .pd-bg-grid{grid-template-columns:1fr}
+    .pd-shop-card{padding:16px 14px 12px; border-radius:24px}
+  }
 </style>
 </head>
 <body>
@@ -3249,6 +3341,91 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.500-1L19 8.500 15.500 5 5 15.500 4 20z"/><path d="M13.500 7l3.500 3.500"/></svg>
       <span>更换位置</span>
     </button>
+  </div>
+</div>
+
+<!-- ===== 宠物装扮页（宠物 + 背景 · 亲密度 · 喂食/摸一摸/洗澡） ===== -->
+<div class="mask pdMask" id="pdMask">
+  <div class="pd-page" id="pdPage">
+    <img class="pd-bg" id="pdBg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AWNBbwit7oDCU6x1UzMcgO57nlg" alt="" draggable="false">
+    <div class="pd-shade"></div>
+    <div class="pd-top">
+      <button type="button" class="pd-back" id="pdBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="pd-bond">
+        <span class="pd-heart">💗</span>
+        <div class="pd-bond-main">
+          <div class="pd-bond-line"><b>亲密度 <span id="pdBondPct">0%</span></b><small id="pdBondTxt">满100%得一次拆盲盒</small></div>
+          <div class="pd-bar"><i id="pdBondFill"></i></div>
+        </div>
+      </div>
+      <div class="pd-top-actions">
+        <button type="button" class="pd-glass-btn dim" id="pdBlind">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M4 12h16M12 8v12"/><path d="M12 8c-2 0-3.600-1.200-3.600-2.800 0-1.300 1.600-1.600 2.200-.700.600.800 1.400 2.100 1.400 3.500zM12 8c2 0 3.600-1.200 3.600-2.800 0-1.300-1.600-1.600-2.200-.700-.600.800-1.400 2.100-1.400 3.500z"/></svg>
+          <span>拆盲盒</span>
+        </button>
+        <button type="button" class="pd-glass-btn" id="pdGifts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.500h12l1 11.500H5L6 8.500z"/><path d="M9 8.500V6.800a3 3 0 016 0v1.700"/></svg>
+          <span>我的礼物</span>
+        </button>
+      </div>
+    </div>
+    <div class="pd-info">
+      <span id="pdStuName">同学</span><i>·</i><b id="pdPetName">宠物</b>
+      <span class="medal">🏅 <b id="pdMedal">0</b> 徽章</span>
+    </div>
+    <div class="pd-stage" id="pdStage"><img id="pdPet" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GS8sbOC9xoDjDLxUhNpcekkSn6f" alt="" draggable="false"></div>
+    <div class="pd-fx" id="pdFx"></div>
+    <div class="pd-dock">
+      <div class="pd-row pd-row-1">
+        <button type="button" class="pd-act" id="pdCloset">
+          <span class="pd-ic closet">👕</span>
+          <span>衣柜</span>
+          <small>装扮稍后添加</small>
+        </button>
+        <button type="button" class="pd-act" id="pdBuyBg">
+          <span class="pd-ic bg">🖼️</span>
+          <span>背景</span>
+          <small>购买 / 更换</small>
+        </button>
+      </div>
+      <div class="pd-row pd-row-2">
+        <button type="button" class="pd-act" id="pdFeed">
+          <span class="pd-cost">1 徽章</span>
+          <span class="pd-ic feed">🍖</span>
+          <span>喂食</span>
+          <small>亲密 +5</small>
+        </button>
+        <button type="button" class="pd-act" id="pdPat">
+          <span class="pd-cost">1 徽章</span>
+          <span class="pd-ic pat">🤚</span>
+          <span>摸一摸</span>
+          <small>亲密 +5</small>
+        </button>
+        <button type="button" class="pd-act" id="pdBath">
+          <span class="pd-ic bath">🛁</span>
+          <span>洗澡</span>
+          <small>免费</small>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 宠物背景商店 ===== -->
+<div class="mask pd-submask" id="pdShopMask">
+  <div class="pd-shop-card" role="dialog" aria-modal="true" aria-labelledby="pdShopTitle">
+    <div class="pd-shop-head">
+      <h2 id="pdShopTitle">宠物背景</h2>
+      <button type="button" class="pd-shop-x" id="pdShopClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="pd-shop-sub">
+      <span id="pdShopSub">为宠物挑选背景</span>
+      <span class="pd-bal">🏅 我的徽章：<b id="pdShopMedal">0</b></span>
+    </div>
+    <div class="pd-bg-grid" id="pdShopGrid"></div>
+    <p class="pd-shop-tip">点击已拥有的背景即可立即更换；未拥有的背景点击按钮可直接用徽章购买。</p>
   </div>
 </div>
 
@@ -4131,7 +4308,7 @@ function render(){
           <span class="sid" title="学号：${esc(s.sid)}">学号：${esc(s.sid)}</span>
           <div class="stu-tags">
             <button type="button" class="tag green tag-btn" data-act="community" title="打开宠物社区">${ICON.shop}社区</button>
-            <span class="tag purple">${ICON.wand}装扮</span>
+            ${lock.on ? '' : `<button type="button" class="tag purple tag-btn" data-act="dress" title="打开宠物装扮">${ICON.wand}装扮</button>`}
           </div>
         </div>
         ${graduated
@@ -5751,7 +5928,7 @@ function applyLockUI(){
     if(sm) sm.classList.remove('show');
     if(rm) rm.classList.remove('show');
     if(qm) qm.classList.remove('show');
-    ['#mallMask', '#mallCostMask', '#mallStuMask'].forEach(sel => { const el = $(sel); if(el) el.classList.remove('show'); });
+    ['#mallMask', '#mallCostMask', '#mallStuMask', '#pdMask', '#pdShopMask'].forEach(sel => { const el = $(sel); if(el) el.classList.remove('show'); });
   }
   render();
 }
@@ -6184,6 +6361,7 @@ $('#cards').addEventListener('click', e => {
   if(act === 'grad'){ openGrad(id); return; }
   if(act === 'gradsoon'){ openShopPick(id); return; }
   if(act === 'community'){ openCommunity(id); return; }
+  if(act === 'dress'){ openDress(id); return; }
   if(act === 'del'){
     if(lock.on){ toast('页面已锁定，暂不能移除学生'); return; }
     const stu = students.find(s => s.id === id);
@@ -7270,6 +7448,8 @@ document.addEventListener('keydown', e => {
     if($('#sheetIOMask').classList.contains('show')){ closeSheetIO(); return; }
     if($('#sheetConfirmMask').classList.contains('show')){ $('#sheetConfirmMask').classList.remove('show'); return; }
     if(sheetOpen){ $('#sheetClose').click(); return; }
+    if($('#pdShopMask').classList.contains('show')){ closePdShop(); return; }
+    if($('#pdMask').classList.contains('show')){ closeDress(); return; }
     if($('#mallCostMask').classList.contains('show')){ mallCloseCost(); return; }
     if($('#mallStuMask').classList.contains('show')){ mallCloseStu(); return; }
     if($('#mallMask').classList.contains('show')){ closeMall(); return; }
@@ -7896,6 +8076,219 @@ $('#mallLogClear').addEventListener('click', () => {
   mallSave();
   renderMallLogs();
   toast('兑换记录已清空');
+});
+
+/* =========================================================
+   宠物装扮页
+   - 显示宠物 + 当前背景
+   - 背景按钮：打开背景商店，用徽章购买 / 更换宠物背景
+   - 喂食、摸一摸：每次消耗 1 枚徽章，亲密度 +5
+   - 亲密度达到 100% 后可以拆盲盒（盲盒奖励稍后添加）
+   - 衣柜装扮、我的礼物暂为占位入口
+   ========================================================= */
+const PD_BGS = [
+  { id: 'xian',   name: '仙宫月夜', price: 0, img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AWNBbwit7oDCU6x1UzMcgO57nlg' },
+  { id: 'sakura', name: '樱花庭院', price: 3, img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DgKGbTkPmo2XgjxusLccS9aqnZb' },
+  { id: 'starry', name: '星空草原', price: 5, img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XknUbDkjkonjZrxc4ikcNWTVnLc' },
+  { id: 'beach',  name: '海边落日', price: 6, img: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xvr7bRH1footIXxG98dcy7aln9e' }
+];
+let pdStuId = null;
+
+function pdBondOf(s){ return nClamp(parseInt(s && s.bond, 10) || 0, 0, 100); }
+function pdOwnedOf(s){
+  const valid = new Set(PD_BGS.map(b => b.id));
+  const raw = Array.isArray(s && s.bgs) ? s.bgs : [];
+  const owned = [];
+  raw.forEach(id => { if(valid.has(id) && !owned.includes(id)) owned.push(id); });
+  if(!owned.includes('xian')) owned.unshift('xian');
+  return owned;
+}
+function pdBgById(id){ return PD_BGS.find(b => b.id === id) || PD_BGS[0]; }
+function pdBgOf(s){
+  const bg = PD_BGS.find(b => b.id === (s && s.bg));
+  const owned = pdOwnedOf(s);
+  return bg && owned.includes(bg.id) ? bg : PD_BGS[0];
+}
+function renderDress(){
+  const s = findStudent(pdStuId);
+  const pet = s ? petById(s.petId) : null;
+  if(!s || !pet){ closeDress(); return; }
+  const bg = pdBgOf(s);
+  $('#pdBg').src = bg.img;
+  $('#pdBg').alt = bg.name;
+  $('#pdPet').src = pet.img;
+  $('#pdPet').alt = pet.name;
+  $('#pdStuName').textContent = s.name;
+  $('#pdPetName').textContent = pet.name;
+  $('#pdMedal').textContent = s.medal | 0;
+  const bond = pdBondOf(s);
+  const ready = bond >= 100;
+  $('#pdBondPct').textContent = bond + '%';
+  $('#pdBondTxt').textContent = ready ? '已满100% · 可以拆盲盒啦' : '满100%得一次拆盲盒';
+  $('#pdBondFill').style.width = bond + '%';
+  $('#pdBlind').classList.toggle('ready', ready);
+  $('#pdBlind').classList.toggle('dim', !ready);
+  $('#pdBlind').title = ready ? '拆盲盒' : '亲密度满 100% 可以拆盲盒';
+}
+function renderPdShop(){
+  const s = findStudent(pdStuId);
+  if(!s) return;
+  const owned = pdOwnedOf(s);
+  const cur = pdBgOf(s).id;
+  $('#pdShopMedal').textContent = s.medal | 0;
+  $('#pdShopSub').textContent = `为「${s.name}」的宠物挑选背景 · 已拥有 ${owned.length}/${PD_BGS.length}`;
+  $('#pdShopGrid').innerHTML = PD_BGS.map(bg => {
+    const has = owned.includes(bg.id);
+    const sel = cur === bg.id;
+    const cls = sel ? ' sel' : (has ? ' owned' : '');
+    const tag = sel ? '使用中' : (has ? '点击使用' : `🏅 ${bg.price} 徽章购买`);
+    return `<button type="button" class="pd-bg-card${cls}" data-pdbuy="${esc(bg.id)}">
+      <img class="pd-bg-thumb" src="${esc(bg.img)}" alt="${esc(bg.name)}" draggable="false">
+      <span class="pd-bg-meta"><b>${esc(bg.name)}</b><span>${tag}</span></span>
+    </button>`;
+  }).join('');
+}
+function openDress(stuId){
+  if(lock.on){ toast('页面已锁定，暂不能装扮宠物'); return; }
+  const s = findStudent(stuId);
+  if(!s) return;
+  const pet = petById(s.petId);
+  if(!pet){ toast(`请先为「${s.name}」选择宠物，再来装扮吧`); return; }
+  pdStuId = s.id;
+  closePdShop();
+  renderDress();
+  $('#pdMask').classList.add('show');
+}
+function closeDress(){
+  closePdShop();
+  $('#pdMask').classList.remove('show');
+  pdStuId = null;
+}
+function openPdShop(){
+  if(lock.on){ toast('页面已锁定，暂不能购买背景'); return; }
+  if(!findStudent(pdStuId)) return;
+  renderPdShop();
+  $('#pdShopMask').classList.add('show');
+}
+function closePdShop(){
+  const m = $('#pdShopMask');
+  if(m) m.classList.remove('show');
+}
+function pdHop(){
+  const st = $('#pdStage');
+  if(!st) return;
+  st.classList.remove('hop');
+  void st.offsetWidth;
+  st.classList.add('hop');
+  setTimeout(() => st.classList.remove('hop'), 680);
+}
+function pdFx(sym, text){
+  const wrap = $('#pdFx');
+  if(!wrap) return;
+  const parts = [text ? `${sym} ${text}` : sym, sym, sym];
+  parts.forEach((t, i) => {
+    const el = document.createElement('span');
+    el.className = 'pd-float';
+    el.textContent = t;
+    el.style.left = (50 + (i - 1) * 9 + (Math.random() * 6 - 3)) + '%';
+    el.style.animationDelay = (i * 0.08) + 's';
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 1350);
+  });
+}
+function pdBuyOrEquip(bgId){
+  if(lock.on){ toast('页面已锁定，暂不能修改背景'); return; }
+  const s = findStudent(pdStuId);
+  if(!s) return;
+  const bg = PD_BGS.find(b => b.id === bgId);
+  if(!bg) return;
+  const owned = pdOwnedOf(s);
+  if(owned.includes(bgId)){
+    if(pdBgOf(s).id !== bgId || s.bg !== bgId){
+      s.bgs = owned;
+      s.bg = bgId;
+      save();
+      render();
+    }
+    renderDress();
+    renderPdShop();
+    toast(`已换上背景「${bg.name}」`);
+    return;
+  }
+  const price = Math.max(0, bg.price | 0);
+  if((s.medal | 0) < price){
+    toast(`徽章不足，购买「${bg.name}」还需要 ${price - (s.medal | 0)} 枚徽章`);
+    return;
+  }
+  s.medal = Math.max(0, (s.medal | 0) - price);
+  owned.push(bgId);
+  s.bgs = owned;
+  s.bg = bgId;
+  save();
+  render();
+  renderDress();
+  renderPdShop();
+  toast(`已购买并换上背景「${bg.name}」，花费 ${price} 枚徽章`);
+}
+function pdFeed(){
+  if(lock.on){ toast('页面已锁定，暂不能互动'); return; }
+  const s = findStudent(pdStuId);
+  if(!s) return;
+  if(pdBondOf(s) >= 100){ toast('亲密度已经满 100% 啦，快去拆盲盒吧～'); return; }
+  if((s.medal | 0) < 1){ toast('徽章不足，喂食需要 1 枚徽章'); return; }
+  s.medal = (s.medal | 0) - 1;
+  s.bond = nClamp(pdBondOf(s) + 5, 0, 100);
+  save();
+  render();
+  renderDress();
+  pdHop();
+  pdFx('🍖', '+5 亲密');
+  toast(`喂食成功，亲密值 +5（当前 ${s.bond}%，消耗 1 徽章）`);
+}
+function pdPat(){
+  if(lock.on){ toast('页面已锁定，暂不能互动'); return; }
+  const s = findStudent(pdStuId);
+  if(!s) return;
+  if(pdBondOf(s) >= 100){ toast('亲密度已经满 100% 啦，快去拆盲盒吧～'); return; }
+  if((s.medal | 0) < 1){ toast('徽章不足，摸一摸需要 1 枚徽章'); return; }
+  s.medal = (s.medal | 0) - 1;
+  s.bond = nClamp(pdBondOf(s) + 5, 0, 100);
+  save();
+  render();
+  renderDress();
+  pdHop();
+  pdFx('💗', '+5 亲密');
+  toast(`摸一摸成功，亲密值 +5（当前 ${s.bond}%，消耗 1 徽章）`);
+}
+function pdBath(){
+  if(lock.on){ toast('页面已锁定，暂不能互动'); return; }
+  const s = findStudent(pdStuId);
+  if(!s) return;
+  pdHop();
+  pdFx('🫧', '');
+  toast(`${s.name} 的${petById(s.petId)?.name || '宠物'}洗得香喷喷～`);
+}
+function pdBlind(){
+  if(lock.on){ toast('页面已锁定，暂不能拆盲盒'); return; }
+  const s = findStudent(pdStuId);
+  if(!s) return;
+  const bond = pdBondOf(s);
+  if(bond < 100){ toast(`亲密度满 100% 才能拆盲盒，现在 ${bond}%`); return; }
+  toast('盲盒奖励稍后添加，敬请期待～');
+}
+$('#pdBack').addEventListener('click', closeDress);
+$('#pdCloset').addEventListener('click', () => toast('衣柜装扮稍后添加'));
+$('#pdBuyBg').addEventListener('click', openPdShop);
+$('#pdFeed').addEventListener('click', pdFeed);
+$('#pdPat').addEventListener('click', pdPat);
+$('#pdBath').addEventListener('click', pdBath);
+$('#pdBlind').addEventListener('click', pdBlind);
+$('#pdGifts').addEventListener('click', () => toast('我的礼物稍后添加'));
+$('#pdShopClose').addEventListener('click', closePdShop);
+$('#pdShopMask').addEventListener('click', e => { if(e.target.id === 'pdShopMask') closePdShop(); });
+$('#pdShopGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-pdbuy]');
+  if(b) pdBuyOrEquip(b.dataset.pdbuy);
 });
 
 /* =========================================================
