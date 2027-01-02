@@ -584,6 +584,33 @@
   .mask.sheet-confirm{z-index:1100}
   .confirm-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:4px}
   .confirm-actions .btn{min-width:104px; justify-content:center}
+  /* 导入 / 导出弹窗 */
+  .mask.sheet-io{z-index:1200}
+  .sheet-io-modal{width:min(470px,100%)}
+  .sheet-io-list{display:flex; flex-direction:column; gap:10px; margin:16px 0 4px}
+  .sheet-io-item{
+    display:flex; align-items:center; gap:12px; width:100%; padding:14px; border-radius:18px;
+    border:1px solid rgba(255,255,255,.95); background:rgba(255,255,255,.74);
+    cursor:pointer; text-align:left; font-family:inherit;
+    box-shadow:0 8px 20px rgba(44,72,140,.08), inset 0 1px 0 #fff;
+    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .sheet-io-item:hover{transform:translateY(-1px); background:#fff; box-shadow:0 12px 26px rgba(44,72,140,.14), inset 0 1px 0 #fff}
+  .sheet-io-item:active{transform:translateY(0) scale(.99)}
+  .sheet-io-ic{flex:none; width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#fff}
+  .sheet-io-ic.import{background:linear-gradient(150deg,#63a4ff,#2f7bf0); box-shadow:0 8px 18px rgba(47,111,237,.25)}
+  .sheet-io-ic.export{background:linear-gradient(150deg,#43cf92,#14996a); box-shadow:0 8px 18px rgba(20,153,106,.25)}
+  .sheet-io-ic svg{width:22px; height:22px}
+  .sheet-io-item b{display:block; font-size:16px; font-weight:800; color:#1b2330}
+  .sheet-io-item small{display:block; margin-top:3px; font-size:12.5px; line-height:1.45; font-weight:600; color:#6b7a92}
+  .sheet-io-tip{margin:10px 0 0; font-size:12.5px; line-height:1.55; font-weight:600; color:#6b7a92; text-align:center}
+  @media (max-width:760px){
+    .sheet-head{flex-wrap:wrap}
+    .sheet-head-title{flex:1 1 100%; margin-right:0}
+    .sheet-dirty{margin-left:auto}
+    .sheet-actions{width:100%}
+    .sheet-actions .btn{flex:1; min-width:0; padding:0 8px}
+  }
 
   /* ===== 小组 / 座位排列 ===== */
   .modal.arrange-modal{width:min(880px,100%); max-height:90vh; overflow:auto}
@@ -3028,6 +3055,10 @@
       </div>
       <span class="sheet-dirty" id="sheetDirty">未保存</span>
       <div class="sheet-actions">
+        <button class="btn btn-grad-blue sm" id="sheetIO">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v13M8 4L5 7M8 4l3 3"/><path d="M16 20V7M16 20l-3-3M16 20l3-3"/></svg>
+          <span>导入/导出</span>
+        </button>
         <button class="btn grad-green sm" id="sheetSave">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h8V4"/><path d="M8 16h8"/></svg>
           <span>保存</span>
@@ -3057,6 +3088,39 @@
         <button class="btn plain sm" id="scDiscard"><span>不保存关闭</span></button>
         <button class="btn grad-green sm" id="scSave"><span>保存并关闭</span></button>
       </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="sheetFileInput" accept=".xlsx,.xls,.csv,.tsv,.txt" style="display:none">
+
+<div class="mask sheet-io" id="sheetIOMask">
+  <div class="modal sheet-io-modal" role="dialog" aria-modal="true" aria-labelledby="sheetIOTitle">
+    <h2 id="sheetIOTitle">导入 / 导出</h2>
+    <p class="sub">选择电脑上的表格文件导入，或把当前表格导出保存。</p>
+    <div class="sheet-io-list">
+      <button class="sheet-io-item" id="sheetImportBtn" type="button">
+        <span class="sheet-io-ic import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+        </span>
+        <span>
+          <b>导入表格</b>
+          <small>选择电脑上的 .xlsx / .xls / .csv 文件，导入到当前表格</small>
+        </span>
+      </button>
+      <button class="sheet-io-item" id="sheetExportBtn" type="button">
+        <span class="sheet-io-ic export">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg>
+        </span>
+        <span>
+          <b>导出表格</b>
+          <small>把当前表格导出为 .xlsx 文件，可用 Excel / WPS 打开</small>
+        </span>
+      </button>
+    </div>
+    <p class="sheet-io-tip">导入会覆盖当前表格内容，导入后请点击「保存」；导出只包含已填写的区域。</p>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn plain sm" id="sheetIOCancel" type="button"><span>取消</span></button>
     </div>
   </div>
 </div>
@@ -3610,6 +3674,7 @@
 <script src="https://fastly.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
 <script src="https://fastly.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
 <script src="https://fastly.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 /* =========================================================
    第二步：选择宠物 —— 宠物图库
@@ -4868,6 +4933,178 @@ $('#sheetClose').addEventListener('click', () => {
 $('#scCancel').addEventListener('click', () => $('#sheetConfirmMask').classList.remove('show'));
 $('#scDiscard').addEventListener('click', closeSheet);
 $('#scSave').addEventListener('click', () => { saveSheet(); closeSheet(); });
+
+/* ---------- 常用表格：导入 / 导出 ---------- */
+function openSheetIO(){ $('#sheetIOMask').classList.add('show'); }
+function closeSheetIO(){ $('#sheetIOMask').classList.remove('show'); }
+function sheetUsedBounds(){
+  let maxR = -1, maxC = -1;
+  Object.keys(sheetData).forEach(k => {
+    const v = sheetData[k];
+    if(v == null || String(v) === '') return;
+    const p = k.split(',');
+    const r = Number(p[0]), c = Number(p[1]);
+    if(!Number.isFinite(r) || !Number.isFinite(c) || r < 0 || c < 0) return;
+    if(r > maxR) maxR = r;
+    if(c > maxC) maxC = c;
+  });
+  return { maxR, maxC, hasData: maxR >= 0 && maxC >= 0 };
+}
+function sheetParseDelimited(text){
+  text = String(text || '').replace(/^\ufeff/, '');
+  const firstLine = text.split(/\r?\n/)[0] || '';
+  const delim = firstLine.includes('\t') ? '\t' : ',';
+  const rows = [];
+  let row = [], cell = '', inQ = false;
+  for(let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if(inQ){
+      if(ch === '"'){
+        if(text[i + 1] === '"'){ cell += '"'; i++; }
+        else inQ = false;
+      } else cell += ch;
+    } else {
+      if(ch === '"') inQ = true;
+      else if(ch === delim){ row.push(cell); cell = ''; }
+      else if(ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if(ch === '\r'){
+        if(text[i + 1] !== '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; }
+      }
+      else cell += ch;
+    }
+  }
+  if(cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function sheetImportRows(rows, fileName){
+  const src = Array.isArray(rows) ? rows : [];
+  const clean = [];
+  let maxR = -1, maxC = -1;
+  for(let r = 0; r < src.length; r++){
+    const row = Array.isArray(src[r]) ? src[r] : [src[r]];
+    const outRow = [];
+    for(let c = 0; c < row.length; c++){
+      let v = row[c] == null ? '' : String(row[c]);
+      v = v.replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n');
+      outRow.push(v);
+      if(v.trim() !== ''){
+        if(r > maxR) maxR = r;
+        if(c > maxC) maxC = c;
+      }
+    }
+    clean.push(outRow);
+  }
+  if(maxR < 0){ toast('文件里没有可导入的内容'); return false; }
+  const totalRows = maxR + 1, totalCols = maxC + 1;
+  const truncated = totalRows > MAX_ROWS || totalCols > MAX_COLS;
+  const useR = Math.min(totalRows, MAX_ROWS), useC = Math.min(totalCols, MAX_COLS);
+  const newData = {};
+  for(let r = 0; r < useR; r++){
+    const row = clean[r] || [];
+    for(let c = 0; c < useC; c++){
+      if(row[c] !== undefined && row[c] !== '') newData[r + ',' + c] = row[c];
+    }
+  }
+  sheetData = newData;
+  const newRows = Math.min(MAX_ROWS, Math.max(30, useR + 10));
+  const newCols = Math.min(MAX_COLS, Math.max(12, useC + 3));
+  buildSheet(newRows, newCols);
+  setSheetDirty(true);
+  closeSheetIO();
+  let name = String(fileName || '表格');
+  if(name.length > 26) name = name.slice(0, 24) + '…';
+  toast(`已导入「${name}」（${useR} 行 × ${useC} 列）${truncated ? '，超出部分已截断' : ''}`);
+  return true;
+}
+async function importSheetFile(file){
+  if(!file) return;
+  const ext = (String(file.name || '').split('.').pop() || '').toLowerCase();
+  try{
+    let rows = null;
+    if(ext === 'csv' || ext === 'tsv' || ext === 'txt'){
+      const buf = await file.arrayBuffer();
+      let text = '';
+      try{
+        text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+      }catch(e){
+        try{ text = new TextDecoder('gbk').decode(buf); }
+        catch(e2){ text = new TextDecoder('utf-8').decode(buf); }
+      }
+      rows = sheetParseDelimited(text);
+    } else if(ext === 'xlsx' || ext === 'xls'){
+      if(!(window.XLSX && window.XLSX.read)){
+        toast('Excel 解析组件未加载，请联网后刷新页面重试');
+        return;
+      }
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
+      const sheetName = wb.SheetNames && wb.SheetNames[0];
+      if(!sheetName) throw new Error('empty workbook');
+      const ws = wb.Sheets[sheetName];
+      rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+    } else {
+      toast('仅支持导入 .xlsx / .xls / .csv 表格文件');
+      return;
+    }
+    sheetImportRows(rows, file.name);
+  }catch(err){
+    toast('导入失败：文件无法读取或格式不受支持');
+  }
+}
+function exportSheet(){
+  const b = sheetUsedBounds();
+  const rows = b.hasData ? b.maxR + 1 : 1;
+  const cols = b.hasData ? b.maxC + 1 : 1;
+  const aoa = [];
+  for(let r = 0; r < rows; r++){
+    const row = [];
+    for(let c = 0; c < cols; c++) row.push(sheetData[r + ',' + c] || '');
+    aoa.push(row);
+  }
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+  if(window.XLSX && XLSX.utils && XLSX.writeFile){
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = Array.from({ length: cols }, () => ({ wch: 18 }));
+    XLSX.utils.book_append_sheet(wb, ws, '常用表格');
+    XLSX.writeFile(wb, `常用表格_${stamp}.xlsx`);
+    toast('当前表格已导出为 Excel 文件');
+  } else {
+    const esc = v => {
+      v = String(v == null ? '' : v);
+      return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    };
+    const csv = '\ufeff' + aoa.map(row => row.map(esc).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = `常用表格_${stamp}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('当前表格已导出为 CSV 文件');
+  }
+  closeSheetIO();
+}
+$('#sheetIO').addEventListener('click', openSheetIO);
+$('#sheetIOCancel').addEventListener('click', closeSheetIO);
+$('#sheetIOMask').addEventListener('click', e => { if(e.target.id === 'sheetIOMask') closeSheetIO(); });
+$('#sheetImportBtn').addEventListener('click', () => {
+  closeSheetIO();
+  const inp = $('#sheetFileInput');
+  inp.value = '';
+  inp.click();
+});
+$('#sheetExportBtn').addEventListener('click', exportSheet);
+$('#sheetFileInput').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(f) importSheetFile(f);
+});
 
 $('#sheetTable').addEventListener('input', e => {
   const td = e.target.closest('td.cell');
@@ -6711,6 +6948,7 @@ syncFsLabel();
 
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
+    if($('#sheetIOMask').classList.contains('show')){ closeSheetIO(); return; }
     if($('#sheetConfirmMask').classList.contains('show')){ $('#sheetConfirmMask').classList.remove('show'); return; }
     if(sheetOpen){ $('#sheetClose').click(); return; }
     if($('#lotteryMask').classList.contains('show')){
