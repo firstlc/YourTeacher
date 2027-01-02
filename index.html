@@ -2806,6 +2806,10 @@
   .pdb-result-card p{margin:0 0 14px; font-size:12.5px; font-weight:800; color:#806b9f; line-height:1.5}
   .pdb-res-btn{height:46px; width:100%; border:0; border-radius:16px; cursor:pointer; font-family:inherit; font-size:15px; font-weight:900; color:#fff; background:linear-gradient(135deg,#b58cff,#8558ee); box-shadow:0 12px 24px rgba(124,77,235,.36), inset 0 1px 0 rgba(255,255,255,.45); transition:transform .13s ease, filter .13s ease}
   .pdb-res-btn:hover{filter:brightness(1.05); transform:translateY(-1px)}
+  .pdb-res-btn.ghost{height:40px; margin-top:8px; color:#70569b; background:rgba(255,255,255,.72); border:1.5px solid rgba(151,124,210,.26); box-shadow:inset 0 1px 0 #fff}
+  .pdb-res-btn.ghost:hover{background:#fff; filter:none}
+  .pdb-res-btn[hidden]{display:none !important}
+  .pdb-result-card.dup .pdb-res-eyebrow{color:#c0702c}
   @media (max-width:900px){
     .pdb-body{flex-direction:column; padding:4px 12px 12px; height:calc(100% - 62px); overflow:auto; gap:10px}
     .pdb-preview{flex:none; width:100%; min-width:0; height:32vh; min-height:210px}
@@ -3740,6 +3744,7 @@
         <h2 id="pdbResName">奖励</h2>
         <p id="pdbResDesc">已放入你的装扮衣柜</p>
         <button type="button" class="pdb-res-btn" id="pdbResOk">收下啦</button>
+        <button type="button" class="pdb-res-btn ghost" id="pdbResKeep" hidden>暂不兑换</button>
       </div>
     </div>
   </div>
@@ -8577,7 +8582,7 @@ document.addEventListener('keydown', e => {
     if($('#sheetIOMask').classList.contains('show')){ closeSheetIO(); return; }
     if($('#sheetConfirmMask').classList.contains('show')){ $('#sheetConfirmMask').classList.remove('show'); return; }
     if(sheetOpen){ $('#sheetClose').click(); return; }
-    if($('#pdbResult') && !$('#pdbResult').hidden){ $('#pdbResult').hidden = true; return; }
+    if($('#pdbResult') && !$('#pdbResult').hidden){ pdbDismissResult(); return; }
     if($('#pdbMask').classList.contains('show')){ closePdBox(); return; }
     if($('#pdShopMask').classList.contains('show')){ closePdShop(); return; }
     if($('#pdMask').classList.contains('show')){ closeDress(); return; }
@@ -9239,6 +9244,9 @@ const PD_SLOT_NAMES = { head: '头饰', face: '眼镜', neck: '围巾', body: '�
 let pdStuId = null;
 let pdbTab = 'wear';
 let pdbDrawLock = false;
+let pdbDupPending = null;
+const PDB_DUP_CHANCE = 0.25;
+const PDB_DUP_MEDAL = 10;
 
 function pdBondOf(s){ return nClamp(parseInt(s && s.bond, 10) || 0, 0, 100); }
 function pdOwnedOf(s){
@@ -9479,7 +9487,7 @@ function renderPdb(){
   const hint = $('#pdbBoxHint');
   hint.classList.toggle('ready', ready);
   hint.textContent = ready
-    ? '亲密度满 100% 啦！点击任意一个彩色小盒子拆盲盒'
+    ? '亲密度满 100% 啦！点击任意一个彩色小盒子拆盲盒（重复款可兑换 10 徽章）'
     : `亲密度满 100% 后，点击任意一个小盒子拆盲盒（当前 ${bond}%）`;
   document.querySelectorAll('.pdb-box').forEach(b => {
     b.classList.toggle('locked', !ready);
@@ -9531,6 +9539,7 @@ function openPdBox(tab){
   if(!petById(s.petId)){ toast('请先为宠物选择形象'); return; }
   if(tab === 'wear' || tab === 'bg') pdbTab = tab;
   pdbDrawLock = false;
+  pdbDupPending = null;
   const res = $('#pdbResult');
   if(res) res.hidden = true;
   renderPdb();
@@ -9538,6 +9547,7 @@ function openPdBox(tab){
 }
 function closePdBox(){
   pdbDrawLock = false;
+  pdbDupPending = null;
   const res = $('#pdbResult');
   if(res) res.hidden = true;
   const m = $('#pdbMask');
@@ -9591,13 +9601,7 @@ function pdbPickBg(bgId){
   renderPdb();
   toast(`已换上背景「${bg.name}」`);
 }
-function pdbWeightedPick(s){
-  const ownedW = pdClothesOf(s), ownedB = pdOwnedOf(s);
-  const all = [];
-  PD_WEARS.forEach(w => all.push({ type: 'wear', id: w.id, weight: 10 }));
-  PD_BGS.filter(b => b.special).forEach(b => all.push({ type: 'bg', id: b.id, weight: 10 }));
-  const unowned = all.filter(p => p.type === 'wear' ? !ownedW.includes(p.id) : !ownedB.includes(p.id));
-  const pool = unowned.length ? unowned : all;
+function pdbPickWeighted(pool){
   const total = pool.reduce((a, p) => a + p.weight, 0);
   let r = Math.random() * total;
   for(const p of pool){
@@ -9606,22 +9610,58 @@ function pdbWeightedPick(s){
   }
   return pool[pool.length - 1];
 }
+function pdbWeightedPick(s){
+  const ownedW = pdClothesOf(s), ownedB = pdOwnedOf(s);
+  const all = [];
+  PD_WEARS.forEach(w => all.push({ type: 'wear', id: w.id, weight: 10 }));
+  PD_BGS.filter(b => b.special).forEach(b => all.push({ type: 'bg', id: b.id, weight: 10 }));
+  const isOwned = p => p.type === 'wear' ? ownedW.includes(p.id) : ownedB.includes(p.id);
+  const owned = all.filter(isOwned);
+  const unowned = all.filter(p => !isOwned(p));
+  /* 有已拥有款式时，25% 概率抽到重复款；全部集齐后自然只出重复款 */
+  if(owned.length && (Math.random() < PDB_DUP_CHANCE || !unowned.length)) return pdbPickWeighted(owned);
+  return pdbPickWeighted(unowned.length ? unowned : all);
+}
 function showPdbResult(type, item, dup){
   const card = $('#pdbResCard');
-  card.className = 'pdb-result-card' + (type === 'bg' ? ' bg' : '');
-  $('#pdbResType').textContent = type === 'bg'
-    ? (item.special ? '恭喜抽到盲盒限定背景' : '恭喜抽到宠物背景')
-    : '恭喜抽到宠物服装';
+  card.className = 'pdb-result-card' + (type === 'bg' ? ' bg' : '') + (dup ? ' dup' : '');
+  $('#pdbResType').textContent = dup
+    ? '抽到已有款式'
+    : (type === 'bg'
+      ? (item.special ? '恭喜抽到盲盒限定背景' : '恭喜抽到宠物背景')
+      : '恭喜抽到宠物服装');
   const img = $('#pdbResImg');
   img.src = item.img;
   img.alt = item.name;
   $('#pdbResName').textContent = item.name;
   let desc;
-  if(dup) desc = '这款已经拥有啦，已自动补偿 1 枚徽章';
+  if(dup) desc = `这款已经拥有啦，可以兑换为 ${PDB_DUP_MEDAL} 枚徽章`;
   else if(type === 'bg') desc = '已放进背景收藏，并自动为当前宠物换上';
   else desc = `已放进装扮衣柜，并自动为当前宠物穿上${PD_SLOT_NAMES[item.slot] ? '（' + PD_SLOT_NAMES[item.slot] + '）' : ''}`;
   $('#pdbResDesc').textContent = desc;
+  $('#pdbResOk').textContent = dup ? `兑换为 ${PDB_DUP_MEDAL} 徽章` : '收下啦';
+  const keep = $('#pdbResKeep');
+  keep.hidden = !dup;
+  keep.textContent = '暂不兑换';
+  pdbDupPending = dup ? { stuId: pdStuId, medal: PDB_DUP_MEDAL } : null;
   $('#pdbResult').hidden = false;
+}
+function pdbDismissResult(){
+  pdbDupPending = null;
+  $('#pdbResult').hidden = true;
+}
+function pdbRedeemDup(){
+  const pend = pdbDupPending;
+  pdbDismissResult();
+  if(!pend) return;
+  const s = findStudent(pend.stuId);
+  if(!s) return;
+  s.medal = (s.medal | 0) + pend.medal;
+  save();
+  render();
+  renderDress();
+  if($('#pdbMask').classList.contains('show')) renderPdb();
+  toast(`重复款式已兑换为 ${pend.medal} 枚徽章`);
 }
 function pdbDraw(boxIdx){
   if(lock.on){ toast('页面已锁定，暂不能拆盲盒'); return; }
@@ -9648,7 +9688,6 @@ function pdbDraw(boxIdx){
       const owned = pdClothesOf(s2);
       if(owned.includes(item.id)){
         dup = true;
-        s2.medal = (s2.medal | 0) + 1;
       } else {
         owned.push(item.id);
         s2.clothes = owned;
@@ -9664,7 +9703,6 @@ function pdbDraw(boxIdx){
       const owned = pdOwnedOf(s2);
       if(owned.includes(item.id)){
         dup = true;
-        s2.medal = (s2.medal | 0) + 1;
       } else {
         owned.push(item.id);
         s2.bgs = owned;
@@ -9701,7 +9739,8 @@ $('#pdShopGrid').addEventListener('click', e => {
   if(b) pdBuyOrEquip(b.dataset.pdbuy);
 });
 $('#pdbBack').addEventListener('click', closePdBox);
-$('#pdbResOk').addEventListener('click', () => { $('#pdbResult').hidden = true; });
+$('#pdbResOk').addEventListener('click', pdbRedeemDup);
+$('#pdbResKeep').addEventListener('click', pdbDismissResult);
 document.querySelectorAll('[data-pdbtab]').forEach(b => b.addEventListener('click', () => {
   if(lock.on) return;
   pdbTab = b.dataset.pdbtab === 'bg' ? 'bg' : 'wear';
