@@ -699,6 +699,25 @@
   .btn.locked-pill{background:linear-gradient(180deg,#fff3e2,#ffe7c8) !important; color:#e2661a !important; cursor:default; opacity:1}
   .btn.locked-pill:hover{transform:none; box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95)}
 
+  /* ===== 页面锁定 · 手机扫码解锁 ===== */
+  .lock-qr-tip{margin:0 0 16px; font-size:14.5px; line-height:1.7; color:#5b6478; font-weight:600; text-align:center}
+  .lock-qr-wrap{display:flex; justify-content:center; margin:2px 0 14px}
+  .lock-qr-room{text-align:center; font-size:14px; font-weight:600; color:#7b8798; margin-bottom:10px}
+  .lock-qr-room b{color:#2f6fed; letter-spacing:1.2px}
+  .lock-qr-modal .sl-status{margin:0 auto 4px; justify-content:center}
+  .lock-scan-modal{text-align:center; overflow:hidden}
+  .lock-scan-tip{margin:8px 0 16px; font-size:14.5px; line-height:1.7; color:#5b6478; font-weight:600}
+  .lock-scan-stage{position:relative; width:100%; aspect-ratio:1/1; max-height:52vh; border-radius:22px; overflow:hidden; background:#0c1328; margin:0 auto 12px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 14px 34px rgba(20,30,70,.25)}
+  .lock-scan-stage[hidden]{display:none}
+  .lock-scan-stage video{width:100%; height:100%; object-fit:cover; display:block}
+  .lock-scan-frame{position:absolute; inset:14%; border-radius:18px; border:2px solid rgba(255,255,255,.88); box-shadow:0 0 0 999px rgba(8,14,32,.35); pointer-events:none}
+  .lock-scan-frame::after{content:''; position:absolute; left:6%; right:6%; top:50%; height:2px; border-radius:2px; background:linear-gradient(90deg,transparent,#6fd3ff,transparent); box-shadow:0 0 12px rgba(111,211,255,.9); animation:lockScanLine 2s ease-in-out infinite}
+  @keyframes lockScanLine{0%,100%{top:12%}50%{top:88%}}
+  .lock-scan-status{min-height:24px; margin:2px 0 4px; font-size:14.5px; font-weight:700; color:#5b6478}
+  .lock-scan-status.on{color:#16a06a}
+  .lock-scan-status.off{color:#e0465a}
+  .lock-scan-modal .lock-big{margin-top:8px}
+
   .pet-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:12px; max-height:64vh; overflow:auto; padding:2px}
   .pet-cell{
     border-radius:20px; padding:12px; text-align:center; cursor:pointer;
@@ -2521,6 +2540,40 @@
   </div>
 </div>
 
+<!-- ===== 锁定状态 · 点击退出显示扫码解锁二维码 ===== -->
+<div class="mask" id="lockQrMask">
+  <div class="modal lock-qr-modal" role="dialog" aria-modal="true" aria-labelledby="lockQrTitle">
+    <button class="modal-x" id="lockQrClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 class="lock-title" id="lockQrTitle">退出锁定</h2>
+    <p class="lock-qr-tip">请用手机打开本页面，点击右上角「锁定」→「扫码」，扫描下方二维码即可解除电脑锁定。</p>
+    <div class="lock-qr-wrap"><div class="sl-qr"><canvas id="lockQr" width="196" height="196"></canvas></div></div>
+    <div class="lock-qr-room">房间号 <b id="lockQrRoom">------</b></div>
+    <div class="sl-status" id="lockQrStatus"><i></i><span>连接中…</span></div>
+  </div>
+</div>
+
+<!-- ===== 手机端 · 扫码解锁电脑 ===== -->
+<div class="mask lockScanMask" id="lockScanMask">
+  <div class="modal lock-scan-modal" role="dialog" aria-modal="true" aria-labelledby="lockScanTitle">
+    <button class="modal-x" id="lockScanClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 class="lock-title" id="lockScanTitle">扫码解锁电脑</h2>
+    <p class="lock-scan-tip" id="lockScanTip">手机端不能设置锁定密码。请点击下方「扫码」，扫描电脑上点击「退出」后出现的二维码，即可解除电脑锁定。</p>
+    <div class="lock-scan-stage" id="lockScanStage" hidden>
+      <video id="lockScanVideo" playsinline muted autoplay></video>
+      <div class="lock-scan-frame"></div>
+    </div>
+    <div class="lock-scan-status" id="lockScanStatus"></div>
+    <button type="button" class="btn grad-blue lock-big" id="lockScanStart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M4 12h16"/></svg>
+      <span>扫码</span>
+    </button>
+  </div>
+</div>
+
 <div class="mask" id="inviteMask">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="invTitle">
     <button class="modal-x" id="inviteClose" aria-label="关闭">
@@ -3556,6 +3609,7 @@
 <script src="https://fastly.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
 <script src="https://fastly.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
 <script src="https://fastly.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 /* =========================================================
    第二步：选择宠物 —— 宠物图库
@@ -5150,6 +5204,7 @@ function applyLockUI(){
 }
 const closeLock = () => $('#lockMask').classList.remove('show');
 $('#btnLock').addEventListener('click', () => {
+  if(lockIsPhone()){ openLockScanPhone(); return; }
   if(lock.on) return;
   $('#lockMask').classList.add('show');
   setTimeout(() => $('#lockPwd').focus(), 60);
@@ -5180,8 +5235,385 @@ $('#btnUnlock').addEventListener('click', () => {
   setTrialCount(0);
   lock = { on:false, code:'' }; saveLock(); applyLockUI(); $('#unlockPwd').value = ''; toast('已解锁');
 });
-$('#btnLogout').addEventListener('click', () => toast('退出稍后制作'));
+$('#btnLogout').addEventListener('click', openLockExitQr);
 applyLockUI();
+
+/* =========================================================
+   页面锁定 · 手机扫码解锁
+   - 电脑端锁定后点击「退出」：显示二维码并订阅临时房间
+   - 手机端：点击「锁定」不显示密码设置，改为「扫码」按钮
+   - 手机扫描二维码 → MQTT 通知电脑 → 电脑退出锁定模式
+   ========================================================= */
+const LOCK_UNLOCK_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+let lockUnlockRoom = '';
+let lockUnlockClient = null;
+let lockPhoneUnlockMode = false;
+let lockHashPage = false;
+let lockPhoneRetryTimer = 0;
+let lockScanStream = null;
+let lockScanActive = false;
+let lockScanBusy = false;
+let lockScanTimer = 0;
+let lockScanDetector = null;
+let lockScanCanvas = null;
+
+function lockIsPhone(){
+  const ua = navigator.userAgent || '';
+  if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|HarmonyOS/i.test(ua)) return true;
+  try{
+    return window.matchMedia && window.matchMedia('(max-width: 820px)').matches && ('ontouchstart' in window);
+  }catch(e){ return false; }
+}
+function lockNewRoom(){
+  let s = '';
+  for(let i = 0; i < 6; i++) s += LOCK_UNLOCK_CHARS[Math.floor(Math.random() * LOCK_UNLOCK_CHARS.length)];
+  return s;
+}
+function lockTopicOf(room){ return 'yourteacher/lock/' + room; }
+function lockShareUrl(room){ return location.href.split('#')[0] + '#lock=' + room; }
+function lockParseHash(){
+  const m = (location.hash || '').match(/^#lock=([A-Za-z0-9]{4,12})$/);
+  return m ? m[1].toUpperCase() : '';
+}
+function lockStopClient(){
+  clearInterval(lockPhoneRetryTimer); lockPhoneRetryTimer = 0;
+  if(lockUnlockClient){
+    const c = lockUnlockClient;
+    lockUnlockClient = null;
+    try{ c.end(true); }catch(e){}
+  }
+}
+function lockPublish(obj){
+  const c = lockUnlockClient;
+  if(!c || !c.connected) return false;
+  try{ c.publish(lockTopicOf(lockUnlockRoom), JSON.stringify(obj), { qos: 0 }); return true; }catch(e){ return false; }
+}
+function lockHostStatus(kind, text){
+  const st = $('#lockQrStatus');
+  if(!st) return;
+  st.className = 'sl-status ' + kind;
+  const sp = st.querySelector('span');
+  if(sp) sp.textContent = text;
+}
+function openLockExitQr(){
+  if(!lock.on){ toast('页面当前未锁定'); return; }
+  lockPhoneUnlockMode = false;
+  lockStopClient();
+  lockUnlockRoom = lockNewRoom();
+  $('#lockQrRoom').textContent = lockUnlockRoom;
+  lockHostStatus('wait', '连接中…');
+  $('#lockQrMask').classList.add('show');
+  const url = lockShareUrl(lockUnlockRoom);
+  const canvas = $('#lockQr');
+  if(window.QRCode && QRCode.toCanvas){
+    QRCode.toCanvas(canvas, url, { width: 196, margin: 1, color: { dark: '#16224a', light: '#ffffff' } }, err => {
+      if(err) toast('二维码生成失败，请关闭弹窗后重试');
+    });
+  } else {
+    toast('二维码组件未加载，请联网后刷新页面');
+  }
+  if(!window.mqtt || !window.mqtt.connect){
+    lockHostStatus('off', '网络组件未加载，请联网后刷新');
+    return;
+  }
+  let client;
+  try{
+    client = mqtt.connect(SHOUT_BROKER, {
+      clientId: 'ytlu_' + Math.random().toString(16).slice(2, 10) + Date.now().toString(36).slice(-4),
+      clean: true, connectTimeout: 8000, reconnectPeriod: 4000, keepalive: 30
+    });
+  }catch(e){
+    lockHostStatus('off', '连接失败，请检查网络');
+    return;
+  }
+  lockUnlockClient = client;
+  client.on('connect', () => {
+    if(lockUnlockClient !== client) return;
+    try{ client.subscribe(lockTopicOf(lockUnlockRoom), { qos: 0 }); }catch(e){}
+    lockHostStatus('on', '等待手机扫码…');
+    lockPublish({ from: 'host', type: 'hello', room: lockUnlockRoom });
+  });
+  client.on('reconnect', () => { if(lockUnlockClient === client) lockHostStatus('wait', '重新连接中…'); });
+  client.on('close', () => { if(lockUnlockClient === client) lockHostStatus('off', '连接已断开，正在重试…'); });
+  client.on('error', () => { if(lockUnlockClient === client) lockHostStatus('off', '连接异常，正在重试…'); });
+  client.on('message', (topic, payload) => {
+    if(lockUnlockClient !== client || topic !== lockTopicOf(lockUnlockRoom)) return;
+    let msg = null;
+    try{ msg = JSON.parse(new TextDecoder().decode(payload)); }catch(e){ return; }
+    lockHostOnMsg(msg);
+  });
+}
+function closeLockExitQr(){
+  $('#lockQrMask').classList.remove('show');
+  lockUnlockRoom = '';
+  lockStopClient();
+}
+function lockHostOnMsg(msg){
+  if(!msg || msg.from !== 'phone' || msg.type !== 'unlock') return;
+  const ok = !!(lock && lock.on);
+  lockPublish({ from: 'host', type: 'unlocked', ok, room: lockUnlockRoom });
+  if(!ok) return;
+  try{ closeTrialModal(); }catch(e){}
+  setTrialCount(0);
+  lock = { on:false, code:'' };
+  saveLock(); applyLockUI();
+  $('#unlockPwd').value = '';
+  toast('手机扫码已解除页面锁定');
+  setTimeout(() => {
+    const c = lockUnlockClient;
+    lockUnlockClient = null;
+    if(c){ try{ c.end(true); }catch(e){} }
+    $('#lockQrMask').classList.remove('show');
+    lockUnlockRoom = '';
+  }, 350);
+}
+$('#lockQrClose').addEventListener('click', closeLockExitQr);
+$('#lockQrMask').addEventListener('click', e => { if(e.target.id === 'lockQrMask') closeLockExitQr(); });
+
+/* ---------- 手机端：扫码解锁 ---------- */
+function lockPhoneStatus(kind, text){
+  const el = $('#lockScanStatus');
+  if(!el) return;
+  el.className = 'lock-scan-status' + (kind ? ' ' + kind : '');
+  el.textContent = text || '';
+}
+function lockScanButton(text, disabled){
+  const b = $('#lockScanStart');
+  if(!b) return;
+  b.hidden = false;
+  b.classList.toggle('disabled', !!disabled);
+  const sp = b.querySelector('span');
+  if(sp) sp.textContent = text;
+}
+function lockStopScanner(){
+  lockScanActive = false;
+  lockScanBusy = false;
+  if(lockScanTimer){ clearTimeout(lockScanTimer); lockScanTimer = 0; }
+  if(lockScanStream){
+    try{ lockScanStream.getTracks().forEach(t => t.stop()); }catch(e){}
+    lockScanStream = null;
+  }
+  const v = $('#lockScanVideo');
+  if(v){
+    try{ v.pause(); }catch(e){}
+    try{ v.srcObject = null; }catch(e){}
+  }
+}
+function lockPhoneResetModal(){
+  lockStopScanner();
+  $('#lockScanStage').hidden = true;
+  lockScanButton('扫码', false);
+  $('#lockScanTitle').textContent = '扫码解锁电脑';
+  $('#lockScanTip').textContent = '手机端不能设置锁定密码。请点击下方「扫码」，扫描电脑上点击「退出」后出现的二维码，即可解除电脑锁定。';
+  lockPhoneStatus('', '');
+}
+function openLockScanPhone(){
+  lockStopClient();
+  lockPhoneUnlockMode = false;
+  lockUnlockRoom = '';
+  lockPhoneResetModal();
+  $('#lockScanMask').classList.add('show');
+}
+function closeLockScanPhone(){
+  lockStopScanner();
+  lockStopClient();
+  lockPhoneUnlockMode = false;
+  lockUnlockRoom = '';
+  $('#lockScanMask').classList.remove('show');
+  if(lockHashPage){
+    lockHashPage = false;
+    try{ history.replaceState(null, '', location.href.split('#')[0]); }catch(e){}
+    location.reload();
+  } else {
+    lockPhoneResetModal();
+  }
+}
+function lockScanSetDone(){
+  $('#lockScanStage').hidden = true;
+  $('#lockScanStart').hidden = true;
+}
+function lockPhoneUnlockSuccess(){
+  clearInterval(lockPhoneRetryTimer); lockPhoneRetryTimer = 0;
+  lockStopClient();
+  lockPhoneUnlockMode = false;
+  lockUnlockRoom = '';
+  lockScanSetDone();
+  $('#lockScanTitle').textContent = '解锁成功';
+  $('#lockScanTip').textContent = '电脑端已退出页面锁定，可以继续正常使用。';
+  lockPhoneStatus('on', '✅ 电脑已解除锁定');
+}
+function lockHandleLockQr(text){
+  const s = String(text || '');
+  const m = s.match(/#lock=([A-Za-z0-9]{4,12})/i) || s.match(/YTLOCK[:=-]([A-Za-z0-9]{4,12})/i);
+  if(!m){
+    lockPhoneStatus('off', '这不是电脑解锁二维码，请重新对准「退出」二维码');
+    return;
+  }
+  const room = m[1].toUpperCase();
+  lockStartPhoneUnlock(room);
+}
+function lockStartPhoneUnlock(room){
+  room = String(room || '').toUpperCase();
+  if(!/^[A-Z0-9]{4,12}$/.test(room)) return;
+  lockStopClient();
+  lockStopScanner();
+  lockPhoneUnlockMode = true;
+  lockUnlockRoom = room;
+  $('#lockScanMask').classList.add('show');
+  $('#lockScanStage').hidden = true;
+  $('#lockScanStart').hidden = true;
+  $('#lockScanTitle').textContent = '正在解锁电脑';
+  $('#lockScanTip').textContent = '已扫描到电脑的解锁二维码，正在解除锁定…';
+  lockPhoneStatus('wait', '正在连接电脑…');
+  if(!window.mqtt || !window.mqtt.connect){
+    lockPhoneStatus('off', '网络组件未加载，请联网后刷新重试');
+    lockScanButton('重新扫码', false);
+    return;
+  }
+  let client;
+  try{
+    client = mqtt.connect(SHOUT_BROKER, {
+      clientId: 'ytlu_' + Math.random().toString(16).slice(2, 10) + Date.now().toString(36).slice(-4),
+      clean: true, connectTimeout: 8000, reconnectPeriod: 4000, keepalive: 30
+    });
+  }catch(e){
+    lockPhoneStatus('off', '连接失败，请检查网络后重试');
+    lockScanButton('重新扫码', false);
+    return;
+  }
+  lockUnlockClient = client;
+  client.on('connect', () => {
+    if(lockUnlockClient !== client) return;
+    try{ client.subscribe(lockTopicOf(lockUnlockRoom), { qos: 0 }); }catch(e){}
+    const send = () => {
+      if(lockUnlockClient === client) lockPublish({ from: 'phone', type: 'unlock', room: lockUnlockRoom });
+    };
+    send();
+    lockPhoneStatus('wait', '已连接电脑，正在发送解锁请求…');
+    clearInterval(lockPhoneRetryTimer);
+    lockPhoneRetryTimer = setInterval(send, 2500);
+  });
+  client.on('reconnect', () => { if(lockUnlockClient === client) lockPhoneStatus('wait', '重新连接电脑中…'); });
+  client.on('close', () => { if(lockUnlockClient === client) lockPhoneStatus('off', '连接已断开，正在重试…'); });
+  client.on('error', () => { if(lockUnlockClient === client) lockPhoneStatus('off', '连接异常，正在重试…'); });
+  client.on('message', (topic, payload) => {
+    if(lockUnlockClient !== client || topic !== lockTopicOf(lockUnlockRoom)) return;
+    let msg = null;
+    try{ msg = JSON.parse(new TextDecoder().decode(payload)); }catch(e){ return; }
+    if(!msg || msg.from !== 'host' || msg.type !== 'unlocked') return;
+    if(msg.ok){
+      lockPhoneUnlockSuccess();
+    } else {
+      clearInterval(lockPhoneRetryTimer); lockPhoneRetryTimer = 0;
+      lockStopClient();
+      lockPhoneStatus('off', msg.msg || '电脑端当前未锁定');
+      lockScanButton('重新扫码', false);
+    }
+  });
+}
+function lockScanTick(){
+  if(!lockScanActive) return;
+  const video = $('#lockScanVideo');
+  if(video && video.readyState >= 2 && video.videoWidth){
+    if(lockScanDetector){
+      lockScanDetector.detect(video).then(codes => {
+        if(!lockScanActive) return;
+        if(codes && codes.length && codes[0].rawValue){
+          lockHandleLockQr(codes[0].rawValue);
+          return;
+        }
+        lockScanTimer = setTimeout(lockScanTick, 180);
+      }).catch(() => {
+        lockScanDetector = null;
+        if(lockScanActive) lockScanTimer = setTimeout(lockScanTick, 60);
+      });
+      return;
+    }
+    if(window.jsQR){
+      try{
+        const vw = video.videoWidth || 640, vh = video.videoHeight || 480;
+        const w = Math.min(640, vw);
+        const h = Math.max(1, Math.round(vh * w / vw));
+        if(!lockScanCanvas) lockScanCanvas = document.createElement('canvas');
+        lockScanCanvas.width = w; lockScanCanvas.height = h;
+        const ctx = lockScanCanvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0, w, h);
+        const image = ctx.getImageData(0, 0, w, h);
+        const code = window.jsQR(image.data, w, h, { inversionAttempts: 'dontInvert' });
+        if(code && code.data){
+          lockHandleLockQr(code.data);
+          return;
+        }
+      }catch(e){}
+    }
+  }
+  lockScanTimer = setTimeout(lockScanTick, 180);
+}
+async function startLockScan(){
+  if(lockScanBusy || lockScanActive) return;
+  lockStopClient();
+  lockPhoneUnlockMode = false;
+  lockUnlockRoom = '';
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    lockPhoneStatus('off', '当前环境无法使用摄像头，请使用 HTTPS 链接在手机 Chrome / Edge 打开');
+    return;
+  }
+  lockScanBusy = true;
+  lockScanButton('扫码中…', true);
+  lockPhoneStatus('', '正在打开摄像头…');
+  $('#lockScanTip').textContent = '请将摄像头对准电脑上点击「退出」后出现的二维码';
+  $('#lockScanStage').hidden = false;
+  try{
+    lockScanStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' } },
+      audio: false
+    });
+    if(!$('#lockScanMask').classList.contains('show')){
+      lockStopScanner();
+      lockScanBusy = false;
+      return;
+    }
+    const video = $('#lockScanVideo');
+    video.srcObject = lockScanStream;
+    try{ await video.play(); }catch(e){}
+    lockScanBusy = false;
+    lockScanActive = true;
+    if(!lockScanDetector && 'BarcodeDetector' in window){
+      try{ lockScanDetector = new window.BarcodeDetector({ formats: ['qr_code'] }); }catch(e){ lockScanDetector = null; }
+    }
+    if(!lockScanDetector && !window.jsQR){
+      lockStopScanner();
+      lockScanButton('扫码', false);
+      lockPhoneStatus('off', '扫码组件未加载，请联网后刷新页面重试');
+      return;
+    }
+    lockPhoneStatus('', '请对准二维码，识别成功后会自动解锁');
+    lockScanTick();
+  }catch(err){
+    lockScanBusy = false;
+    lockStopScanner();
+    $('#lockScanStage').hidden = true;
+    lockScanButton('扫码', false);
+    const name = (err && err.name) || '';
+    let msg = '无法打开摄像头，请检查相机权限后重试';
+    if(name === 'NotAllowedError') msg = '相机权限被拒绝，请在浏览器设置中允许使用摄像头';
+    else if(name === 'NotFoundError') msg = '没有找到可用的摄像头';
+    lockPhoneStatus('off', msg);
+  }
+}
+$('#lockScanClose').addEventListener('click', closeLockScanPhone);
+$('#lockScanMask').addEventListener('click', e => { if(e.target.id === 'lockScanMask') closeLockScanPhone(); });
+$('#lockScanStart').addEventListener('click', () => {
+  if($('#lockScanStart').classList.contains('disabled')) return;
+  startLockScan();
+});
+function initLockPhone(room){
+  lockHashPage = true;
+  document.body.classList.add('shout-phone-mode');
+  lockPhoneResetModal();
+  $('#lockScanMask').classList.add('show');
+  lockStartPhoneUnlock(room);
+}
 $('#petGrid').addEventListener('click', e => {
   const cell = e.target.closest('.pet-cell[data-pet]');
   if(!cell) return;
@@ -6287,6 +6719,8 @@ document.addEventListener('keydown', e => {
     }
     if($('#ciSetMask').classList.contains('show')){ closeCiSet(); return; }
     if($('#checkinMask').classList.contains('show')){ closeCheckin(); return; }
+    if($('#lockQrMask').classList.contains('show')){ closeLockExitQr(); return; }
+    if($('#lockScanMask').classList.contains('show')){ closeLockScanPhone(); return; }
     if($('#shopMask').classList.contains('show')){ closeShopPick(); return; }
     if($('#recLibMask').classList.contains('show')){ $('#recLibMask').classList.remove('show'); return; }
     closeAdd(); closePet(); closeShout(); closeLock(); closeInvite(); closeRule(); closeTools(); closeFocus(); closeGroups(); closeSeats();
@@ -8089,7 +8523,7 @@ function initRulePhone(room){
 
 
 function initLoginScreen(){
-  if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode) return;
+  if(shoutPhoneMode || lookPhoneMode || fastPhoneMode || rulePhoneMode || lockHashPage) return;
   const s = curSession();
   const accts = acctLoad();
   const valid = s && (s === GUEST_ID || accts[s]);
@@ -8109,6 +8543,7 @@ const shoutHashRoom = shoutParseHash();
 const lookHashRoom = lookParseHash();
 const fastHashRoom = fastParseHash();
 const ruleHashRoom = ruleParseHash();
+const lockHashRoom = lockParseHash();
 if(shoutHashRoom){
   initShoutPhone(shoutHashRoom);
 } else if(lookHashRoom){
@@ -8117,6 +8552,8 @@ if(shoutHashRoom){
   initFastPhone(fastHashRoom);
 } else if(ruleHashRoom){
   initRulePhone(ruleHashRoom);
+} else if(lockHashRoom){
+  initLockPhone(lockHashRoom);
 } else {
   initLoginScreen();
 }
