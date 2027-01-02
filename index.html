@@ -1574,6 +1574,12 @@
   .trial-btn.white:hover{filter:brightness(1.03)}
   .trial-btn.blue{border:1px solid rgba(255,255,255,.42); color:#fff; background:linear-gradient(135deg, #3f8cff 0%, #2bb8ff 60%, #4fd0ff 100%); box-shadow:0 12px 26px rgba(50,130,255,.45), inset 0 1px 0 rgba(255,255,255,.5)}
   .trial-btn.blue:hover{filter:brightness(1.07); transform:translateY(-1px)}
+  .regwarn-mask{z-index:1500}
+  .regwarn-count{margin:12px 0 14px; min-height:20px; font-size:13.500px; font-weight:800; color:rgba(255,255,255,.78); letter-spacing:.5px}
+  .regwarn-count.ready{color:#9ff2c8}
+  .regwarn-btn{width:100%; flex:none}
+  .regwarn-btn:disabled{cursor:not-allowed; opacity:.58; filter:grayscale(.35) brightness(.78); transform:none; box-shadow:none}
+  .regwarn-btn:disabled:hover{filter:grayscale(.35) brightness(.78); transform:none}
   .trial-input-wrap{margin:8px 0 12px; padding:0 14px; height:52px; display:flex; align-items:center; border-radius:16px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.24); transition:border-color .16s ease, box-shadow .16s ease}
   .trial-input-wrap:focus-within{background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.65); box-shadow:0 0 0 4px rgba(124,150,255,.25)}
   #trialKey{flex:1; min-width:0; height:100%; border:0; background:transparent; outline:0; font-family:inherit; font-size:15.500px; font-weight:600; color:#fff; text-align:center; letter-spacing:1px; user-select:text; -webkit-user-select:text}
@@ -2912,6 +2918,19 @@
     <div class="login-err" id="loginErr"></div>
     <button type="button" class="login-btn" id="loginSubmit"><span id="loginSubmitTxt">登 录</span></button>
     <p class="login-note">注册后账号会加密保存到云端，手机、电脑登录同一账号即可同步数据（需联网）。<br>注册时会自动带上本机现有的 <b id="loginCarry">0</b> 名同学。</p>
+  </div>
+</div>
+
+<!-- ===== 注册提醒（液态玻璃弹窗 · 3 秒倒计时） ===== -->
+<div class="trial-mask regwarn-mask" id="regWarnMask">
+  <div class="trial-card" role="dialog" aria-modal="true" aria-labelledby="regWarnTitle">
+    <div class="trial-ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.500 3v5.500c0 4.800-3.200 8.300-7.500 9.500-4.300-1.200-7.500-4.700-7.500-9.500V6L12 3z"/><circle cx="12" cy="12" r="4.200"/><path d="M12 9v3.500M12 14.800v.200"/></svg>
+    </div>
+    <h3 class="trial-title" id="regWarnTitle">注册提醒</h3>
+    <p class="trial-text">为了防止云资源被占用，<br>注册后7天未登录的账号会自动删除，<br>请勿多次注册账号，违者禁止注册账号</p>
+    <p class="regwarn-count" id="regWarnCount">3 秒后可点击下方按钮</p>
+    <button type="button" class="trial-btn blue regwarn-btn" id="regWarnOk" disabled>我知道了</button>
   </div>
 </div>
 
@@ -10314,8 +10333,41 @@ async function submitLogin(){
     }
   }
 }
+let regWarnTimer = 0;
+function showRegWarn(){
+  clearInterval(regWarnTimer);
+  let left = 3;
+  const mask = $('#regWarnMask'), btn = $('#regWarnOk'), cnt = $('#regWarnCount');
+  if(!mask || !btn || !cnt) return;
+  btn.disabled = true;
+  cnt.classList.remove('ready');
+  cnt.textContent = '3 秒后可点击下方按钮';
+  mask.classList.add('show');
+  regWarnTimer = setInterval(() => {
+    left--;
+    if(left > 0){
+      cnt.textContent = left + ' 秒后可点击下方按钮';
+    } else {
+      clearInterval(regWarnTimer); regWarnTimer = 0;
+      cnt.textContent = '倒计时结束，现在可以点击「我知道了」';
+      cnt.classList.add('ready');
+      btn.disabled = false;
+    }
+  }, 1000);
+}
+function closeRegWarn(){
+  clearInterval(regWarnTimer); regWarnTimer = 0;
+  $('#regWarnMask').classList.remove('show');
+}
+$('#regWarnOk').addEventListener('click', () => {
+  if($('#regWarnOk').disabled) return;
+  closeRegWarn();
+  setLoginMode('reg');
+  setTimeout(() => { try{ $('#loginName').focus(); }catch(e){} }, 60);
+});
 $('#loginTabs').addEventListener('click', e => {
   const b = e.target.closest('button[data-mode]'); if(!b) return;
+  if(b.dataset.mode === 'reg'){ showRegWarn(); return; }
   setLoginMode(b.dataset.mode);
 });
 $('#loginEye').addEventListener('click', () => {
