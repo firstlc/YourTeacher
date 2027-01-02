@@ -443,6 +443,29 @@
   .par-info{display:flex; flex-direction:column; gap:7px; padding:12px 13px; border-radius:16px; background:rgba(140,160,210,.1); border:1px solid rgba(255,255,255,.85); font-size:12px; line-height:1.65; font-weight:600; color:#4a5872}
   .par-info p{margin:0}
   .par-info b{color:#1b2545; font-weight:800}
+  #parMask .modal.invite-modal{width:min(1060px,100%)}
+  .par-body{align-items:flex-start; gap:18px}
+  .par-left{width:236px}
+  .par-left .inv-sec-title, .par-left .par-info, .par-left .inv-members{width:100%; box-sizing:border-box}
+  .par-left .par-info{text-align:left; font-size:11.5px; padding:10px 11px; gap:5px; line-height:1.6}
+  .par-members{max-height:96px}
+  .par-pc{flex:1; min-width:0; padding:14px 14px 16px; border-radius:20px; display:flex; flex-direction:column; gap:10px; background:linear-gradient(160deg,#28245f 0%,#191843 55%,#241b52 100%); border:1px solid rgba(140,150,235,.32); box-shadow:0 12px 26px rgba(24,22,70,.2), inset 0 1px 0 rgba(255,255,255,.16)}
+  .par-pc-head{display:flex; align-items:center; justify-content:space-between; gap:10px; color:#fff; font-size:13.5px; font-weight:900; letter-spacing:.3px}
+  .par-pc-head span{flex:none; font-size:11.5px; font-weight:800; color:rgba(255,255,255,.65)}
+  .par-pc-tip{margin:-2px 0 0; font-size:11.5px; font-weight:600; color:rgba(255,255,255,.62); line-height:1.55}
+  .par-pc .par-grid{grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:2px; max-height:calc(92vh - 210px); overflow-y:auto; padding-right:4px; align-content:start}
+  .par-pc .par-empty{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18)}
+  @media (max-width:900px){
+    .par-pc .par-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .par-left{width:100%}
+    .par-pc{width:100%; box-sizing:border-box}
+    .par-pc .par-grid{max-height:none}
+  }
+  @media (max-width:430px){
+    .par-pc .par-grid{grid-template-columns:1fr}
+  }
   .par-pstat{margin-left:auto; flex:none; font-size:10.5px; font-weight:800; color:#1d9a62; white-space:nowrap}
   .par-pstat.warn{color:#c07a1a}
   .parent-phone{align-items:flex-start}
@@ -3177,24 +3200,27 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <h2 id="parTitle">家长浏览</h2>
-    <p class="sub">手机扫描二维码即可查看班级宠物、姓名、积分与装扮；只有已被同意添加为家长的设备才能进入（需联网）。</p>
-    <div class="fast-body invite-body">
-      <div class="fast-left invite-left">
+    <p class="sub">电脑端可直接在下方查看只读预览；手机扫描二维码也能查看班级宠物、姓名、积分与装扮，只有已被同意添加为家长的设备才能进入（需联网）。</p>
+    <div class="fast-body invite-body par-body">
+      <div class="fast-left invite-left par-left">
         <div class="sl-qr"><canvas id="parQr" width="196" height="196"></canvas></div>
         <div class="sl-room">房间号 <b id="parRoom">------</b></div>
         <div class="sl-status" id="parStatus"><i></i><span>连接中…</span></div>
         <button type="button" class="btn sm ghost" id="parCopyLink">复制浏览链接</button>
         <div class="sl-url" id="parUrl"></div>
-      </div>
-      <div class="fast-right invite-right">
         <div class="inv-sec-title"><b>家长浏览权限</b><span id="parParentCount">0 位家长</span></div>
         <div class="par-info">
           <p><b>已授权：</b>在「邀请老师/家长」中被同意添加为家长的设备，扫码后可以查看。</p>
           <p><b>未授权：</b>其他设备扫码后会提示「您没有权限访问」。</p>
-          <p><b>只读内容：</b>学生姓名、积分、宠物、当前装扮（背景与服装），不能修改任何数据。</p>
+          <p><b>只读内容：</b>只显示学生姓名、积分、宠物、当前装扮（背景与服装），不能修改任何数据。</p>
         </div>
         <div class="inv-sec-title"><b>家长设备</b><span></span></div>
-        <div class="inv-members" id="parParents"></div>
+        <div class="inv-members par-members" id="parParents"></div>
+      </div>
+      <div class="par-pc" id="parPcBox">
+        <div class="par-pc-head"><b>家长浏览 · 电脑端只读预览</b><span id="parPcCount">0 位同学</span></div>
+        <p class="par-pc-tip">与家长手机扫码后看到的内容一致：只显示宠物、姓名、积分和当前装扮，不会显示学号等其他信息。</p>
+        <div class="par-grid" id="parPcGrid"></div>
       </div>
     </div>
   </div>
@@ -4600,6 +4626,8 @@ const ICON = {
 
 /* ---------- 渲染同学目录 ---------- */
 function render(){
+  const parMaskEl = $('#parMask');
+  if(parMaskEl && parMaskEl.classList.contains('show')) renderParPcStudents();
   const box = $('#cards');
   const kw = keyword.trim().toLowerCase();
   let list = students.filter(s => !kw || s.name.toLowerCase().includes(kw) || String(s.sid).toLowerCase().includes(kw));
@@ -5236,7 +5264,7 @@ $('#ivName').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.prevent
 
 /* =========================================================
    家长浏览 · 只读查看宠物、姓名、积分与装扮
-   - 电脑端：二维码（#parent=房间号），仅已同意为家长的设备可看
+   - 电脑端：右侧只读预览卡片 + 左侧二维码（#parent=房间号），仅已同意为家长的设备可看
    - 手机端：发送本机 deviceId 验证权限，未授权提示「您没有权限访问」
    ========================================================= */
 const PARENT_ROOM_KEY = 'yourteacher_parent_room_v1';
@@ -5386,6 +5414,7 @@ function openParentLive(){
   parPhoneMode = false;
   renderParQr();
   renderParParents();
+  renderParPcStudents();
   $('#parMask').classList.add('show');
   parEnsureClient();
 }
@@ -5419,6 +5448,37 @@ $('#parCopyLink').addEventListener('click', async () => {
 function parPhoneCheck(){
   if(parPhoneMode) parPublish({ from: 'phone', type: 'auth', deviceId: inviteDeviceId() });
 }
+function parCardHtml(st){
+  const outfit = Array.isArray(st.outfit) ? st.outfit : [];
+  const wearImg = w => `<img class="pd-wear pd-wear-${shoutEsc(w.id)}" src="${shoutEsc(w.img)}" alt="${shoutEsc(w.name)}" draggable="false">`;
+  const back = outfit.filter(w => w.slot === 'body').map(wearImg).join('');
+  const front = outfit.filter(w => w.slot !== 'body').map(wearImg).join('');
+  let petHtml = '<span class="par-nopet">还没有选择宠物</span>';
+  if(st.pet){
+    petHtml = `<div class="pd-pet-wrap">
+      <div class="pd-wear-layer back">${back}</div>
+      <img class="pd-pet-img" src="${shoutEsc(st.pet.img)}" alt="${shoutEsc(st.pet.name)}" draggable="false">
+      <div class="pd-wear-layer front">${front}</div>
+    </div>`;
+  }
+  const bgName = st.bg && st.bg.name ? st.bg.name : '无背景';
+  const wearNames = outfit.map(w => w.name).filter(Boolean);
+  const dressText = `背景：${bgName}` + (wearNames.length ? ` · 服装：${wearNames.join('、')}` : ' · 暂无服装');
+  return `<div class="par-card">
+    <div class="par-stage">
+      ${st.bg && st.bg.img ? `<img class="par-bg" src="${shoutEsc(st.bg.img)}" alt="${shoutEsc(st.bg.name || '')}" draggable="false">` : ''}
+      <div class="par-pet-zone">${petHtml}</div>
+      ${st.pet ? `<span class="par-pet-name">${shoutEsc(st.pet.name)}</span>` : ''}
+    </div>
+    <div class="par-card-info">
+      <div class="par-card-top">
+        <span class="par-card-name">${shoutEsc(st.name)}</span>
+        <span class="par-score">积分 <b>${Number(st.score) || 0}</b></span>
+      </div>
+      <div class="par-outfit">${shoutEsc(dressText)}</div>
+    </div>
+  </div>`;
+}
 function renderParStudents(list){
   const grid = $('#parGrid');
   if(!grid) return;
@@ -5426,37 +5486,19 @@ function renderParStudents(list){
     grid.innerHTML = '<div class="par-empty">电脑端还没有学生数据</div>';
     return;
   }
-  grid.innerHTML = list.map(st => {
-    const outfit = Array.isArray(st.outfit) ? st.outfit : [];
-    const wearImg = w => `<img class="pd-wear pd-wear-${shoutEsc(w.id)}" src="${shoutEsc(w.img)}" alt="${shoutEsc(w.name)}" draggable="false">`;
-    const back = outfit.filter(w => w.slot === 'body').map(wearImg).join('');
-    const front = outfit.filter(w => w.slot !== 'body').map(wearImg).join('');
-    let petHtml = '<span class="par-nopet">还没有选择宠物</span>';
-    if(st.pet){
-      petHtml = `<div class="pd-pet-wrap">
-        <div class="pd-wear-layer back">${back}</div>
-        <img class="pd-pet-img" src="${shoutEsc(st.pet.img)}" alt="${shoutEsc(st.pet.name)}" draggable="false">
-        <div class="pd-wear-layer front">${front}</div>
-      </div>`;
-    }
-    const bgName = st.bg && st.bg.name ? st.bg.name : '无背景';
-    const wearNames = outfit.map(w => w.name).filter(Boolean);
-    const dressText = `背景：${bgName}` + (wearNames.length ? ` · 服装：${wearNames.join('、')}` : ' · 暂无服装');
-    return `<div class="par-card">
-      <div class="par-stage">
-        ${st.bg && st.bg.img ? `<img class="par-bg" src="${shoutEsc(st.bg.img)}" alt="${shoutEsc(st.bg.name || '')}" draggable="false">` : ''}
-        <div class="par-pet-zone">${petHtml}</div>
-        ${st.pet ? `<span class="par-pet-name">${shoutEsc(st.pet.name)}</span>` : ''}
-      </div>
-      <div class="par-card-info">
-        <div class="par-card-top">
-          <span class="par-card-name">${shoutEsc(st.name)}</span>
-          <span class="par-score">积分 <b>${Number(st.score) || 0}</b></span>
-        </div>
-        <div class="par-outfit">${shoutEsc(dressText)}</div>
-      </div>
-    </div>`;
-  }).join('');
+  grid.innerHTML = list.map(parCardHtml).join('');
+}
+function renderParPcStudents(){
+  const grid = $('#parPcGrid');
+  if(!grid) return;
+  const list = parentSnapshot();
+  const cnt = $('#parPcCount');
+  if(cnt) cnt.textContent = `${list.length} 位同学`;
+  if(!list.length){
+    grid.innerHTML = '<div class="par-empty">还没有学生数据，添加学生并设置宠物后就会显示在这里</div>';
+    return;
+  }
+  grid.innerHTML = list.map(parCardHtml).join('');
 }
 function parPhoneOnMsg(msg){
   if(!msg || msg.from !== 'host') return;
