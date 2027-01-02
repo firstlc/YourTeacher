@@ -139,6 +139,7 @@ http://localhost:8080/index.html
   - `jsQR@1.4.0`：手机扫码识别电脑上的解锁二维码（不支持原生 BarcodeDetector 时使用）
   - `xlsx@0.18.5`：常用表格的 Excel 文件导入 / 导出
 - **浏览器能力**：`localStorage` 本地持久化、Web Crypto API（PBKDF2 + AES-GCM 加密云端数据）、Web Audio API 音效合成、`getUserMedia / MediaRecorder` 麦克风、WebRTC 视频、Canvas 2D 飘雪背景、Fullscreen API。
+- **性能优化**：主界面与弹窗不再使用高开销的实时背景模糊（改为半透明渐变 + 高光边框保持液态玻璃观感）；飘雪改为预渲染雪点、约 30fps 刷新，登录页和页面隐藏时自动暂停；登录页光晕改为径向渐变，低配设备/手机也能保持流畅帧率。
 - **数据存储**：本机数据保存在当前浏览器的 `localStorage`（键名前缀 `yourteacher_`）；登录账号后，班级数据会用账号密码派生的密钥加密后同步到 Bmob 云数据库（`YourTeacherCloudV1` 表），云端只存密文，不保存明文密码和明文学生信息；同步码仍可用于离线备份与手动迁移。
 
 ### 目录结构
