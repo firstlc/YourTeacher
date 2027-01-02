@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/yourteacher-logo.png" alt="YourTeacher Logo" width="330"></p>
+
 # 🐾 YourTeacher 班级宠物积分
 
 **把班级管理变成一场温柔的养成游戏。**
